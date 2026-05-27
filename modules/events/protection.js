@@ -4,7 +4,7 @@ module.exports.config = {
   name: "protection",
   eventType: ["log:thread-name", "log:thread-icon", "log:user-nickname", "log:unsubscribe"],
   version: "1.5.0",
-  credits: "Gemini",
+  credits: "Ryuzaki Dev",
   description: "إعادة البيانات الأصلية عند التغيير"
 };
 
@@ -16,34 +16,66 @@ module.exports.run = async function({ api, event, Threads }) {
   const settings = global.config.protection[threadID];
   const threadData = (await Threads.getData(threadID)).data || {};
 
-  // 1. إعادة الاسم
   if (logMessageType == "log:thread-name" && settings.name && author != botID) {
     api.setTitle(threadData.lastOriginalName || "", threadID);
-    api.sendMessage("🚫 حماية الاسم مفعلة! تمت إعادة الاسم الأصلي.", threadID);
+    api.sendMessage(
+`╭────────────────╮
+  ⎔  حـمـايـة الاسـم 🛡️
+╰────────────────╯
+
+ ╰─▫ تـم رصـد تـغـيـيـر الاسـم.. تـمـت إعـادتـه تـلـقـائـيـاً
+
+  ⎔────────────────⎔
+   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
+  ⎔────────────────⎔`, threadID);
   }
 
-  // 2. إعادة الكنية
   if (logMessageType == "log:user-nickname" && settings.nick && author != botID) {
     const { participant_id } = logMessageData;
     const oldNick = (threadData.lastOriginalNicks || {})[participant_id] || "";
     api.changeNickname(oldNick, threadID, participant_id);
-    api.sendMessage("🚫 حماية الكنيات مفعلة! لا يمكن التغيير حالياً.", threadID);
+    api.sendMessage(
+`╭────────────────╮
+  ⎔  حـمـايـة الـكـنـيـات 🛡️
+╰────────────────╯
+
+ ╰─▫ تـم رصـد تـغـيـيـر كـنـيـة.. جـارٍ إلـغـاء الـتـغـيـيـر
+
+  ⎔────────────────⎔
+   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
+  ⎔────────────────⎔`, threadID);
   }
 
-  // 3. إعادة الصورة
   if (logMessageType == "log:thread-icon" && settings.icon && author != botID) {
     const path = __dirname + `/cache/icon_${threadID}.png`;
     if (fs.existsSync(path)) {
       api.changeGroupImage(fs.createReadStream(path), threadID);
-      api.sendMessage("🚫 حماية الصورة مفعلة! تمت إعادة الصورة الأصلية.", threadID);
+      api.sendMessage(
+`╭────────────────╮
+  ⎔  حـمـايـة الـصـورة 🛡️
+╰────────────────╯
+
+ ╰─▫ تـم رصـد تـغـيـيـر الـصـورة.. تـمـت إعـادتـهـا تـلـقـائـيـاً
+
+  ⎔────────────────⎔
+   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
+  ⎔────────────────⎔`, threadID);
     }
   }
 
-  // 4. منع الخروج (Anti-Out)
   if (logMessageType == "log:unsubscribe" && settings.antiOut) {
     if (author == logMessageData.leftParticipantId && author != botID) {
       api.addUserToGroup(author, threadID, (err) => {
-        if (!err) api.sendMessage("🚫 ممنوع الخروج! تمت إعادتك للمجموعة.", threadID);
+        if (!err) api.sendMessage(
+`╭────────────────╮
+  ⎔  مـنـع الـخـروج 🔄
+╰────────────────╯
+
+ ╰─▫ حـاولـت الـمـغـادرة.. تـمـت إعـادتـك تـلـقـائـيـاً 😏
+
+  ⎔────────────────⎔
+   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
+  ⎔────────────────⎔`, threadID);
       });
     }
   }

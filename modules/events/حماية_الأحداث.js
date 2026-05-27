@@ -5,7 +5,7 @@ module.exports.config = {
     name: "مراقب_الحماية",
     eventType: ["log:unsubscribe", "log:thread-name", "log:user-nickname"],
     version: "4.5.0",
-    credits: "Gemini",
+    credits: "Ryuzaki Dev",
     description: "المراقب الذكي الصارم"
 };
 
@@ -18,27 +18,41 @@ module.exports.run = async ({ api, event }) => {
     const { logMessageType, logMessageData, author, threadID } = event;
     const botID = api.getCurrentUserID();
 
-    // 🛡️ 1. مكافحة الخروج
     if (logMessageType === "log:unsubscribe" && settings.antileave) {
         if (logMessageData.leftParticipantId == author) {
             return api.addUserToGroup(author, threadID, (err) => {
-                if (err) return api.sendMessage("العب اغبى من انو ينضاف تاني 🐸", threadID);
-                api.sendMessage("مارق وين يحب 🐸؟", threadID);
+                if (err) return api.sendMessage(
+`╭────────────────╮
+  ⎔  مـنـع الـخـروج ❌
+╰────────────────╯
+
+ ╰─▫ حـاول الـمـغـادرة لـكـن تـعـذّر إعـادتـه
+
+  ⎔────────────────⎔
+   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
+  ⎔────────────────⎔`, threadID);
+                api.sendMessage(
+`╭────────────────╮
+  ⎔  مـنـع الـخـروج 🔄
+╰────────────────╯
+
+ ╰─▫ حـاولـت الـمـغـادرة.. تـمـت إعـادتـك تـلـقـائـيـاً 😏
+
+  ⎔────────────────⎔
+   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
+  ⎔────────────────⎔`, threadID);
             });
         }
     }
 
-    // فحص الادمن لبقية العمليات
     const threadInfo = await api.getThreadInfo(threadID);
     if (!threadInfo.adminIDs.some(i => i.id == botID)) return;
 
-    // 🛡️ 2. حماية الاسم
     if (logMessageType === "log:thread-name" && settings.antiname) {
         if (author == botID) return;
         return api.setTitle(settings.snapshot.name, threadID);
     }
 
-    // 🛡️ 3. حماية الكنيات
     if (logMessageType === "log:user-nickname" && settings.antinickname) {
         if (author == botID) return;
         const targetID = logMessageData.participantId;

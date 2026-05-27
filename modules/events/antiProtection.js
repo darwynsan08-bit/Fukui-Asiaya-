@@ -4,8 +4,7 @@ module.exports.config = {
   run: async function ({ api, event, Threads }) {
     const { threadID, logMessageType, logMessageData, author } = event;
     const botID = api.getCurrentUserID();
-    
-    // جلب الإعدادات
+
     const thread = await Threads.getData(threadID);
     const anti = thread.data.antiSettings || {};
 
@@ -13,28 +12,64 @@ module.exports.config = {
       case "log:thread-name":
         if (anti.antiChangeGroupName && author !== botID) {
           api.setTitle(thread.data.threadName || "Group", threadID);
-          api.sendMessage("🚫 منع تغيير اسم المجموعة مفعل!", threadID);
+          api.sendMessage(
+`╭────────────────╮
+  ⎔  حـمـايـة الاسـم 🛡️
+╰────────────────╯
+
+ ╰─▫ تـغـيـيـر اسـم الـمـجـمـوعـة مـحـظـور.. تـمـت إعـادتـه
+
+  ⎔────────────────⎔
+   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
+  ⎔────────────────⎔`, threadID);
         }
         break;
 
       case "log:thread-icon":
         if (anti.antiChangeGroupImage && author !== botID) {
-          api.sendMessage("🚫 منع تغيير الصورة مفعل! (سيتم تجاهل التغيير)", threadID);
+          api.sendMessage(
+`╭────────────────╮
+  ⎔  حـمـايـة الـصـورة 🛡️
+╰────────────────╯
+
+ ╰─▫ تـغـيـيـر صـورة الـمـجـمـوعـة مـحـظـور.. تـم تـجـاهـله
+
+  ⎔────────────────⎔
+   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
+  ⎔────────────────⎔`, threadID);
         }
         break;
 
       case "log:user-nickname":
         if (anti.antiChangeNickname && author !== botID) {
           api.setUserNickname(logMessageData.oldNickname || "", threadID, logMessageData.participantID);
-          api.sendMessage("🚫 منع تغيير الألقاب مفعل!", threadID);
+          api.sendMessage(
+`╭────────────────╮
+  ⎔  حـمـايـة الـكـنـيـات 🛡️
+╰────────────────╯
+
+ ╰─▫ تـغـيـيـر الألـقـاب مـحـظـور.. جـارٍ إلـغـاء الـتـغـيـيـر
+
+  ⎔────────────────⎔
+   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
+  ⎔────────────────⎔`, threadID);
         }
         break;
 
       case "log:unsubscribe":
         if (anti.antiOut && logMessageData.leftParticipantID !== botID) {
-          if (author === logMessageData.leftParticipantID) { // إذا خرج بنفسه
+          if (author === logMessageData.leftParticipantID) {
             api.addUserToGroup(logMessageData.leftParticipantID, threadID, (err) => {
-              if (!err) api.sendMessage("عاش يا وحش.. ممنوع الخروج هنا! تم إعادتك بنجاح.", threadID);
+              if (!err) api.sendMessage(
+`╭────────────────╮
+  ⎔  مـنـع الـخـروج 🔄
+╰────────────────╯
+
+ ╰─▫ حـاولـت الـمـغـادرة.. تـمـت إعـادتـك تـلـقـائـيـاً 😏
+
+  ⎔────────────────⎔
+   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
+  ⎔────────────────⎔`, threadID);
             });
           }
         }

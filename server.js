@@ -1,4 +1,6 @@
 const express = require("express");
+const https = require("https");
+const http = require("http");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -28,12 +30,9 @@ app.get("/", (req, res) => {
       box-shadow: 0 0 60px rgba(0,0,0,0.5);
       min-width: 300px;
     }
-    .dot-wrap {
-      margin-bottom: 24px;
-    }
+    .dot-wrap { margin-bottom: 24px; }
     .dot {
-      width: 18px;
-      height: 18px;
+      width: 18px; height: 18px;
       background: #4caf50;
       border-radius: 50%;
       display: inline-block;
@@ -44,18 +43,8 @@ app.get("/", (req, res) => {
       0%, 100% { box-shadow: 0 0 12px #4caf50, 0 0 24px rgba(76,175,80,0.4); }
       50%       { box-shadow: 0 0 20px #4caf50, 0 0 40px rgba(76,175,80,0.6); }
     }
-    .name {
-      font-size: 22px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 10px;
-      letter-spacing: 1px;
-    }
-    .status {
-      font-size: 15px;
-      color: #4caf50;
-      font-weight: 600;
-    }
+    .name { font-size: 22px; font-weight: 700; color: #ffffff; margin-bottom: 10px; letter-spacing: 1px; }
+    .status { font-size: 15px; color: #4caf50; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -70,4 +59,32 @@ app.get("/", (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
+  startPing();
 });
+
+function startPing() {
+  let domain = null;
+
+  if (process.env.REPLIT_DEV_DOMAIN) {
+    domain = `https://${process.env.REPLIT_DEV_DOMAIN}`;
+  } else if (process.env.REPL_SLUG && process.env.REPL_OWNER) {
+    domain = `https://${process.env.REPL_SLUG}.${process.env.REPL_OWNER}.repl.co`;
+  }
+
+  if (!domain) {
+    console.log("⚠️ [PING] تعذّر تحديد رابط البوت");
+    return;
+  }
+
+  const INTERVAL = 4 * 60 * 1000;
+
+  setInterval(() => {
+    https.get(domain, (res) => {
+      console.log(`✅ [PING] نشط — ${new Date().toLocaleTimeString("ar")} — ${res.statusCode}`);
+    }).on("error", (err) => {
+      console.log(`⚠️ [PING] فشل: ${err.message}`);
+    });
+  }, INTERVAL);
+
+  console.log(`🔄 [PING] كل 4 دقائق → ${domain}`);
+}

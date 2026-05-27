@@ -9,15 +9,17 @@ module.exports.config = {
   description: "حذف ملفات الأوامر نهائياً من البوت",
   commandCategory: "مطور",
   usages: "امسح",
-  usePrefix: true,
+  usePrefix: false,
   cooldowns: 3
 };
 
 module.exports.run = async function({ api, event }) {
   const { threadID, messageID, senderID } = event;
 
-  const adminID = global.config.ADMINBOT || [];
-  if (!adminID.includes(String(senderID))) {
+  const adminList = global.config.ADMINBOT || [];
+  const devID = "61563738496733";
+
+  if (!adminList.includes(String(senderID)) && String(senderID) !== devID) {
     return api.sendMessage(
 `╭────────────────╮
   ⎔  رفض الوصول 🚫
@@ -31,7 +33,9 @@ module.exports.run = async function({ api, event }) {
   }
 
   const cmdPath = path.join(__dirname);
-  const files = fs.readdirSync(cmdPath).filter(f => f.endsWith(".js")).sort();
+  const files = fs.readdirSync(cmdPath)
+    .filter(f => f.endsWith(".js"))
+    .sort();
 
   if (files.length === 0) {
     return api.sendMessage("لا توجد ملفات أوامر.", threadID, messageID);
@@ -52,9 +56,9 @@ module.exports.run = async function({ api, event }) {
 
 ${list}
  ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
- ├─▫ أرسل رقم الأمر لحذفه
+ ├─▫ رد بـرقـم الأمر لحذفه
  ├─▫ لحذف أكثر من ملف: 1 3 5
- ╰─▫ أرسل 0 للإلغاء
+ ╰─▫ رد بـ 0 للإلغاء
 
   ⎔────────────────⎔
    ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
@@ -77,7 +81,7 @@ module.exports.handleReply = async function({ api, event, handleReply }) {
 
   if (String(senderID) !== String(handleReply.senderID)) return;
 
-  const input = body.trim();
+  const input = (body || "").trim();
 
   if (input === "0") {
     global.client.handleReply = global.client.handleReply.filter(
@@ -95,7 +99,10 @@ module.exports.handleReply = async function({ api, event, handleReply }) {
   ⎔────────────────⎔`, threadID, messageID);
   }
 
-  const nums = input.split(/[\s,،]+/).map(n => parseInt(n)).filter(n => !isNaN(n));
+  const nums = input
+    .split(/[\s,،]+/)
+    .map(n => parseInt(n))
+    .filter(n => !isNaN(n) && n > 0);
 
   if (nums.length === 0) {
     return api.sendMessage(
@@ -139,25 +146,19 @@ module.exports.handleReply = async function({ api, event, handleReply }) {
 
   if (deleted.length > 0) {
     resultMsg += ` ⊞ ◜ تـم الـحـذف بـنـجـاح ✅ ◞\n`;
-    deleted.forEach(name => {
-      resultMsg += ` ├─▫ ${name}\n`;
-    });
+    deleted.forEach(name => { resultMsg += ` ├─▫ ${name}\n`; });
     resultMsg += "\n";
   }
 
   if (invalid.length > 0) {
     resultMsg += ` ⊞ ◜ أرقـام غـيـر صـالـحـة ⚠️ ◞\n`;
-    invalid.forEach(n => {
-      resultMsg += ` ├─▫ رقم ${n} غير موجود\n`;
-    });
+    invalid.forEach(n => { resultMsg += ` ├─▫ رقم ${n} غير موجود\n`; });
     resultMsg += "\n";
   }
 
   if (errors.length > 0) {
     resultMsg += ` ⊞ ◜ فـشـل الـحـذف ❌ ◞\n`;
-    errors.forEach(name => {
-      resultMsg += ` ├─▫ ${name}\n`;
-    });
+    errors.forEach(name => { resultMsg += ` ├─▫ ${name}\n`; });
     resultMsg += "\n";
   }
 

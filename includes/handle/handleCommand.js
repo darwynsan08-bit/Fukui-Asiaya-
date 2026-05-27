@@ -26,7 +26,7 @@ module.exports = function ({ api, models, Users, Threads, Currencies }) {
 
     const threadSetting = threadData.get(threadID) || {};
     
-    const prefix = threadSetting.hasOwnProperty("PREFIX") ? threadSetting.PREFIX : '/';
+    const prefix = threadSetting.hasOwnProperty("PREFIX") ? threadSetting.PREFIX : (global.config.PREFIX || '-');
     const prefixRegex = new RegExp(`^(<@!?${senderID}>|${escapeRegex(prefix)})\\s*`);
 
     if (!body) return;

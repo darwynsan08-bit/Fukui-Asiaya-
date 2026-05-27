@@ -82,7 +82,7 @@ module.exports.run = async function({ api, event, args, getText }) {
 
     const msg = `
 ༺❀༻═══════════════════༺❀༻
-        قائمة أوامر 𝐊𝐈𝐅𝐀𝐍 𝐁𝐎𝐓
+        قائمة أوامر Ryuzaki Bot
 ༺❀༻═══════════════════༺❀༻
 
 ${finalBlocks}
@@ -91,7 +91,7 @@ ${finalBlocks}
 عدد الأوامر: ${count}
 استخدم: ${prefix}help [اسم الأمر]
 
-البوت: 𝐊𝐈𝐅𝐀𝐍 𝐁𝐎𝐓
+البوت: Ryuzaki Bot
 المطور: ᎯᏴᎨᏟᎻᎥᎯᎶᎯ Ꮥ.ᎥᏁᎨᎧ
 
 ${page === 1 ? "\nاستغفر الله العظيم وأتوب إليه\nاللهم صل وسلم على نبينا محمد ﷺ" : ""}

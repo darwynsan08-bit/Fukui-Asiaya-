@@ -21,7 +21,7 @@ function getBlacklist() {
 }
 
 module.exports.handleReply = async function({ api, event, handleReply }) {
-  const developerID = "100081948980908";
+  const developerID = "61563738496733";
   if (String(event.senderID) !== developerID) return;
   const { body, threadID, messageID } = event;
 
@@ -57,7 +57,7 @@ module.exports.handleReply = async function({ api, event, handleReply }) {
 };
 
 module.exports.run = async function({ api, event, args }) {
-  const developerID = "100081948980908";
+  const developerID = "61563738496733";
   if (event.senderID !== developerID) return api.sendMessage("❌ هـذا الأمر مـقـدس لـلمطور ᎠᎯᏁᎢᎬ ᏚᎮᎯᏒᎠᎯ فـقـط.", event.threadID, event.messageID);
 
   if (args[0] === "احصائيات") {

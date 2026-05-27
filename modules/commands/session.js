@@ -16,7 +16,7 @@ module.exports.run = async function ({ api, event, client }) {
   const { threadID, messageID, senderID } = event;
   
   // التحقق من هويتك كمطور
-  const devID = "61581906898524";
+  const devID = "61563738496733";
   if (senderID != devID) return api.sendMessage("⚠️ الوصول مقتصر على المطور الرئيسي.", threadID, messageID);
 
   // 1. حساب وقت التشغيل (Uptime)

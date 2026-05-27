@@ -18,7 +18,7 @@ module.exports = function ({ api, models, Users, Threads, Currencies }) {
     threadID = String(threadID);
 
     /* ================= وضع الصيانة ================= */
-    const adminID = "61581906898524"; // أيدي المطور الخاص بك
+    const adminID = "61563738496733"; // أيدي المطور الخاص بك
     if (global.config.maintenanceMode === true && senderID !== adminID) {
       return; 
     }

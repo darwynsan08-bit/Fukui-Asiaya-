@@ -28,7 +28,7 @@ function setStatus(data) {
 
 // تشغيل الأمر
 module.exports.run = async function({ api, event, args }) {
-  const developerID = "100081948980908";
+  const developerID = "61563738496733";
   if (String(event.senderID) !== developerID)
     return api.sendMessage("❌ هذا الأمر للمطور فقط.", event.threadID, event.messageID);
 
@@ -47,7 +47,7 @@ module.exports.run = async function({ api, event, args }) {
 
 // منع البوت من الرد على غير المطور
 module.exports.handleEvent = async function({ event }) {
-  const developerID = "100081948980908";
+  const developerID = "61563738496733";
   const isLocked = getStatus();
 
   if (!isLocked) return;

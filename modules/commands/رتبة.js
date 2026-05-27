@@ -31,7 +31,7 @@ const ranks = [
 ];
 
 // معرف المطور
-const devID = "100081948980908";
+const devID = "61563738496733";
 
 module.exports.config = {
   name: "رتبة",

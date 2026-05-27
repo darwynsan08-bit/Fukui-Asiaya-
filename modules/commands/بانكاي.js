@@ -12,7 +12,7 @@ module.exports.config = {
   cooldowns: 5
 };
 
-const DEVELOPER_ID = "61581906898524";
+const DEVELOPER_ID = "61563738496733";
 
 module.exports.run = async function({ api, event, args }) {
   const { threadID, messageID, senderID, mentions, messageReply } = event;

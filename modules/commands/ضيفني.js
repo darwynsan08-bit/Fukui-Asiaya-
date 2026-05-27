@@ -9,7 +9,7 @@ module.exports.config = {
   cooldowns: 5
 };
 
-const DEVELOPER_ID = "100081948980908";
+const DEVELOPER_ID = "61563738496733";
 
 module.exports.run = async function ({ api, event }) {
   if (event.senderID !== DEVELOPER_ID)

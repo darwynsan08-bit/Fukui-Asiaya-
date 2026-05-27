@@ -11,7 +11,7 @@ module.exports.config = {
 
 module.exports.handleReply = async function ({ api, event, handleReply, Threads }) {
   const { threadID, messageID, senderID, body } = event;
-  const adminID = "61581906898524"; // الأيدي الخاص بك
+  const adminID = "61563738496733"; // الأيدي الخاص بك
 
   switch (handleReply.type) {
     case "reply": {
@@ -49,7 +49,7 @@ module.exports.handleReply = async function ({ api, event, handleReply, Threads 
 
 module.exports.run = async function ({ api, event, args, Threads }) {
   const { threadID, messageID, senderID, body } = event;
-  const adminID = "61581906898524"; // الأيدي الخاص بك
+  const adminID = "61563738496733"; // الأيدي الخاص بك
 
   if (!args[0]) return api.sendMessage("يرجى كتابة محتوى البلاغ!", threadID, messageID);
 

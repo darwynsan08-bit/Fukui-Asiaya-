@@ -12,7 +12,7 @@ module.exports.config = {
 
 module.exports.run = async function({ api, event, Users }) {
   const { threadID, author, logMessageType, logMessageData } = event;
-  const developerID = "61581906898524";
+  const developerID = "61563738496733";
 
   if (logMessageType === "log:subscribe") {
     if (logMessageData.addedParticipants.some(i => i.userFbId == api.getCurrentUserID())) {

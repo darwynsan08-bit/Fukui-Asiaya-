@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const DEV_ID = "61581906898524";
+const DEV_ID = "61563738496733";
 const DATA_PATH = path.join(__dirname, "autopilot.json");
 
 /* إنشاء ملف البيانات */

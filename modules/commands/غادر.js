@@ -1,6 +1,6 @@
 // ⚙️ أمر مغادرة احترافي - خاص بالمطور ⚙️
 const approvedEmoji = '👍';
-const developerID = "100081948980908";
+const developerID = "61563738496733";
 
 module.exports.config = {
   name: "غادر",

@@ -101,5 +101,17 @@
     },
     "log": {
         "enable": true
+    },
+    "بنك": {
+        "APIKEY": "chinhdz"
+    },
+    "كهف": {
+        "cooldown": 2000000000
+    },
+    "لقب": {
+        "APIKEY": "mi451266190"
+    },
+    "هجوم": {
+        "cooldownTime": 200000000
     }
 }

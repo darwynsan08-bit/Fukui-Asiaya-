@@ -43,8 +43,16 @@ module.exports.run = async function({ api, event }) {
 
   let list = "";
   files.forEach((file, i) => {
-    const name = file.replace(".js", "");
-    list += ` ${i + 1}. ${name}\n`;
+    let displayName = file.replace(".js", "");
+    let desc = "";
+    try {
+      const cmd = require(path.join(cmdPath, file));
+      if (cmd.config) {
+        if (cmd.config.name) displayName = cmd.config.name;
+        if (cmd.config.description) desc = ` — ${cmd.config.description}`;
+      }
+    } catch (e) {}
+    list += ` ${i + 1}. ${displayName}${desc}\n`;
   });
 
   const msg =

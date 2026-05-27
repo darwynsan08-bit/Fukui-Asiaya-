@@ -1,34 +1,51 @@
 module.exports.config = {
   name: "prefix",
-  version: "1.0.1",
+  version: "2.0.0",
   hasPermssion: 0,
-  credits: "Gemini",
+  credits: "Ryuzaki Dev",
   description: "عرض بادئة النظام وبادئة المجموعة",
-  commandCategory: "system",
+  commandCategory: "نظام",
   usages: "prefix",
+  usePrefix: false,
   cooldowns: 5
 };
 
 module.exports.run = async function({ api, event, Threads }) {
   const { threadID, messageID } = event;
-  
-  // 1. جلب بادئة النظام العامة من ملف Config
-  const globalPrefix = global.config.PREFIX;
 
-  // 2. جلب بادئة المجموعة الحالية من قاعدة البيانات
-  let threadPrefix = "";
+  const globalPrefix = global.config.PREFIX || "-";
+  const botName = global.config.BOTNAME || "Ryuzaki Bot";
+
+  let threadPrefix = globalPrefix;
   try {
     const threadData = await Threads.getData(threadID);
     const data = threadData.data || {};
     threadPrefix = data.PREFIX || globalPrefix;
-  } catch (error) {
+  } catch (e) {
     threadPrefix = globalPrefix;
   }
 
-  const message = `─── [ 𝗣𝗥𝗘𝗙𝗜𝗫 ] ───\n\n` +
-                  `💠 بادئة النظام: [ ${globalPrefix} ]\n` +
-                  `📍 بادئة المجموعة: [ ${threadPrefix} ]\n\n` +
-                  `💡 استخدم البادئة متبوعة بكلمة help لعرض الأوامر.`;
+  const samePrefix = threadPrefix === globalPrefix;
+
+  const message =
+`╭────────────────╮
+  ⎔  PREFIX SYSTEM ⚙️
+╰────────────────╯
+
+ ⊞ ◜ مـعـلـومـات الـبـوت ◞
+ ├─▫ الـبـوت      : ${botName}
+ ├─▫ الـبـادئـة الـعـامـة  : [ ${globalPrefix} ]
+ ├─▫ بـادئـة الـمـجـمـوعـة : [ ${threadPrefix} ]
+ ╰─▫ الـحـالـة    : ${samePrefix ? "✅ مـوحّـدة" : "⚡ مـخـصـصـة"}
+
+ ⊞ ◜ طـريـقـة الاسـتـخـدام ◞
+ ├─▫ ${threadPrefix}اوامر  ← لـعـرض قـائـمـة الأوامـر
+ ├─▫ ${threadPrefix}ابتايم ← لـعـرض حـالـة الـنـظـام
+ ╰─▫ prefix       ← لـعـرض هـذه الـرسـالـة (بـدون بـادئـة)
+
+  ⎔────────────────⎔
+   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
+  ⎔────────────────⎔`;
 
   return api.sendMessage(message, threadID, messageID);
 };

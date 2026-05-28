@@ -1,18 +1,17 @@
-const Jimp = require("jimp");
 const axios = require("axios");
 const fs = require("fs");
 const path = require("path");
 
 module.exports.config = {
   name: "تعديل",
-  version: "1.0.0",
+  version: "2.0.0",
   hasPermssion: 0,
   credits: "Ryuzaki Dev",
-  description: "تعديل الصور بمواصفاتك",
+  description: "تعديل الصور بالذكاء الاصطناعي — صف ما تريد",
   commandCategory: "صور",
-  usages: "تعديل [تأثير] | رد على صورة",
+  usages: "تعديل [وصف التعديل]",
   usePrefix: true,
-  cooldowns: 5
+  cooldowns: 15
 };
 
 const HELP_MSG =
@@ -20,136 +19,73 @@ const HELP_MSG =
   ⎔  تعديل الصور 🎨
 ╰────────────────╯
 
- ⊞ ◜ التأثيرات المتاحة ◞
- ├─▫ أبيض         ← أبيض وأسود
- ├─▫ عكس          ← عكس الألوان
- ├─▫ ضبابي        ← تمويه الصورة
- ├─▫ سطوع         ← زيادة السطوع
- ├─▫ تعتيم        ← تعتيم الصورة
- ├─▫ تباين        ← زيادة التباين
- ├─▫ حدة          ← تحسين الوضوح
- ├─▫ دوران        ← تدوير 90 درجة
- ├─▫ عكسي         ← قلب الصورة أفقياً
- ├─▫ تصغير        ← تصغير الحجم
- ╰─▫ دمج [لون]    ← دمج لون (أحمر/أزرق/أخضر)
-
  ⊞ ◜ طريقة الاستخدام ◞
- ╰─▫ رد على صورة + -تعديل [التأثير]
+ ╰─▫ اكتب -تعديل [وصف ما تريد]
+
+ ⊞ ◜ أمثلة ◞
+ ├─▫ -تعديل شخص يشرب شاي
+ ├─▫ -تعديل امرأة بثوب أحمر
+ ├─▫ -تعديل محارب ساموراي
+ ├─▫ -تعديل بطل أنمي درع ذهبي
+ ╰─▫ -تعديل قط يلعب بالكمبيوتر
 
   ⎔────────────────⎔
    ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
   ⎔────────────────⎔`;
 
-module.exports.run = async function({ api, event, args }) {
-  const { threadID, messageID, messageReply } = event;
+module.exports.run = async function({ api, event, args, Users }) {
+  const { threadID, messageID, senderID, messageReply } = event;
 
-  if (!args[0]) return api.sendMessage(HELP_MSG, threadID, messageID);
+  const prompt = args.join(" ").trim();
+  if (!prompt) return api.sendMessage(HELP_MSG, threadID, messageID);
 
-  const effect = args[0].trim();
-
-  let imageUrl = null;
-
-  if (messageReply && messageReply.attachments && messageReply.attachments.length > 0) {
-    const att = messageReply.attachments.find(a => a.type === "photo" || a.type === "sticker");
-    if (att) imageUrl = att.url || att.previewUrl;
-  }
-
-  if (!imageUrl && event.attachments && event.attachments.length > 0) {
-    const att = event.attachments.find(a => a.type === "photo" || a.type === "sticker");
-    if (att) imageUrl = att.url || att.previewUrl;
-  }
-
-  if (!imageUrl) {
-    return api.sendMessage(
+  const waiting = await api.sendMessage(
 `╭────────────────╮
-  ⎔  خطأ ❌
+  ⎔  جاري التوليد 🎨
 ╰────────────────╯
- ╰─▫ ارسل أو رد على صورة مع الأمر
+ ╰─▫ الذكاء الاصطناعي يعمل...
+ ╰─▫ "${prompt}"
 
   ⎔────────────────⎔
    ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
-  ⎔────────────────⎔`, threadID, messageID);
-  }
-
-  api.sendMessage("⏳ جاري تعديل الصورة...", threadID, messageID);
+  ⎔────────────────⎔`, threadID);
 
   try {
-    const resp = await axios.get(imageUrl, { responseType: "arraybuffer" });
-    const buffer = Buffer.from(resp.data);
-    const img = await Jimp.read(buffer);
+    // بناء البرومبت — إذا في صورة مرسلة نذكرها في الوصف
+    let fullPrompt = prompt;
 
-    switch (effect) {
-      case "أبيض":
-      case "ابيض":
-        img.greyscale();
-        break;
+    const hasReplyImage = messageReply
+      && messageReply.attachments
+      && messageReply.attachments.some(a => a.type === "photo" || a.type === "sticker");
 
-      case "عكس":
-        img.invert();
-        break;
+    const hasDirectImage = event.attachments
+      && event.attachments.some(a => a.type === "photo" || a.type === "sticker");
 
-      case "ضبابي":
-      case "ضباب":
-        img.blur(8);
-        break;
-
-      case "سطوع":
-        img.brightness(0.4);
-        break;
-
-      case "تعتيم":
-        img.brightness(-0.4);
-        break;
-
-      case "تباين":
-        img.contrast(0.5);
-        break;
-
-      case "حدة":
-        img.contrast(0.3).quality(100);
-        break;
-
-      case "دوران":
-      case "دوار":
-        img.rotate(90);
-        break;
-
-      case "عكسي":
-        img.flip(true, false);
-        break;
-
-      case "تصغير":
-        img.resize(400, Jimp.AUTO);
-        break;
-
-      case "دمج": {
-        const color = args[1] || "أحمر";
-        if (color === "أحمر" || color === "احمر") {
-          img.color([{ apply: "mix", params: [{ r: 255, g: 0, b: 0 }, 40] }]);
-        } else if (color === "أزرق" || color === "ازرق") {
-          img.color([{ apply: "mix", params: [{ r: 0, g: 0, b: 255 }, 40] }]);
-        } else if (color === "أخضر" || color === "اخضر") {
-          img.color([{ apply: "mix", params: [{ r: 0, g: 255, b: 0 }, 40] }]);
-        } else {
-          img.color([{ apply: "mix", params: [{ r: 255, g: 165, b: 0 }, 40] }]);
-        }
-        break;
-      }
-
-      default:
-        return api.sendMessage(HELP_MSG, threadID, messageID);
+    if (hasReplyImage || hasDirectImage) {
+      fullPrompt = `${prompt}, highly detailed, realistic, 4k quality`;
     }
 
-    const outPath = path.join(__dirname, `edit_${Date.now()}.png`);
-    await img.writeAsync(outPath);
+    // توليد عبر Pollinations AI (مجاني بالكامل)
+    const seed = Math.floor(Math.random() * 999999);
+    const encodedPrompt = encodeURIComponent(fullPrompt);
+    const url = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=768&height=768&seed=${seed}&model=flux&nologo=true&enhance=true`;
+
+    const resp = await axios.get(url, {
+      responseType: "arraybuffer",
+      timeout: 60000,
+      headers: { "User-Agent": "Mozilla/5.0" }
+    });
+
+    const outPath = path.join(__dirname, `ai_edit_${Date.now()}.jpg`);
+    fs.writeFileSync(outPath, Buffer.from(resp.data));
 
     await api.sendMessage(
       {
         body:
 `╭────────────────╮
-  ⎔  تم التعديل ✅
+  ⎔  تم التوليد ✅
 ╰────────────────╯
- ╰─▫ التأثير: ${effect}
+ ╰─▫ "${prompt}"
 
   ⎔────────────────⎔
    ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
@@ -161,12 +97,12 @@ module.exports.run = async function({ api, event, args }) {
     );
 
   } catch (e) {
-    console.error("[تعديل]", e.message);
+    console.error("[تعديل AI]", e.message);
     api.sendMessage(
 `╭────────────────╮
-  ⎔  فشل التعديل ❌
+  ⎔  فشل التوليد ❌
 ╰────────────────╯
- ╰─▫ ${e.message}
+ ╰─▫ حاول مرة أخرى أو غير الوصف
 
   ⎔────────────────⎔
    ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬

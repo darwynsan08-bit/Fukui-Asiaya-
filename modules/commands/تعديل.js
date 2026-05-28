@@ -4,19 +4,19 @@ const path = require("path");
 
 module.exports.config = {
   name: "تعديل",
-  version: "2.0.0",
+  version: "3.0.0",
   hasPermssion: 0,
   credits: "Ryuzaki Dev",
-  description: "تعديل الصور بالذكاء الاصطناعي — صف ما تريد",
+  description: "توليد صور بالذكاء الاصطناعي — صف ما تريد",
   commandCategory: "صور",
-  usages: "تعديل [وصف التعديل]",
+  usages: "تعديل [وصف]",
   usePrefix: true,
   cooldowns: 15
 };
 
 const HELP_MSG =
 `╭────────────────╮
-  ⎔  تعديل الصور 🎨
+  ⎔  توليد صور AI 🎨
 ╰────────────────╯
 
  ⊞ ◜ طريقة الاستخدام ◞
@@ -33,51 +33,74 @@ const HELP_MSG =
    ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
   ⎔────────────────⎔`;
 
-module.exports.run = async function({ api, event, args, Users }) {
-  const { threadID, messageID, senderID, messageReply } = event;
+// توليد عبر HuggingFace FLUX
+async function generateWithHF(prompt, token) {
+  const resp = await axios.post(
+    "https://api-inference.huggingface.co/models/black-forest-labs/FLUX.1-schnell",
+    { inputs: prompt },
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json"
+      },
+      responseType: "arraybuffer",
+      timeout: 90000
+    }
+  );
+  return resp.data;
+}
+
+// توليد عبر Pollinations (احتياطي)
+async function generateWithPollinations(prompt) {
+  const seed = Math.floor(Math.random() * 999999);
+  const encoded = encodeURIComponent(prompt);
+  const url = `https://image.pollinations.ai/prompt/${encoded}?width=768&height=768&seed=${seed}&model=flux&nologo=true&enhance=true`;
+  const resp = await axios.get(url, {
+    responseType: "arraybuffer",
+    timeout: 60000,
+    headers: { "User-Agent": "Mozilla/5.0" }
+  });
+  return resp.data;
+}
+
+module.exports.run = async function({ api, event, args }) {
+  const { threadID, messageID } = event;
 
   const prompt = args.join(" ").trim();
   if (!prompt) return api.sendMessage(HELP_MSG, threadID, messageID);
 
-  const waiting = await api.sendMessage(
+  const hfToken = (global.config["تعديل"] || {}).HF_TOKEN || "";
+  const useHF = hfToken && hfToken !== "ضع_مفتاحك_هنا";
+  const apiName = useHF ? "FLUX (HuggingFace) ✨" : "Pollinations AI 🌸";
+
+  await api.sendMessage(
 `╭────────────────╮
   ⎔  جاري التوليد 🎨
 ╰────────────────╯
- ╰─▫ الذكاء الاصطناعي يعمل...
- ╰─▫ "${prompt}"
+ ├─▫ النموذج : ${apiName}
+ ╰─▫ الوصف   : "${prompt}"
 
   ⎔────────────────⎔
    ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
   ⎔────────────────⎔`, threadID);
 
   try {
-    // بناء البرومبت — إذا في صورة مرسلة نذكرها في الوصف
-    let fullPrompt = prompt;
+    let imgData;
 
-    const hasReplyImage = messageReply
-      && messageReply.attachments
-      && messageReply.attachments.some(a => a.type === "photo" || a.type === "sticker");
-
-    const hasDirectImage = event.attachments
-      && event.attachments.some(a => a.type === "photo" || a.type === "sticker");
-
-    if (hasReplyImage || hasDirectImage) {
-      fullPrompt = `${prompt}, highly detailed, realistic, 4k quality`;
+    if (useHF) {
+      try {
+        imgData = await generateWithHF(prompt, hfToken);
+      } catch (hfErr) {
+        console.error("[تعديل HF]", hfErr.message);
+        // لو فشل HuggingFace نرجع للاحتياطي
+        imgData = await generateWithPollinations(prompt);
+      }
+    } else {
+      imgData = await generateWithPollinations(prompt);
     }
 
-    // توليد عبر Pollinations AI (مجاني بالكامل)
-    const seed = Math.floor(Math.random() * 999999);
-    const encodedPrompt = encodeURIComponent(fullPrompt);
-    const url = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=768&height=768&seed=${seed}&model=flux&nologo=true&enhance=true`;
-
-    const resp = await axios.get(url, {
-      responseType: "arraybuffer",
-      timeout: 60000,
-      headers: { "User-Agent": "Mozilla/5.0" }
-    });
-
-    const outPath = path.join(__dirname, `ai_edit_${Date.now()}.jpg`);
-    fs.writeFileSync(outPath, Buffer.from(resp.data));
+    const outPath = path.join(__dirname, `ai_img_${Date.now()}.jpg`);
+    fs.writeFileSync(outPath, Buffer.from(imgData));
 
     await api.sendMessage(
       {
@@ -85,7 +108,8 @@ module.exports.run = async function({ api, event, args, Users }) {
 `╭────────────────╮
   ⎔  تم التوليد ✅
 ╰────────────────╯
- ╰─▫ "${prompt}"
+ ├─▫ النموذج : ${apiName}
+ ╰─▫ الوصف   : "${prompt}"
 
   ⎔────────────────⎔
    ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬

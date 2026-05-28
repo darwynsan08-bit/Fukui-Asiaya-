@@ -1,1 +1,11 @@
-{"smartMode":true,"isDevAway":false,"awayUntil":0,"activateTime":0,"lastReportTime":1779871708879,"adminActions":{},"logs":[],"groupLocked":false,"autoReply":true}
+{
+  "smartMode": true,
+  "isDevAway": false,
+  "awayUntil": 0,
+  "activateTime": 0,
+  "lastReportTime": 1779871708879,
+  "adminActions": {},
+  "logs": [],
+  "groupLocked": false,
+  "autoReply": true
+}

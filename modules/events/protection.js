@@ -19,15 +19,16 @@ module.exports.run = async function({ api, event, Threads }) {
   if (logMessageType == "log:thread-name" && settings.name && author != botID) {
     api.setTitle(threadData.lastOriginalName || "", threadID);
     api.sendMessage(
-`╭────────────────╮
-  ⎔  حـمـايـة الاسـم 🛡️
-╰────────────────╯
+`╭─◦─◦─◦─◦─◦─◦─◦─◦─◦─╮
+  🛡️  حـمـايـة الاسـم
+╰─◦─◦─◦─◦─◦─◦─◦─◦─◦─╯
 
- ╰─▫ تـم رصـد تـغـيـيـر الاسـم.. تـمـت إعـادتـه تـلـقـائـيـاً
+  ◈ تـم رصـد تـغـيـيـر الاسـم
+  ◈ تـمـت إعـادتـه تـلـقـائـيـاً ✅
 
-  ⎔────────────────⎔
-   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
-  ⎔────────────────⎔`, threadID);
+━━━━━━━━━━━━━━━━━━━━━
+    ✦  ᎪᏆᎾ ᏴᎾᎢ  ✦
+━━━━━━━━━━━━━━━━━━━━━`, threadID);
   }
 
   if (logMessageType == "log:user-nickname" && settings.nick && author != botID) {
@@ -35,15 +36,16 @@ module.exports.run = async function({ api, event, Threads }) {
     const oldNick = (threadData.lastOriginalNicks || {})[participant_id] || "";
     api.changeNickname(oldNick, threadID, participant_id);
     api.sendMessage(
-`╭────────────────╮
-  ⎔  حـمـايـة الـكـنـيـات 🛡️
-╰────────────────╯
+`╭─◦─◦─◦─◦─◦─◦─◦─◦─◦─╮
+  🏷️  حـمـايـة الـكـنـيـات
+╰─◦─◦─◦─◦─◦─◦─◦─◦─◦─╯
 
- ╰─▫ تـم رصـد تـغـيـيـر كـنـيـة.. جـارٍ إلـغـاء الـتـغـيـيـر
+  ◈ تـم رصـد تـغـيـيـر كـنـيـة
+  ◈ جـارٍ إلـغـاء الـتـغـيـيـر ↩️
 
-  ⎔────────────────⎔
-   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
-  ⎔────────────────⎔`, threadID);
+━━━━━━━━━━━━━━━━━━━━━
+    ✦  ᎪᏆᎾ ᏴᎾᎢ  ✦
+━━━━━━━━━━━━━━━━━━━━━`, threadID);
   }
 
   if (logMessageType == "log:thread-icon" && settings.icon && author != botID) {
@@ -51,15 +53,16 @@ module.exports.run = async function({ api, event, Threads }) {
     if (fs.existsSync(path)) {
       api.changeGroupImage(fs.createReadStream(path), threadID);
       api.sendMessage(
-`╭────────────────╮
-  ⎔  حـمـايـة الـصـورة 🛡️
-╰────────────────╯
+`╭─◦─◦─◦─◦─◦─◦─◦─◦─◦─╮
+  🖼️  حـمـايـة الـصـورة
+╰─◦─◦─◦─◦─◦─◦─◦─◦─◦─╯
 
- ╰─▫ تـم رصـد تـغـيـيـر الـصـورة.. تـمـت إعـادتـهـا تـلـقـائـيـاً
+  ◈ تـم رصـد تـغـيـيـر الـصـورة
+  ◈ تـمـت إعـادتـهـا تـلـقـائـيـاً ✅
 
-  ⎔────────────────⎔
-   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
-  ⎔────────────────⎔`, threadID);
+━━━━━━━━━━━━━━━━━━━━━
+    ✦  ᎪᏆᎾ ᏴᎾᎢ  ✦
+━━━━━━━━━━━━━━━━━━━━━`, threadID);
     }
   }
 
@@ -67,15 +70,16 @@ module.exports.run = async function({ api, event, Threads }) {
     if (author == logMessageData.leftParticipantId && author != botID) {
       api.addUserToGroup(author, threadID, (err) => {
         if (!err) api.sendMessage(
-`╭────────────────╮
-  ⎔  مـنـع الـخـروج 🔄
-╰────────────────╯
+`╭─◦─◦─◦─◦─◦─◦─◦─◦─◦─╮
+  🔄  مـنـع الـخـروج
+╰─◦─◦─◦─◦─◦─◦─◦─◦─◦─╯
 
- ╰─▫ حـاولـت الـمـغـادرة.. تـمـت إعـادتـك تـلـقـائـيـاً 😏
+  ◈ حـاولـت الـمـغـادرة.. لـن يـنـفـع 😏
+  ◈ تـمـت إعـادتـك تـلـقـائـيـاً ✅
 
-  ⎔────────────────⎔
-   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
-  ⎔────────────────⎔`, threadID);
+━━━━━━━━━━━━━━━━━━━━━
+    ✦  ᎪᏆᎾ ᏴᎾᎢ  ✦
+━━━━━━━━━━━━━━━━━━━━━`, threadID);
       });
     }
   }

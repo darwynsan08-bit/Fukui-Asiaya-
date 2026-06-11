@@ -10,16 +10,16 @@ module.exports.run = async function({ api, event }) {
     const kickedUser = event.logMessageData.leftParticipant;
     if (kickedUser) {
       const message =
-`╭────────────────╮
-  ⎔  إشـعـار طـرد 🚫
-╰────────────────╯
+`╭─◦─◦─◦─◦─◦─◦─◦─◦─◦─╮
+  🚫  إشـعـار طـرد
+╰─◦─◦─◦─◦─◦─◦─◦─◦─◦─╯
 
- ├─▫ الـعـضـو : ${kickedUser.fullName}
- ╰─▫ تـم طـرده مـن الـمـجـمـوعـة
+  ◈ الـعـضـو : ${kickedUser.fullName}
+  ◈ تـم طـرده مـن الـمـجـمـوعـة 🔨
 
-  ⎔────────────────⎔
-   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
-  ⎔────────────────⎔`;
+━━━━━━━━━━━━━━━━━━━━━
+    ✦  ᎪᏆᎾ ᏴᎾᎢ  ✦
+━━━━━━━━━━━━━━━━━━━━━`;
       await api.sendMessage(message, event.threadID);
     }
   } catch (err) {

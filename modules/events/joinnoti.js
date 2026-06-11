@@ -17,20 +17,20 @@ module.exports.run = async function({ api, event, Users }) {
   if (logMessageType === "log:subscribe") {
     if (logMessageData.addedParticipants.some(i => i.userFbId == api.getCurrentUserID())) {
       if (author !== developerID) return;
-      api.changeNickname(`✦ ${global.config.BOTNAME || "Ryuzaki Bot"}`, threadID, api.getCurrentUserID());
+      api.changeNickname(`✦ ${global.config.BOTNAME || "ᎪᏆᎾ ᏴᎾᎢ"}`, threadID, api.getCurrentUserID());
       const botMsg =
-`╭──────────────────╮
-  ⎔  تـم الاتـصـال بـنـجـاح ✅
-╰──────────────────╯
+`╭─◦─◦─◦─◦─◦─◦─◦─◦─◦─╮
+  ✅  تـم الاتـصـال بـنـجـاح
+╰─◦─◦─◦─◦─◦─◦─◦─◦─◦─╯
 
- ├─▫ الـبـوت   : ${global.config.BOTNAME || "Ryuzaki Bot"}
- ├─▫ الـبـادئـة : [ ${global.config.PREFIX} ]
- ├─▫ الـمـطـور  : ʀʏᴜᴢᴀᴋɪ
- ╰─▫ الأوامر  : ${global.config.PREFIX}اوامر
+  ◈ الـبـوت    : ${global.config.BOTNAME || "ᎪᏆᎾ ᏴᎾᎢ"}
+  ◈ الـبـادئـة : [ ${global.config.PREFIX} ]
+  ◈ الـمـطـور  : ʀʏᴜᴢᴀᴋɪ
+  ◈ الأوامـر  : ${global.config.PREFIX}اوامر
 
-  ⎔────────────────⎔
-   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
-  ⎔────────────────⎔`;
+━━━━━━━━━━━━━━━━━━━━━
+    ✦  ᎪᏆᎾ ᏴᎾᎢ  ✦
+━━━━━━━━━━━━━━━━━━━━━`;
       return api.sendMessage(botMsg, threadID);
     }
 
@@ -42,20 +42,19 @@ module.exports.run = async function({ api, event, Users }) {
       const adderName = authorData?.name || "رابط الدعوة";
       const time = require("moment-timezone").tz("Africa/Khartoum").format("hh:mm A ◦ DD/MM/YYYY");
       const msg =
-`╭────────────────╮
-  ⎔  أهـلاً وسـهـلاً 🎉
-╰────────────────╯
+`╭─◦─◦─◦─◦─◦─◦─◦─◦─◦─╮
+  🎉  أهـلاً وسـهـلاً
+╰─◦─◦─◦─◦─◦─◦─◦─◦─◦─╯
 
- ⊞ ◜ مـرحـبـاً بـك ◞
- ├─▫ الـعـضـو   : ${nameArray.join(", ")}
- ├─▫ الـمـجـمـوعـة : ${threadInfo.threadName}
- ├─▫ أضـافـك    : ${adderName}
- ├─▫ تـرتـيـبـك  : #${threadInfo.participantIDs.length}
- ╰─▫ وقـت الانـضـمـام : ${time}
+  ◈ الـعـضـو    : ${nameArray.join(", ")}
+  ◈ الـمـجـمـوعـة : ${threadInfo.threadName}
+  ◈ أضـافـك    : ${adderName}
+  ◈ تـرتـيـبـك  : #${threadInfo.participantIDs.length}
+  ◈ وقـت الانـضـمـام : ${time}
 
-  ⎔────────────────⎔
-   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
-  ⎔────────────────⎔`;
+━━━━━━━━━━━━━━━━━━━━━
+    ✦  ᎪᏆᎾ ᏴᎾᎢ  ✦
+━━━━━━━━━━━━━━━━━━━━━`;
       return api.sendMessage({ body: msg, mentions }, threadID);
     } catch (e) { console.log(e); }
   }
@@ -66,40 +65,41 @@ module.exports.run = async function({ api, event, Users }) {
 
     if (author != leftID) {
       return api.sendMessage(
-`╭────────────────╮
-  ⎔  إشـعـار طـرد 🚫
-╰────────────────╯
+`╭─◦─◦─◦─◦─◦─◦─◦─◦─◦─╮
+  🚫  إشـعـار طـرد
+╰─◦─◦─◦─◦─◦─◦─◦─◦─◦─╯
 
- ╰─▫ تـم طـرد عـضـو مـن الـمـجـمـوعـة
+  ◈ تـم طـرد عـضـو مـن الـمـجـمـوعـة 🔨
 
-  ⎔────────────────⎔
-   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
-  ⎔────────────────⎔`, threadID);
+━━━━━━━━━━━━━━━━━━━━━
+    ✦  ᎪᏆᎾ ᏴᎾᎢ  ✦
+━━━━━━━━━━━━━━━━━━━━━`, threadID);
     }
 
     api.addUserToGroup(leftID, threadID, (err) => {
       if (err) {
         return api.sendMessage(
-`╭────────────────╮
-  ⎔  إشـعـار مـغـادرة 🚪
-╰────────────────╯
+`╭─◦─◦─◦─◦─◦─◦─◦─◦─◦─╮
+  🚪  إشـعـار مـغـادرة
+╰─◦─◦─◦─◦─◦─◦─◦─◦─◦─╯
 
- ╰─▫ حـاول الـمـغـادرة لـكـن تـعـذّر إعـادتـه
+  ◈ حـاول الـمـغـادرة لـكـن تـعـذّر إعـادتـه ❌
 
-  ⎔────────────────⎔
-   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
-  ⎔────────────────⎔`, threadID);
+━━━━━━━━━━━━━━━━━━━━━
+    ✦  ᎪᏆᎾ ᏴᎾᎢ  ✦
+━━━━━━━━━━━━━━━━━━━━━`, threadID);
       } else {
         return api.sendMessage(
-`╭────────────────╮
-  ⎔  إشـعـار مـغـادرة 🔄
-╰────────────────╯
+`╭─◦─◦─◦─◦─◦─◦─◦─◦─◦─╮
+  🔄  إشـعـار مـغـادرة
+╰─◦─◦─◦─◦─◦─◦─◦─◦─◦─╯
 
- ╰─▫ حـاول الـمـغـادرة.. تـمـت إعـادتـه تـلـقـائـيـاً 😏
+  ◈ حـاول الـمـغـادرة.. لـن يـنـفـع 😏
+  ◈ تـمـت إعـادتـه تـلـقـائـيـاً ✅
 
-  ⎔────────────────⎔
-   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
-  ⎔────────────────⎔`, threadID);
+━━━━━━━━━━━━━━━━━━━━━
+    ✦  ᎪᏆᎾ ᏴᎾᎢ  ✦
+━━━━━━━━━━━━━━━━━━━━━`, threadID);
       }
     });
   }

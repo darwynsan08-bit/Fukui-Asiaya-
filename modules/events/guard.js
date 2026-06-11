@@ -5,7 +5,7 @@ module.exports.config = {
     name: "guard",
     eventType: ["log:subscribe", "log:unsubscribe", "log:thread-name", "log:user-nickname", "message"],
     version: "1.1.0",
-    credits: "Ryuzaki Dev",
+    credits: "اوتو Dev",
     description: "مراقب الحماية مع إشعارات التحذير"
 };
 

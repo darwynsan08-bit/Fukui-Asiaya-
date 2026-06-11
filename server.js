@@ -10,7 +10,7 @@ app.get("/", (req, res) => {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ryuzaki Bot</title>
+  <title>اوتو بوت</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -50,7 +50,7 @@ app.get("/", (req, res) => {
 <body>
   <div class="box">
     <div class="dot-wrap"><span class="dot"></span></div>
-    <div class="name">🐉 Ryuzaki Bot</div>
+    <div class="name">🐉 اوتو بوت</div>
     <div class="status">متصل ✅</div>
   </div>
 </body>

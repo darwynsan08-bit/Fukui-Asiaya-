@@ -2,7 +2,7 @@ module.exports.config = {
   name: "اوامر",
   version: "3.0.0",
   hasPermssion: 0,
-  credits: "Ryuzaki Dev",
+  credits: "اوتو Dev",
   description: "قائمة الأوامر بشكل منسق",
   commandCategory: "نظام",
   usages: "[اسم الأمر]",

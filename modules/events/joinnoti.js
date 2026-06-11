@@ -2,7 +2,7 @@ module.exports.config = {
   name: "joinNoti",
   eventType: ["log:subscribe", "log:unsubscribe"],
   version: "1.0.6",
-  credits: "Mirai Team | تعديل: Ryuzaki",
+  credits: "Mirai Team | تعديل: اوتو",
   description: "إشعار انضمام ومغادرة - حماية المطور والرد على الطرد والهروب",
   dependencies: {
     "fs-extra": "",
@@ -25,7 +25,7 @@ module.exports.run = async function({ api, event, Users }) {
 
   ◈ الـبـوت    : ${global.config.BOTNAME || "ᎪᏆᎾ ᏴᎾᎢ"}
   ◈ الـبـادئـة : [ ${global.config.PREFIX} ]
-  ◈ الـمـطـور  : ʀʏᴜᴢᴀᴋɪ
+  ◈ الـمـطـور  : اوتو
   ◈ الأوامـر  : ${global.config.PREFIX}اوامر
 
 ━━━━━━━━━━━━━━━━━━━━━

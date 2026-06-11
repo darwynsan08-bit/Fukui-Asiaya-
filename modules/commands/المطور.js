@@ -2,7 +2,7 @@ module.exports.config = {
     name: "المطور",
     version: "1.0.0",
     hasPermssion: 0,
-    credits: "Ryuzaki Dev",
+    credits: "اوتو Dev",
     description: "عرض معلومات المطور والبوت",
     commandCategory: "النظام",
     usages: "",
@@ -33,7 +33,7 @@ module.exports.run = async function({ api, event }) {
 ╚══════════════════════════╝
 
 🌟 الاسم     :  داروين
-🤖 البوت     :  Ryuzaki Bot
+🤖 البوت     :  اوتو بوت
 🛠️ الدور     :  مطوّر ومبرمج
 🌍 اللغة     :  JavaScript / Node.js
 
@@ -54,7 +54,7 @@ module.exports.run = async function({ api, event }) {
 
 💡 "أُطوّر بشغف لأجعل تجربتكم أفضل"
 
-╚══════ Ryuzaki Bot ══════╝`;
+╚══════ اوتو بوت ══════╝`;
 
     return api.sendMessage(message, threadID, messageID);
 };

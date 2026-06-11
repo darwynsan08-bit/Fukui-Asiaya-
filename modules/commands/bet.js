@@ -2,7 +2,7 @@ module.exports.config = {
   name: "رهان",
   version: "2.1.0",
   hasPermssion: 0,
-  credits: "Ryuzaki Dev",
+  credits: "اوتو Dev",
   description: "راهن بمبلغ وأعرف إذا ربحت أو خسرت",
   commandCategory: "اقتصاد",
   usages: "رهان [المبلغ]",
@@ -42,7 +42,7 @@ module.exports.run = async function({ api, event, args, Currencies, Users }) {
  ╰─▫ أقل مبلغ: 50$
 
   ⎔────────────────⎔
-   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
+   ⌬ ᎪᏆᎾ ᏴᎾᎢ ⌬
   ⎔────────────────⎔`, threadID, messageID);
     }
 
@@ -57,7 +57,7 @@ module.exports.run = async function({ api, event, args, Currencies, Users }) {
  ╰─▫ مثال: -رهان 500
 
   ⎔────────────────⎔
-   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
+   ⌬ ᎪᏆᎾ ᏴᎾᎢ ⌬
   ⎔────────────────⎔`, threadID, messageID);
     }
 
@@ -69,7 +69,7 @@ module.exports.run = async function({ api, event, args, Currencies, Users }) {
  ╰─▫ أقل مبلغ للرهان هو 50$
 
   ⎔────────────────⎔
-   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
+   ⌬ ᎪᏆᎾ ᏴᎾᎢ ⌬
   ⎔────────────────⎔`, threadID, messageID);
     }
 
@@ -87,7 +87,7 @@ module.exports.run = async function({ api, event, args, Currencies, Users }) {
  ╰─▫ ليس لديك رصيد للرهان
 
   ⎔────────────────⎔
-   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
+   ⌬ ᎪᏆᎾ ᏴᎾᎢ ⌬
   ⎔────────────────⎔`, threadID, messageID);
     }
 
@@ -100,7 +100,7 @@ module.exports.run = async function({ api, event, args, Currencies, Users }) {
  ╰─▫ راهنت  : 💸 ${bet.toLocaleString()}$
 
   ⎔────────────────⎔
-   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
+   ⌬ ᎪᏆᎾ ᏴᎾᎢ ⌬
   ⎔────────────────⎔`, threadID, messageID);
     }
 
@@ -133,7 +133,7 @@ module.exports.run = async function({ api, event, args, Currencies, Users }) {
  ╰─▫ رصيدك   : 🏦 ${newBal.toLocaleString()}$
 
   ⎔────────────────⎔
-   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
+   ⌬ ᎪᏆᎾ ᏴᎾᎢ ⌬
   ⎔────────────────⎔`, threadID, messageID);
 
     } else {
@@ -155,7 +155,7 @@ module.exports.run = async function({ api, event, args, Currencies, Users }) {
  ╰─▫ رصيدك   : 🏦 ${newBal.toLocaleString()}$
 
   ⎔────────────────⎔
-   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
+   ⌬ ᎪᏆᎾ ᏴᎾᎢ ⌬
   ⎔────────────────⎔`, threadID, messageID);
     }
 
@@ -168,7 +168,7 @@ module.exports.run = async function({ api, event, args, Currencies, Users }) {
  ╰─▫ ${err.message}
 
   ⎔────────────────⎔
-   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
+   ⌬ ᎪᏆᎾ ᏴᎾᎢ ⌬
   ⎔────────────────⎔`, threadID, messageID);
   }
 };

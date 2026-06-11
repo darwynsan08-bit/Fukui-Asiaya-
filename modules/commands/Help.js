@@ -69,7 +69,7 @@ module.exports.run = async function({ api, event, args, getText }) {
   ${prefix}عمري  ${prefix}جنسي  ${prefix}كنيات  ${prefix}من_انا
 
 💰 ❰ الاقتصاد ❱
-  ${prefix}محفظة  ${prefix}تحويل  ${prefix}متجر  ${prefix}تنقيب
+  ${prefix}محفظة  ${prefix}تحويل  ${prefix}متجر  ${prefix}تنقيب  ${prefix}عمل
 
 🏦 ❰ البنك ❱
   ${prefix}بنك تسجيل  ${prefix}بنك ايداع  ${prefix}بنك سحب
@@ -80,7 +80,7 @@ module.exports.run = async function({ api, event, args, getText }) {
 
 🎮 ❰ الألعاب ❱
   ${prefix}نرد  ${prefix}رهان  ${prefix}انفجار  ${prefix}صيد
-  ${prefix}اكيناتور  ${prefix}بانكاي  ${prefix}xo  ${prefix}قنبلة  ${prefix}حفرة
+  ${prefix}اكيناتور  ${prefix}بانكاي  ${prefix}xo  ${prefix}قنبلة  ${prefix}حفرة  ${prefix}اكس_او
 
 🎭 ❰ الترفيه ❱
   ${prefix}كهف  ${prefix}عكس  ${prefix}لوغو

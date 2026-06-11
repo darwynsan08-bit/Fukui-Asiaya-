@@ -1,6 +1,6 @@
 module.exports.config = {
   name: "ابتايم",
-  version: "2.0.0",
+  version: "2.1.0",
   hasPermssion: 0,
   credits: "Mustapha",
   description: "إحصائيات النظام",
@@ -9,77 +9,60 @@ module.exports.config = {
   cooldowns: 3
 };
 
-module.exports.run = async function ({ api, event, Users }) {
+module.exports.run = async function ({ api, event }) {
   const moment = require("moment-timezone");
   const os = require("os");
 
+  // سرعة استجابة فورية تعتمد على وقت وصول الرسالة للسيرفر
+  const ping = Date.now() - event.timestamp; 
+
+  // حساب وقت التشغيل
   const uptime = process.uptime();
   const d = Math.floor(uptime / 86400);
   const h = Math.floor((uptime % 86400) / 3600);
   const m = Math.floor((uptime % 3600) / 60);
   const s = Math.floor(uptime % 60);
-  const uptimeStr = `${d}d ${h}h ${m}m ${s}s`;
+  const uptimeStr = `${d} يوم، ${h} ساعة، ${m} دقيقة، ${s} ثانية`;
 
+  // وقت بدء التشغيل
   const startTime = new Date(Date.now() - uptime * 1000);
-  const startStr = moment(startTime).tz("Africa/Khartoum").format("YYYY/MM/DD ◦ hh:mm A");
+  const startStr = moment(startTime).tz("Africa/Khartoum").format("YYYY-MM-DD HH:mm:ss");
 
-  const threads = await api.getThreadList(100, null, ["INBOX"]);
-  const groupCount = threads.filter(t => t.isGroup).length;
-
-  const pingStart = Date.now();
-  await new Promise(res => api.getUserInfo(event.senderID, () => res()));
-  const ping = Date.now() - pingStart;
-
+  // معلومات الذاكرة
   const mem = process.memoryUsage();
   const toMB = (bytes) => (bytes / 1024 / 1024).toFixed(2);
-  const heapTotal = toMB(mem.heapTotal);
-  const heapUsed = toMB(mem.heapUsed);
-  const totalMem = toMB(os.totalmem());
+  const totalMem = (os.totalmem() / 1024 / 1024 / 1024).toFixed(2);
+  const freeMem = (os.freemem() / 1024 / 1024 / 1024).toFixed(2);
+  const usedMem = (totalMem - freeMem).toFixed(2);
 
-  const cpuLoad = os.loadavg()[0];
-  const cpuPercent = (cpuLoad * 100 / os.cpus().length).toFixed(2);
+  // حساب نسبة استخدام الذاكرة للرسم البياني البسيط
+  const memPercent = Math.round((usedMem / totalMem) * 100);
+  const barCount = Math.round(memPercent / 10);
+  const progressBar = "●".repeat(barCount) + "○".repeat(10 - barCount);
 
-  const now = moment.tz("Africa/Khartoum");
-  const time = now.format("hh:mm:ss A");
-  const date = now.format("YYYY/MM/DD");
-
-  const days = {
-    "Sunday": "الأحد",
-    "Monday": "الاثنين",
-    "Tuesday": "الثلاثاء",
-    "Wednesday": "الأربعاء",
-    "Thursday": "الخميس",
-    "Friday": "الجمعة",
-    "Saturday": "السبت"
-  };
-  const dayName = days[now.format("dddd")] || now.format("dddd");
-
-  const message = `╭────────────────╮
-  ⎔  SYSTEM METRICS & UPTIME
-╰────────────────╯
-
- ⊞ ◜ الـمـؤشـرات الـحـيـة ◞
- ├─▫ الـتـشـغـيـل: ${uptimeStr}
- ├─▫ بـدء الـنـظـام: ${startStr}
- ├─▫ الـمـجـمـوعـات: ${groupCount} ديرّة نشطة
- ├─▫ الاسـتـجـابـة: ${ping}ms
- ╰─▫ حـالـة الـبـوت: Active
-
- ⊞ ◜ مـوارد الاسـتـضـافـة ◞
- ├─▫ الـكـومـة الإجـمـالـيـة: ${heapTotal} MB
- ├─▫ الـمـسـتـهـلـك الـفـعـلـي: ${heapUsed} MB
- ├─▫ الـذاكـرة الـكـلـيـة: ${totalMem} MB
- ├─▫ ضـغـط الـمـعـالـج: ${cpuPercent}%
- ╰─▫ الـنـظـام: ${os.platform()} (${os.arch()})
-
- ⊞ ◜ تـوقـيـت الـسـودان ◞
- ├─▫ الـيـوم: ${dayName}
- ├─▫ الـسـاعـة: ${time}
- ╰─▫ الـتـاريـخ: ${date}
-
-  ⎔────────────────⎔
-   ⌬ ʀʏᴜᴢᴀᴋɪ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ ⌬
-  ⎔────────────────⎔`;
+  const message = `╮─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─╭
+  معلومات البوت                        
+╯─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─╰
+◈ ¦ 📆 وقت بدء التشغيل: ${startStr}
+◈ ¦ ⏱️ وقت تشغيل البوت: ${uptimeStr}
+◈ ¦ ⚡ سرعة الاستجابة: ${ping}ms
+━━━━━━━━━━━━━━━
+╮─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─╭
+  معلومات الاستضافة                    
+╯─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─╰
+◈ ¦ • النظام: ${os.platform()} (${os.arch()})
+◈ ¦ • الذاكرة الكلية: ${totalMem} GB
+◈ ¦ • الذاكرة المستخدمة: ${usedMem} GB
+◈ ¦ • الذاكرة الحرة: ${freeMem} GB
+━━━━━━━━━━━━━━━
+╮─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─╭
+  🛠️ معلومات عملية البوت              
+╯─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─╰
+◈ ¦ • إصدار Node.js: ${process.version}
+◈ ¦ • الكومة الإجمالية: ${toMB(mem.heapTotal)} MB
+◈ ¦ • الكومة المستخدمة: ${toMB(mem.heapUsed)} MB
+· ${memPercent}%   : ${progressBar}
+━━━━━━━━━━━━━━━`;
 
   return api.sendMessage(message, event.threadID, event.messageID);
 };

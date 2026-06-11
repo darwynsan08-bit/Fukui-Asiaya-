@@ -165,7 +165,7 @@ async function buildCard(userName, age, gender, regDate, senderID) {
     ctx.fillStyle = footerGrad;
     roundRect(ctx, 20, H - 42, W - 40, 30, 10, footerGrad, null);
 
-    drawText(ctx, 'OSCAR Bot  •  طوّره: داروين  •  السودان', W / 2, H - 22, '14px Arial', 'rgba(255,255,255,0.9)', 'center', false);
+    drawText(ctx, 'ᎪᏆᎾ ᏴᎾᎢ  •  طوّره: داروين  •  السودان', W / 2, H - 22, '14px Arial', 'rgba(255,255,255,0.9)', 'center', false);
 
     return canvas.toBuffer('image/png');
 }

@@ -2,6 +2,7 @@ const fs = require('fs-extra');
 const path = require('path');
 const axios = require('axios');
 const { createCanvas, loadImage } = require('canvas');
+const os = require('os');
 
 module.exports.config = {
     name: "مالك",
@@ -194,10 +195,9 @@ async function buildCard(uptime, memory) {
     return canvas.toBuffer('image/png');
 }
 
-module.exports.HakimRun = async function ({ api, event }) {
+module.exports.run = async function ({ api, event }) {
     const { threadID, messageID } = event;
 
-    const os     = require('os');
     const uptime = getUptime();
     const memory = getMemory();
 

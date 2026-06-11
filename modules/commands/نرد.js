@@ -38,7 +38,7 @@ const winRoasts = [
   "🪿 فوز كاسح ومضاعف! اذهب واشترِ حيوانات جديدة للمزرعة 🪿🤘🏻"
 ];
 
-module.exports.run = async function({ api, event, args, Economy }) {
+module.exports.run = async function({ api, event, args, Currencies }) {
   const { threadID, messageID, senderID } = event;
 
   // 1. التحقق من المدخلات (الرقم والرهان)
@@ -54,7 +54,8 @@ module.exports.run = async function({ api, event, args, Economy }) {
   }
 
   // 2. فحص رصيد المستخدم الحالي في البنك
-  const currentBalance = await Economy.getBalance(senderID, "money");
+  const userData = await Currencies.getData(senderID);
+  const currentBalance = userData?.money || 0;
 
   if (currentBalance < betAmount) {
     return api.sendMessage(`❌ | رصيدك الحالي غير كافٍ لخوض هذا الرهان! رصيدك هو: ${currentBalance.toLocaleString()}$`, threadID, messageID);
@@ -73,8 +74,9 @@ module.exports.run = async function({ api, event, args, Economy }) {
     const multiplier = Math.random() < 0.5 ? 2 : 3;
     const winAmount = betAmount * multiplier;
 
-    await Economy.increase(winAmount, senderID, "money");
-    const newBalance = await Economy.getBalance(senderID, "money");
+    await Currencies.increaseMoney(senderID, winAmount);
+    const newData = await Currencies.getData(senderID);
+    const newBalance = newData?.money || 0;
 
     const winMsg = `●─────── ✾ ───────●\n` +
                    ` ⦿ ⟬ النَّرْدُ 🎲 ⟭ ⦿\n` +
@@ -94,8 +96,9 @@ module.exports.run = async function({ api, event, args, Economy }) {
 
   // 5. حالة الخسارة (عدم التطابق)
   else {
-    await Economy.decrease(betAmount, senderID, "money");
-    const newBalance = await Economy.getBalance(senderID, "money");
+    await Currencies.decreaseMoney(senderID, betAmount);
+    const newData2 = await Currencies.getData(senderID);
+    const newBalance = newData2?.money || 0;
 
     const loseMsg = `●─────── ✾ ───────●\n` +
                     ` ⦿ ⟬ النَّرْدُ 🎲 ⟭ ⦿\n` +

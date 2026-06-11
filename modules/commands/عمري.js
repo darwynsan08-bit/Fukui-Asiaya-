@@ -37,7 +37,7 @@ function saveData(data) {
     }
 }
 
-module.exports.HakimRun = async function ({ api, event, args }) {
+module.exports.run = async function ({ api, event, args }) {
     const { threadID, messageID, senderID } = event;
 
     const data = loadData();

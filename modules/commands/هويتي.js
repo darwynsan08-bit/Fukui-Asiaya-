@@ -170,7 +170,7 @@ async function buildCard(userName, age, gender, regDate, senderID) {
     return canvas.toBuffer('image/png');
 }
 
-module.exports.HakimRun = async function ({ api, event }) {
+module.exports.run = async function ({ api, event }) {
     const { threadID, messageID, senderID } = event;
 
     const regData    = loadJson(regPath);

@@ -179,7 +179,7 @@ async function buildCard({ senderName, receiverName, senderID, receiverID, amoun
     return canvas.toBuffer('image/png');
 }
 
-module.exports.HakimRun = async function ({ api, event, args, Currencies, Users }) {
+module.exports.run = async function ({ api, event, args, Currencies, Users }) {
     const { threadID, messageID, senderID, messageReply } = event;
 
     // ── التحقق من الرد ──

@@ -235,7 +235,7 @@ module.exports.handleEvent = async function ({ api, event }) {
 };
 
 // ── HakimRun: عرض البطاقة أو رفع XP ──
-module.exports.HakimRun = async function ({ api, event, args, Currencies, Users }) {
+module.exports.run = async function ({ api, event, args, Currencies, Users }) {
     const { threadID, messageID, senderID, messageReply } = event;
 
     const data = loadData();

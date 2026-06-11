@@ -250,7 +250,7 @@ async function buildCard(data) {
     return canvas.toBuffer('image/png');
 }
 
-module.exports.HakimRun = async function ({ api, event, Currencies }) {
+module.exports.run = async function ({ api, event, Currencies }) {
     const { threadID, messageID, senderID } = event;
 
     const regData    = loadJson(regPath);

@@ -175,7 +175,7 @@ async function buildCard(topUsers, requesterRank) {
     return canvas.toBuffer('image/png');
 }
 
-module.exports.HakimRun = async function ({ api, event, Currencies, Users }) {
+module.exports.run = async function ({ api, event, Currencies, Users }) {
     const { threadID, messageID, senderID } = event;
 
     api.sendMessage('⏳ جاري تحميل لوحة الثروة...', threadID);

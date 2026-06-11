@@ -1,4 +1,5 @@
-const { Aki } = require('akinator-api');
+let Aki;
+try { Aki = require('akinator-api').Aki; } catch { Aki = null; }
 
 module.exports.config = {
   name: "اكيناتور",
@@ -73,6 +74,10 @@ module.exports.handleReply = async function ({ api, event, handleReply }) {
 
 module.exports.run = async function ({ api, event }) {
   const { threadID, messageID, senderID } = event;
+
+  if (!Aki) {
+    return api.sendMessage("❌ خدمة الاكيناتور غير متاحة حالياً، حاول لاحقاً.", threadID, messageID);
+  }
 
   api.sendMessage("🔮 جاري فتح البوابة لموقع قارئ الأفكار... 🪄", threadID, messageID);
 

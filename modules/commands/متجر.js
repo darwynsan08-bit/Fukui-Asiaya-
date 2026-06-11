@@ -238,7 +238,7 @@ async function buildCard({ pageNum, titles, userName, senderID, wallet, ownedIds
     return canvas.toBuffer('image/png');
 }
 
-module.exports.HakimRun = async function ({ api, event, args, Currencies, Users }) {
+module.exports.run = async function ({ api, event, args, Currencies, Users }) {
     const { threadID, messageID, senderID } = event;
 
     const titlesData = loadTitles();

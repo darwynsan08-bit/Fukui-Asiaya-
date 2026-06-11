@@ -1,6 +1,6 @@
 module.exports.config = {
   name: "اوامر",
-  version: "3.0.0",
+  version: "3.1.0",
   hasPermssion: 0,
   credits: "اوتو Dev",
   description: "قائمة الأوامر بشكل منسق",
@@ -65,56 +65,36 @@ module.exports.run = async function({ api, event, args, getText }) {
 ──────────────────────
 
 👤 ❰ الحساب والشخصية ❱
-  ${prefix}تسجيل  ${prefix}هويتي  ${prefix}ايدي  ${prefix}ملفي
-  ${prefix}عمري  ${prefix}جنسي  ${prefix}اسم  ${prefix}كنيتي
+  ${prefix}تسجيل  ${prefix}هويتي  ${prefix}ملفي
+  ${prefix}عمري  ${prefix}جنسي  ${prefix}كنيات  ${prefix}من_انا
 
-🎨 ❰ تخصيص البطاقة ❱
-  ${prefix}هويتي لون [#كود]
-  ${prefix}هويتي ثيم [ليلي|نار|غابة|ذهبي|أزرق|ورديّ|فيروزي|أرجواني|رمادي|صحراوي]
+💰 ❰ الاقتصاد ❱
+  ${prefix}محفظة  ${prefix}تحويل  ${prefix}متجر  ${prefix}تنقيب
 
-💰 ❰ الاقتصاد والمال ❱
-  ${prefix}رصيدي  ${prefix}تحويل  ${prefix}هديتي
-  ${prefix}عمل  ${prefix}متجر  ${prefix}شراء  ${prefix}حقيبتي
+🏦 ❰ البنك ❱
+  ${prefix}بنك تسجيل  ${prefix}بنك ايداع  ${prefix}بنك سحب
+  ${prefix}بنك عرض  ${prefix}بنك منح
 
-🏦 ❰ البنك والقروض ❱
-  ${prefix}بنك  ${prefix}ايداع  ${prefix}سحب  ${prefix}قرض  ${prefix}قروض
-  ${prefix}مسح_قرض  ${prefix}فوائد  ${prefix}فائدة
+📈 ❰ المتصدرين ❱
+  ${prefix}متصدرين
 
-📈 ❰ الاستثمار والزراعة ❱
-  ${prefix}اسهم  ${prefix}مزرعة  ${prefix}منجم
-
-🎮 ❰ الألعاب والرهانات ❱
-  ${prefix}نرد  ${prefix}لعبة  ${prefix}رهان  ${prefix}خمن  ${prefix}روليت
-  ${prefix}سؤال  ${prefix}كرة  ${prefix}صورة  ${prefix}قنبلة
-
-🗺️ ❰ المغامرة والـ RPG ❱
-  ${prefix}مغامرة  ${prefix}سجن  ${prefix}دنجون  ${prefix}غزو
-  ${prefix}مبارزة  ${prefix}عجلة_الحظ
-
-🏰 ❰ الفريق والنقابة ❱
-  ${prefix}فريق  ${prefix}متصدرون  ${prefix}لائحة
-
-💍 ❰ الزواج والمجتمع ❱
-  ${prefix}زواج  ${prefix}نصيبي  ${prefix}شكر
-
-⚔️ ❰ التفاعل ❱
-  ${prefix}صفع  ${prefix}لكمة  ${prefix}ركلة  ${prefix}نطحة  ${prefix}ميم
+🎮 ❰ الألعاب ❱
+  ${prefix}نرد  ${prefix}رهان  ${prefix}انفجار
+  ${prefix}اكيناتور  ${prefix}بانكاي  ${prefix}xo
 
 🎭 ❰ الترفيه ❱
-  ${prefix}نكتة  ${prefix}مثل  ${prefix}قل  ${prefix}انطق
-  ${prefix}طقس  ${prefix}صلاة  ${prefix}رياضيات
+  ${prefix}كهف  ${prefix}عكس  ${prefix}لوغو
+  ${prefix}ريوزاكي  ${prefix}عمري
 
-🛡️ ❰ إدارة المجموعة ❱
-  ${prefix}طرد  ${prefix}حذف_عضو  ${prefix}رفع_مشرف
-  ${prefix}تحذير  ${prefix}تصفير  ${prefix}حذف  ${prefix}حظر
-  ${prefix}إيقاف_هنا  ${prefix}تشغيل_هنا
+🔧 ❰ أدوات ❱
+  ${prefix}تجميع  ${prefix}تفكيك  ${prefix}autopilot
 
-⚙️ ❰ إعدادات البوت ❱
-  ${prefix}كولداون  ${prefix}وضع_البوت  ${prefix}مساعدة
+⚙️ ❰ النظام ❱
+  ${prefix}ابتايم  ${prefix}بيانات  ${prefix}xp
+  ${prefix}اشعار  ${prefix}تحديث
 
-👑 ❰ المطوّر فقط ❱
-  ${prefix}المالك  ${prefix}شحن  ${prefix}خصم  ${prefix}تعويض_الخبرة
-  ${prefix}تعطيل  ${prefix}تفعيل  ${prefix}معدل_الفائدة  ${prefix}مكافأة
+👑 ❰ الإدارة ❱
+  ${prefix}مشرف  ${prefix}المطور  ${prefix}مالك
 
 ──────────────────────
 💡 ${prefix}اوامر [أمر] ← تفاصيل أي أمر`;

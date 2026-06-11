@@ -1,6 +1,6 @@
 module.exports.config = {
   name: "اوامر",
-  version: "2.0.0",
+  version: "3.0.0",
   hasPermssion: 0,
   credits: "Ryuzaki Dev",
   description: "قائمة الأوامر بشكل منسق",
@@ -20,7 +20,7 @@ module.exports.languages = {
 
 module.exports.run = async function({ api, event, args, getText }) {
   const { commands } = global.client;
-  const { threadID, messageID } = event;
+  const { threadID, messageID, senderID } = event;
 
   const threadSetting = global.data.threadData.get(parseInt(threadID)) || {};
   const prefix = threadSetting.PREFIX || global.config.PREFIX;
@@ -48,58 +48,76 @@ module.exports.run = async function({ api, event, args, getText }) {
     );
   }
 
-  const categoryIcons = {
-    "الغروب":         "🐉الغروب🐉",
-    "نظام":           "🐉الغروب🐉",
-    "الذكاء الصناعي": "🐉الذكاء الصناعي🐉",
-    "ذكاء صناعي":    "🐉الذكاء الصناعي🐉",
-    "الأنمي":         "🐉الأنمي🐉",
-    "انمي":           "🐉الأنمي🐉",
-    "ترفيه":          "🐉ترفيه🐉",
-    "ترفية":          "🐉ترفيه🐉",
-    "البحث":          "🐉البحث🐉",
-    "بحث":            "🐉البحث🐉",
-    "الاقتصاد":       "🐉الاقتصاد🐉",
-    "اقتصاد":         "🐉الاقتصاد🐉",
-    "الألعاب":        "🐉الألعاب🐉",
-    "العاب":          "🐉الألعاب🐉",
-    "المطور":         "🐉المطور🐉",
-    "مطور":           "🐉المطور🐉",
-    "عام":            "🐉عام🐉",
-    "صور":            "🐉الصور🐉",
-    "النظام":         "🐉الغروب🐉",
-  };
-
-  const categories = {};
-  let totalCount = 0;
-
-  for (let [name, value] of commands) {
-    const cat = value.config.commandCategory || "عام";
-    if (!categories[cat]) categories[cat] = [];
-    categories[cat].push(name);
-    totalCount++;
-  }
-
-  let blocks = "";
-
-  for (let cat in categories) {
-    const cmds = categories[cat].sort();
-    const icon = categoryIcons[cat] || `🐉${cat}🐉`;
-    const border = "────────────╯";
-
-    blocks += `╭── ${icon} ──╮\n`;
-    for (const cmd of cmds) {
-      blocks += `│➟ ${cmd} ⛩️\n`;
+  let userName = "صديقي";
+  try {
+    const userInfo = await api.getUserInfo(senderID);
+    if (userInfo && userInfo[senderID]) {
+      userName = userInfo[senderID].name || "صديقي";
     }
-    blocks += `╰${border}\n\n`;
-  }
+  } catch (e) {}
 
   const msg =
-`『⛩️ريوزاكي بوت⛩️』
-── قائمة الأوامر ──
+`╮─◦─◦─◦─◦─◦─◦─◦─◦─◦──◦◦─◦─╭
+  🛠️         قائمة الاوامر 🛠️
+╯─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─╰
+──────────────────────
+أهلاً بك يا ${userName} 👋
+──────────────────────
 
-${blocks}📌 البوت يحتوي حاليا على ${totalCount} أمر متاح.
-💡 للمساعدة: ${prefix}اوامر <اسم_الأمر>`;
+👤 ❰ الحساب والشخصية ❱
+  ${prefix}تسجيل  ${prefix}هويتي  ${prefix}ايدي  ${prefix}ملفي
+  ${prefix}عمري  ${prefix}جنسي  ${prefix}اسم  ${prefix}كنيتي
+
+🎨 ❰ تخصيص البطاقة ❱
+  ${prefix}هويتي لون [#كود]
+  ${prefix}هويتي ثيم [ليلي|نار|غابة|ذهبي|أزرق|ورديّ|فيروزي|أرجواني|رمادي|صحراوي]
+
+💰 ❰ الاقتصاد والمال ❱
+  ${prefix}رصيدي  ${prefix}تحويل  ${prefix}هديتي
+  ${prefix}عمل  ${prefix}متجر  ${prefix}شراء  ${prefix}حقيبتي
+
+🏦 ❰ البنك والقروض ❱
+  ${prefix}بنك  ${prefix}ايداع  ${prefix}سحب  ${prefix}قرض  ${prefix}قروض
+  ${prefix}مسح_قرض  ${prefix}فوائد  ${prefix}فائدة
+
+📈 ❰ الاستثمار والزراعة ❱
+  ${prefix}اسهم  ${prefix}مزرعة  ${prefix}منجم
+
+🎮 ❰ الألعاب والرهانات ❱
+  ${prefix}نرد  ${prefix}لعبة  ${prefix}رهان  ${prefix}خمن  ${prefix}روليت
+  ${prefix}سؤال  ${prefix}كرة  ${prefix}صورة  ${prefix}قنبلة
+
+🗺️ ❰ المغامرة والـ RPG ❱
+  ${prefix}مغامرة  ${prefix}سجن  ${prefix}دنجون  ${prefix}غزو
+  ${prefix}مبارزة  ${prefix}عجلة_الحظ
+
+🏰 ❰ الفريق والنقابة ❱
+  ${prefix}فريق  ${prefix}متصدرون  ${prefix}لائحة
+
+💍 ❰ الزواج والمجتمع ❱
+  ${prefix}زواج  ${prefix}نصيبي  ${prefix}شكر
+
+⚔️ ❰ التفاعل ❱
+  ${prefix}صفع  ${prefix}لكمة  ${prefix}ركلة  ${prefix}نطحة  ${prefix}ميم
+
+🎭 ❰ الترفيه ❱
+  ${prefix}نكتة  ${prefix}مثل  ${prefix}قل  ${prefix}انطق
+  ${prefix}طقس  ${prefix}صلاة  ${prefix}رياضيات
+
+🛡️ ❰ إدارة المجموعة ❱
+  ${prefix}طرد  ${prefix}حذف_عضو  ${prefix}رفع_مشرف
+  ${prefix}تحذير  ${prefix}تصفير  ${prefix}حذف  ${prefix}حظر
+  ${prefix}إيقاف_هنا  ${prefix}تشغيل_هنا
+
+⚙️ ❰ إعدادات البوت ❱
+  ${prefix}كولداون  ${prefix}وضع_البوت  ${prefix}مساعدة
+
+👑 ❰ المطوّر فقط ❱
+  ${prefix}المالك  ${prefix}شحن  ${prefix}خصم  ${prefix}تعويض_الخبرة
+  ${prefix}تعطيل  ${prefix}تفعيل  ${prefix}معدل_الفائدة  ${prefix}مكافأة
+
+──────────────────────
+💡 ${prefix}اوامر [أمر] ← تفاصيل أي أمر`;
 
   return api.sendMessage(msg, threadID, messageID);
 };

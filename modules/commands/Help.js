@@ -80,7 +80,7 @@ module.exports.run = async function({ api, event, args, getText }) {
 
 🎮 ❰ الألعاب ❱
   ${prefix}نرد  ${prefix}رهان  ${prefix}انفجار
-  ${prefix}اكيناتور  ${prefix}بانكاي  ${prefix}xo
+  ${prefix}اكيناتور  ${prefix}بانكاي  ${prefix}xo  ${prefix}قنبلة
 
 🎭 ❰ الترفيه ❱
   ${prefix}كهف  ${prefix}عكس  ${prefix}لوغو

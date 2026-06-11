@@ -76,7 +76,8 @@ ${prefix}متصدرين
 
 🎮 الالعاب
 ${prefix}نرد  ${prefix}رهان  ${prefix}انفجار  ${prefix}صيد
-${prefix}اكيناتور  ${prefix}بانكاي  ${prefix}اكس_او  ${prefix}قنبلة  ${prefix}حفرة
+${prefix}اكيناتور  ${prefix}بانكاي  ${prefix}اكس_او  ${prefix}قنبلة
+حفرة حفر | حفرة دمج | حفرة مصنع  (بدون بادئة)
 
 🎭 الترفيه
 ${prefix}كهف  ${prefix}عكس  ${prefix}لوغو  ${prefix}ريوزاكي

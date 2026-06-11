@@ -67,7 +67,9 @@ module.exports.run = async function ({ api, event, Currencies }) {
 +${diamond.toLocaleString()} جوهرة
 
 رصيدك: ${currData.money.toLocaleString()} جنيه
-جواهرك: ${items[senderID].diamond.toLocaleString()}`,
+جواهرك: ${items[senderID].diamond.toLocaleString()}
+
+ᎪᏆᎾ ᏴᎾᎢ`,
       threadID, messageID
     );
   }
@@ -93,7 +95,9 @@ module.exports.run = async function ({ api, event, Currencies }) {
 `⛏️ بدأ التنقيب!
 
 المدة: ${DIG_MINUTES} دقيقة
-اكتب /تنقيب مرة ثانية لما ينتهي لتحصد الجوائز.`,
+اكتب /تنقيب مرة ثانية لما ينتهي لتحصد الجوائز.
+
+ᎪᏆᎾ ᏴᎾᎢ`,
     threadID, messageID
   );
 };

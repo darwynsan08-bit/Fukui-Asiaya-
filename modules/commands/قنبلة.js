@@ -85,7 +85,7 @@ async function startRound(api, threadID, senderID, messageID, game) {
   };
 
   const list = game.wires.map(w => `${wireIcons[w] || "🔘"} ${w}`).join("\n");
-  const msg  = `💣 تفكيك القنبلة\n\n${list}\n\nاحذر! ارسل اسم اللون لقطعه.`;
+  const msg  = `💣 تفكيك القنبلة\n\n${list}\n\nاحذر! ارسل اسم اللون لقطعه.\n\nᎪᏆᎾ ᏴᎾᎢ`;
 
   return api.sendMessage(msg, threadID, (err, info) => {
     global.client.handleReply.push({

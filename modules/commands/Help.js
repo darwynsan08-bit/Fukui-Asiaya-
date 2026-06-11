@@ -90,7 +90,9 @@ ${prefix}ابتايم  ${prefix}بيانات  ${prefix}xp  ${prefix}اشعار  
 👑 الادارة
 ${prefix}مشرف  ${prefix}المطور  ${prefix}مالك
 
-${prefix}اوامر [اسم امر] لعرض تفاصيله`;
+${prefix}اوامر [اسم امر] لعرض تفاصيله
+
+ᎪᏆᎾ ᏴᎾᎢ`;
 
   return api.sendMessage(msg, threadID, messageID);
 };

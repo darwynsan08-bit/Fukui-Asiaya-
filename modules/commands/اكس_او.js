@@ -56,7 +56,7 @@ function buildMsg(game, extra = "") {
     ? game.p1Name
     : (game.vsBot ? "البوت 🤖" : game.p2Name);
 
-  return `اكس او\n\n${board}\n\n${extra || `دور: ${turnName} (${game.turn})`}\nارسل رقم من 1 إلى 9`;
+  return `اكس او\n\n${board}\n\n${extra || `دور: ${turnName} (${game.turn})`}\nارسل رقم من 1 إلى 9\n\nᎪᏆᎾ ᏴᎾᎢ`;
 }
 
 module.exports.run = async function ({ api, event, args }) {

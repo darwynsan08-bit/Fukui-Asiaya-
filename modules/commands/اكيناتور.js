@@ -52,7 +52,9 @@ module.exports.handleReply = async function ({ api, event, handleReply }) {
 الشخصية: ${result.name}
 الوصف: ${result.description}
 
-تم التخمين في ${aki.currentStep} سؤال.`;
+تم التخمين في ${aki.currentStep} سؤال.
+
+ᎪᏆᎾ ᏴᎾᎢ`;
 
       sessions.delete(senderID);
       return api.sendMessage({
@@ -101,7 +103,9 @@ ${aki.question}
 4 - من المستبعد
 5 - رجوع
 
-التقدم: ${Math.floor(aki.progress)}%`;
+التقدم: ${Math.floor(aki.progress)}%
+
+ᎪᏆᎾ ᏴᎾᎢ`;
 
   return api.sendMessage(qMsg, event.threadID, (err, info) => {
     global.client.handleReply.push({

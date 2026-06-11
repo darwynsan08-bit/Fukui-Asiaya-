@@ -66,7 +66,9 @@ module.exports.run = async function({ api, event, args, Currencies }) {
 الارباح: +${winAmount.toLocaleString()} جنيه
 رصيدك: ${newBalance.toLocaleString()} جنيه
 
-${randomWinRoast}`,
+${randomWinRoast}
+
+ᎪᏆᎾ ᏴᎾᎢ`,
       threadID, messageID
     );
   }
@@ -85,7 +87,9 @@ ${randomWinRoast}`,
 الخسارة: -${betAmount.toLocaleString()} جنيه
 رصيدك: ${newBalance.toLocaleString()} جنيه
 
-${randomLoseRoast}`,
+${randomLoseRoast}
+
+ᎪᏆᎾ ᏴᎾᎢ`,
     threadID, messageID
   );
 };

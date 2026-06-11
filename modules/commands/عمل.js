@@ -109,7 +109,9 @@ module.exports.run = async function ({ api, event, Currencies }) {
 
 ${resultLine}
 
-رصيدك: ${updatedData.money.toLocaleString()} جنيه`,
+رصيدك: ${updatedData.money.toLocaleString()} جنيه
+
+ᎪᏆᎾ ᏴᎾᎢ`,
     threadID, messageID
   );
 };

@@ -86,7 +86,9 @@ ${r.text}
 الرهان: ${bet.toLocaleString()} جنيه
 المضاعف: x${multiplier}
 الجائزة: +${prize.toLocaleString()} جنيه
-رصيدك: ${newBal.toLocaleString()} جنيه`,
+رصيدك: ${newBal.toLocaleString()} جنيه
+
+ᎪᏆᎾ ᏴᎾᎢ`,
         threadID, messageID);
 
     } else {
@@ -102,7 +104,9 @@ ${r.text}
 اللاعب: ${userName}
 الرهان: ${bet.toLocaleString()} جنيه
 الخسارة: -${bet.toLocaleString()} جنيه
-رصيدك: ${newBal.toLocaleString()} جنيه`,
+رصيدك: ${newBal.toLocaleString()} جنيه
+
+ᎪᏆᎾ ᏴᎾᎢ`,
         threadID, messageID);
     }
 

@@ -118,7 +118,9 @@ ${zombie.emoji} اصطدت ${count} من ${zombie.name}
 "${quote}"
 
 الربح: +${cash.toLocaleString()} جنيه
-رصيدك: ${currData.money.toLocaleString()} جنيه`,
+رصيدك: ${currData.money.toLocaleString()} جنيه
+
+ᎪᏆᎾ ᏴᎾᎢ`,
     threadID, messageID
   );
 };

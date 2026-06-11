@@ -21,7 +21,9 @@ module.exports.run = async function({ api, event }) {
 🟢 - السلك الأخضر
 🟡 - السلك الأصفر
 
-* رد على هذه الرسالة بكتابة اللون (مثلاً: الاحمر)`;
+* رد على هذه الرسالة بكتابة اللون (مثلاً: الاحمر)
+
+ᎪᏆᎾ ᏴᎾᎢ`;
 
   return api.sendMessage(msg, threadID, (err, info) => {
     global.client.handleReply.push({

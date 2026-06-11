@@ -246,6 +246,8 @@ module.exports.run = async function ({ api, event, Currencies }) {
 ${genderIcon} الجنس: ${gender || 'غير مسجل'}
 📅 تاريخ التسجيل: ${regDate || 'غير معروف'}
 💰 الرصيد: ${balance.toLocaleString()} جنيه
-💎 الجواهر: ${diamonds.toLocaleString()}`,
+💎 الجواهر: ${diamonds.toLocaleString()}
+
+ᎪᏆᎾ ᏴᎾᎢ`,
         threadID, messageID);
 };

@@ -170,7 +170,7 @@ async function buildCard(userName, age, gender, regDate, senderID) {
     return canvas.toBuffer('image/png');
 }
 
-module.exports.run = async function ({ api, event }) {
+module.exports.run = async function ({ api, event, Currencies }) {
     const { threadID, messageID, senderID } = event;
 
     const regData    = loadJson(regPath);
@@ -204,7 +204,23 @@ module.exports.run = async function ({ api, event }) {
             threadID, messageID);
     }
 
-    // رسالة التحميل
+    // ── الرصيد من النظام المركزي ──
+    let balance = 0;
+    try {
+        const currData = await Currencies.getData(senderID);
+        balance = currData?.money || 0;
+    } catch {}
+
+    // ── الجواهر من items.json ──
+    let diamonds = 0;
+    try {
+        const itemsPath = path.join(__dirname, '..', '..', 'data', 'items.json');
+        if (fs.existsSync(itemsPath)) {
+            const items = JSON.parse(fs.readFileSync(itemsPath, 'utf-8'));
+            diamonds = items[senderID]?.diamond || 0;
+        }
+    } catch {}
+
     api.sendMessage("⏳ جاري استخراج بطاقتك من السجلات...", threadID);
 
     try {
@@ -220,18 +236,19 @@ module.exports.run = async function ({ api, event }) {
         );
     } catch (err) {
         console.error("خطأ في بناء الهوية:", err.message);
+    }
 
-        const genderIcon = gender === 'ذكر' ? '👦' : gender === 'أنثى' ? '👧' : '❓';
-        api.sendMessage(
-`بطاقة الهوية
-
+    // ── إرسال ملخص البيانات دائماً بعد الصورة ──
+    const genderIcon = gender === 'ذكر' ? '👦' : gender === 'أنثى' ? '👧' : '❓';
+    return api.sendMessage(
+`━━━━━━━━━━━━━━━━━━━━━━
 👤 الاسم   : ${userName}
 🎂 العمر   : ${age ? age + ' سنة' : 'غير مسجل'}
 ${genderIcon} الجنس  : ${gender || 'غير مسجل'}
-📅 التاريخ : ${regDate || 'غير معروف'}
-
-عضو موثق في OSCAR Bot
-طوّره: داروين`,
-            threadID, messageID);
-    }
+📅 تاريخ التسجيل : ${regDate || 'غير معروف'}
+━━━━━━━━━━━━━━━━━━━━━━
+💰 الرصيد  : ${balance.toLocaleString()} جنيه
+💎 الجواهر : ${diamonds.toLocaleString()}
+━━━━━━━━━━━━━━━━━━━━━━`,
+        threadID, messageID);
 };

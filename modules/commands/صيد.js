@@ -1,6 +1,12 @@
+const fs   = require("fs");
+const path = require("path");
+
+const REG_PATH  = path.join(__dirname, '..', '..', 'data', 'registered_users.json');
+const COOL_PATH = path.join(__dirname, '..', '..', 'data', 'cooldowns.json');
+
 module.exports.config = {
   name: "صيد",
-  version: "1.0.0",
+  version: "2.0.0",
   hasPermssion: 0,
   credits: "داروين",
   description: "لعبة صيد الزومبي - اصطد واربح!",
@@ -9,6 +15,8 @@ module.exports.config = {
   cooldowns: 10,
   hidden: false
 };
+
+const COOLDOWN_MS = 5 * 60 * 1000;
 
 const zombies = [
   { name: "الزومبي السمين",   emoji: "🧟",  minCount: 1, maxCount: 6, minCash: 200,  maxCash: 500  },
@@ -50,13 +58,54 @@ const failMessages = [
   { title: "[ 💔 الشبكة اتقطعت ]", msg: "الشبكة اتقطعت قبل ما تصيد!\nاشتري شبكة جديدة 😭" },
 ];
 
+function loadJson(p) {
+  try {
+    if (!fs.existsSync(p)) return {};
+    return JSON.parse(fs.readFileSync(p, 'utf-8'));
+  } catch { return {}; }
+}
+function saveJson(p, d) {
+  try {
+    fs.mkdirSync(path.dirname(p), { recursive: true });
+    fs.writeFileSync(p, JSON.stringify(d, null, 2));
+  } catch {}
+}
+function formatTime(ms) {
+  const s = Math.floor(ms / 1000);
+  return `${Math.floor(s / 60)}د ${s % 60}ث`;
+}
 function rand(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-module.exports.run = async function ({ api, event }) {
-  const { threadID, messageID } = event;
+module.exports.run = async function ({ api, event, Currencies }) {
+  const { threadID, messageID, senderID } = event;
 
+  // ── التحقق من التسجيل ──
+  const reg = loadJson(REG_PATH);
+  if (!reg[senderID]) {
+    return api.sendMessage("❌ ما عندك حساب.\nاكتب /تسجيل [اسمك] أولاً.", threadID, messageID);
+  }
+
+  // ── الكولداون ──
+  const cool     = loadJson(COOL_PATH);
+  const now      = Date.now();
+  const lastHunt = cool[senderID]?.hunt || 0;
+  const elapsed  = now - lastHunt;
+
+  if (elapsed < COOLDOWN_MS) {
+    return api.sendMessage(
+      `⏳ استنى شوية، باقي: ${formatTime(COOLDOWN_MS - elapsed)}`,
+      threadID, messageID
+    );
+  }
+
+  // ── تحديث الكولداون ──
+  cool[senderID] = cool[senderID] || {};
+  cool[senderID].hunt = now;
+  saveJson(COOL_PATH, cool);
+
+  // ── فشل؟ ──
   if (Math.random() < 0.25) {
     const fail = failMessages[Math.floor(Math.random() * failMessages.length)];
     return api.sendMessage(
@@ -73,10 +122,14 @@ ${fail.msg}
     );
   }
 
+  // ── نجاح ──
   const zombie = zombies[Math.floor(Math.random() * zombies.length)];
   const count  = rand(zombie.minCount, zombie.maxCount);
   const cash   = rand(zombie.minCash, zombie.maxCash) * count;
   const quote  = zombieQuotes[Math.floor(Math.random() * zombieQuotes.length)];
+
+  await Currencies.increaseMoney(senderID, cash);
+  const currData = await Currencies.getData(senderID);
 
   return api.sendMessage(
 `╔══════════════════════╗
@@ -89,6 +142,7 @@ ${zombie.emoji} تم الصيد!
 💬 "${quote}"
 
 💰 الربح: ${cash.toLocaleString()} جنيه
+👛 رصيدك: ${currData.money.toLocaleString()} جنيه
 
 ━━━━━━━━━━━━━━━━━━━━━━`,
     threadID, messageID

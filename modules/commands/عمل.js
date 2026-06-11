@@ -1,10 +1,12 @@
 const fs   = require("fs");
 const path = require("path");
-const DATA = path.join(__dirname, "users.json");
+
+const REG_PATH  = path.join(__dirname, '..', '..', 'data', 'registered_users.json');
+const COOL_PATH = path.join(__dirname, '..', '..', 'data', 'cooldowns.json');
 
 module.exports.config = {
   name: "عمل",
-  version: "2.0.0",
+  version: "3.0.0",
   hasPermssion: 0,
   credits: "ليفاي",
   description: "اشتغل واكسب فلوس كل 20 دقيقة",
@@ -47,32 +49,37 @@ const JOBS = [
   ]}
 ];
 
-function load() {
-  if (!fs.existsSync(DATA)) fs.writeFileSync(DATA, "{}");
-  return JSON.parse(fs.readFileSync(DATA));
+function loadJson(p) {
+  try {
+    if (!fs.existsSync(p)) return {};
+    return JSON.parse(fs.readFileSync(p, 'utf-8'));
+  } catch { return {}; }
 }
-function save(d) { fs.writeFileSync(DATA, JSON.stringify(d, null, 2)); }
-function num(n)  { return Number(n).toLocaleString(); }
+function saveJson(p, d) {
+  try {
+    fs.mkdirSync(path.dirname(p), { recursive: true });
+    fs.writeFileSync(p, JSON.stringify(d, null, 2));
+  } catch {}
+}
+function num(n) { return Number(n).toLocaleString(); }
 const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
-
 function formatTime(ms) {
   const s = Math.floor(ms / 1000);
   return `${Math.floor(s / 60)}د ${s % 60}ث`;
 }
 
-module.exports.run = async function ({ api, event }) {
+module.exports.run = async function ({ api, event, Currencies }) {
   const { threadID, messageID, senderID } = event;
-  const data = load();
 
-  if (!data[senderID]) {
-    return api.sendMessage("❌ ما عندك حساب. اكتب /تسجيل أولاً.", threadID, messageID);
+  // ── التحقق من التسجيل ──
+  const reg = loadJson(REG_PATH);
+  if (!reg[senderID]) {
+    return api.sendMessage("❌ ما عندك حساب.\nاكتب /تسجيل [اسمك] أولاً.", threadID, messageID);
   }
 
-  const user = data[senderID];
-  user.cooldowns = user.cooldowns || {};
-
+  const cool    = loadJson(COOL_PATH);
   const now     = Date.now();
-  const lastJob = user.cooldowns.job || 0;
+  const lastJob = cool[senderID]?.job || 0;
   const elapsed = now - lastJob;
 
   if (elapsed < COOLDOWN_MS) {
@@ -87,23 +94,25 @@ module.exports.run = async function ({ api, event }) {
   const scenario = job.scenarios.find(s => luck <= s.chance) || job.scenarios[job.scenarios.length - 1];
   let   amount   = rand(scenario.min, scenario.max);
 
-  user.money = Number(user.money) || 0;
   let resultLine;
   if (scenario.type === "loss") {
-    if (user.money < amount) amount = user.money;
-    user.money -= amount;
+    const currData = await Currencies.getData(senderID);
+    const balance  = currData.money || 0;
+    if (amount > balance) amount = balance;
+    if (amount > 0) await Currencies.decreaseMoney(senderID, amount);
     resultLine = `${scenario.msg}: -${num(amount)} جنيه`;
   } else {
-    user.money += amount;
+    await Currencies.increaseMoney(senderID, amount);
     resultLine = `${scenario.msg}: +${num(amount)} جنيه`;
   }
 
-  user.cooldowns.job = now;
-  data[senderID] = user;
-  save(data);
+  cool[senderID] = cool[senderID] || {};
+  cool[senderID].job = now;
+  saveJson(COOL_PATH, cool);
 
+  const updatedData = await Currencies.getData(senderID);
   return api.sendMessage(
-    `▫ اشتغلت ك${job.name}\n${LINE}\n${resultLine}\n${LINE}\nرصيدك: ${num(user.money)} جنيه`,
+    `▫ اشتغلت ك${job.name}\n${LINE}\n${resultLine}\n${LINE}\nرصيدك الكلي: ${num(updatedData.money)} جنيه`,
     threadID, messageID
   );
 };

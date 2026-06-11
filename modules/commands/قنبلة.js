@@ -5,9 +5,9 @@ module.exports.config = {
   version: "2.5.0",
   hasPermssion: 0,
   credits: "Gemini",
-  description: "لعبة تفكيك القنبلة بالأسلاك العمودية",
-  commandCategory: "الألعاب",
-  usages: "[ابدأ اللعبة]",
+  description: "لعبة تفكيك القنبلة بالاسلاك",
+  commandCategory: "الالعاب",
+  usages: "قنبلة",
   cooldowns: 5
 };
 
@@ -27,12 +27,12 @@ module.exports.handleReply = async function ({ api, event, handleReply, Currenci
       return startRound(api, threadID, senderID, messageID, game);
     } else {
       global.bombGame.delete(senderID);
-      return api.sendMessage("🏁 ┇ تـم إنـهـاء الـعـمـلـيـة.. حـمـاك الله مـن الانـفـجـار!", threadID, messageID);
+      return api.sendMessage("تم انهاء العملية.", threadID, messageID);
     }
   }
 
   if (!game.wires.includes(input)) {
-    return api.sendMessage(`⚠️ ┇ الـلـون "${input}" غـيـر مـوجـود فـي الـقـنـبـلـة!`, threadID, messageID);
+    return api.sendMessage(`اللون "${input}" غير موجود في القنبلة!`, threadID, messageID);
   }
 
   if (input === game.correctWire) {
@@ -41,11 +41,11 @@ module.exports.handleReply = async function ({ api, event, handleReply, Currenci
     if (game.wires.length <= 3) {
       await Currencies.increaseMoney(senderID, 200);
       global.bombGame.delete(senderID);
-      return api.sendMessage("🎊 ┇ مـبـرووك! لـقـد فـكـكـت الـشـيـفـرة بـأمـان!\n💰 ┇ الـجـائـزة الـنـهـائـيـة: 200 عـمـلـة.", threadID, messageID);
+      return api.sendMessage("مبروك! فككت الشيفرة بامان!\n+200 جنيه جائزة.", threadID, messageID);
     }
 
     await Currencies.increaseMoney(senderID, 100);
-    const msg = `✅ ┇ سـلـك صـحـيـح! لـقـد نـجـوت هـذه الـمـرة.\n💰 ┇ ربـحـت: 100 عـمـلـة.\n──────────\n❓ ┇ هـل تـريـد الـ "متابعة" أم الـتـوقـف؟`;
+    const msg = `سلك صحيح! نجوت هذه المرة.\n+100 جنيه\n\nهل تريد المتابعة؟ اكتب: متابعة`;
 
     api.sendMessage(msg, threadID, (err, info) => {
       global.client.handleReply.push({
@@ -59,7 +59,7 @@ module.exports.handleReply = async function ({ api, event, handleReply, Currenci
   } else {
     await Currencies.decreaseMoney(senderID, 50);
     global.bombGame.delete(senderID);
-    return api.sendMessage("💥 ┇ بـوووووووم!!!\n⚠️ ┇ لـقـد كـان سـلـكاً مـلـغـومـاً.. انـفـجـرت الـقـنـبـلـة!\n💸 ┇ خـسـرت 50 عـمـلـة 💀", threadID, messageID);
+    return api.sendMessage(`بووووم! 💥\nقطعت السلك الخطأ (${input}) وانفجرت القنبلة!\n-50 جنيه`, threadID, messageID);
   }
 };
 
@@ -84,9 +84,8 @@ async function startRound(api, threadID, senderID, messageID, game) {
     "أسود": "⚫", "أبيض": "⚪", "بنفسجي": "🟣"
   };
 
-  const list = game.wires.map(w => `${wireIcons[w] || "🔘"} ┇ ${w}`).join("\n");
-
-  const msg = `🧨 ┇ تـفـكـيـك الـقـنـبـلـة الـمـوقـوتـة\n──────────\n${list}\n──────────\n⚠️ ┇ احـذر وتـأكـد مـن قـرارك!\n📝 ┇ أرسـل اسـم الـلـون لـقـطـعـه..`;
+  const list = game.wires.map(w => `${wireIcons[w] || "🔘"} ${w}`).join("\n");
+  const msg  = `💣 تفكيك القنبلة\n\n${list}\n\nاحذر! ارسل اسم اللون لقطعه.`;
 
   return api.sendMessage(msg, threadID, (err, info) => {
     global.client.handleReply.push({

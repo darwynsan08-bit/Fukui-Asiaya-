@@ -3,7 +3,7 @@ module.exports.config = {
   version: "3.1.0",
   hasPermssion: 0,
   credits: "اوتو Dev",
-  description: "قائمة الأوامر بشكل منسق",
+  description: "قائمة الأوامر",
   commandCategory: "نظام",
   usages: "[اسم الأمر]",
   cooldowns: 5
@@ -11,7 +11,7 @@ module.exports.config = {
 
 module.exports.languages = {
   "en": {
-    "moduleInfo": "「 %1 」\n%2\n\n❯ الاستخدام: %3\n❯ الفئة: %4\n❯ وقت الانتظار: %5 ثانية\n❯ الصلاحية: %6\n\n» بواسطة %7 «",
+    "moduleInfo": "%1\n%2\n\nالاستخدام: %3\nالفئة: %4\nوقت الانتظار: %5 ثانية\nالصلاحية: %6\nبواسطة: %7",
     "user": "مستخدم",
     "adminGroup": "أدمن المجموعة",
     "adminBot": "أدمن البوت"
@@ -41,7 +41,7 @@ module.exports.run = async function({ api, event, args, getText }) {
           : (command.config.hasPermssion == 1)
           ? getText("adminGroup")
           : getText("adminBot"),
-        command.config.credits || "—"
+        command.config.credits || "غير معروف"
       ),
       threadID,
       messageID
@@ -57,47 +57,40 @@ module.exports.run = async function({ api, event, args, getText }) {
   } catch (e) {}
 
   const msg =
-`╮─◦─◦─◦─◦─◦─◦─◦─◦─◦──◦◦─◦─╭
-  🛠️         قائمة الاوامر 🛠️
-╯─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─╰
-──────────────────────
-أهلاً بك يا ${userName} 👋
-──────────────────────
+`قائمة الاوامر
+اهلا ${userName}
 
-👤 ❰ الحساب والشخصية ❱
-  ${prefix}تسجيل  ${prefix}هويتي  ${prefix}ملفي
-  ${prefix}عمري  ${prefix}جنسي  ${prefix}كنيات  ${prefix}من_انا
+👤 الحساب والشخصية
+${prefix}تسجيل  ${prefix}هويتي  ${prefix}ملفي
+${prefix}عمري  ${prefix}جنسي  ${prefix}كنيات  ${prefix}من_انا
 
-💰 ❰ الاقتصاد ❱
-  ${prefix}محفظة  ${prefix}تحويل  ${prefix}متجر  ${prefix}تنقيب  ${prefix}عمل
+💰 الاقتصاد
+${prefix}محفظة  ${prefix}تحويل  ${prefix}متجر  ${prefix}تنقيب  ${prefix}عمل
 
-🏦 ❰ البنك ❱
-  ${prefix}بنك تسجيل  ${prefix}بنك ايداع  ${prefix}بنك سحب
-  ${prefix}بنك عرض  ${prefix}بنك منح
+🏦 البنك
+${prefix}بنك تسجيل  ${prefix}بنك ايداع  ${prefix}بنك سحب
+${prefix}بنك عرض  ${prefix}بنك منح
 
-📈 ❰ المتصدرين ❱
-  ${prefix}متصدرين
+📈 المتصدرين
+${prefix}متصدرين
 
-🎮 ❰ الألعاب ❱
-  ${prefix}نرد  ${prefix}رهان  ${prefix}انفجار  ${prefix}صيد
-  ${prefix}اكيناتور  ${prefix}بانكاي  ${prefix}xo  ${prefix}قنبلة  ${prefix}حفرة  ${prefix}اكس_او
+🎮 الالعاب
+${prefix}نرد  ${prefix}رهان  ${prefix}انفجار  ${prefix}صيد
+${prefix}اكيناتور  ${prefix}بانكاي  ${prefix}اكس_او  ${prefix}قنبلة  ${prefix}حفرة
 
-🎭 ❰ الترفيه ❱
-  ${prefix}كهف  ${prefix}عكس  ${prefix}لوغو
-  ${prefix}ريوزاكي  ${prefix}عمري
+🎭 الترفيه
+${prefix}كهف  ${prefix}عكس  ${prefix}لوغو  ${prefix}ريوزاكي
 
-🔧 ❰ أدوات ❱
-  ${prefix}تجميع  ${prefix}تفكيك  ${prefix}autopilot
+🔧 ادوات
+${prefix}تجميع  ${prefix}تفكيك  ${prefix}autopilot
 
-⚙️ ❰ النظام ❱
-  ${prefix}ابتايم  ${prefix}بيانات  ${prefix}xp
-  ${prefix}اشعار  ${prefix}تحديث
+⚙️ النظام
+${prefix}ابتايم  ${prefix}بيانات  ${prefix}xp  ${prefix}اشعار  ${prefix}تحديث
 
-👑 ❰ الإدارة ❱
-  ${prefix}مشرف  ${prefix}المطور  ${prefix}مالك
+👑 الادارة
+${prefix}مشرف  ${prefix}المطور  ${prefix}مالك
 
-──────────────────────
-💡 ${prefix}اوامر [أمر] ← تفاصيل أي أمر`;
+${prefix}اوامر [اسم امر] لعرض تفاصيله`;
 
   return api.sendMessage(msg, threadID, messageID);
 };

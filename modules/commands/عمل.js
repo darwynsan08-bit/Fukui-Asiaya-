@@ -16,7 +16,6 @@ module.exports.config = {
 };
 
 const COOLDOWN_MS = 20 * 60 * 1000;
-const LINE = "────────";
 
 const JOBS = [
   { name: "دكتور", scenarios: [
@@ -61,21 +60,18 @@ function saveJson(p, d) {
     fs.writeFileSync(p, JSON.stringify(d, null, 2));
   } catch {}
 }
-function num(n) { return Number(n).toLocaleString(); }
-const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
 function formatTime(ms) {
   const s = Math.floor(ms / 1000);
-  return `${Math.floor(s / 60)}د ${s % 60}ث`;
+  return `${Math.floor(s / 60)} دقيقة ${s % 60} ثانية`;
 }
+const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
 
 module.exports.run = async function ({ api, event, Currencies }) {
   const { threadID, messageID, senderID } = event;
 
-  // ── التحقق من التسجيل ──
   const reg = loadJson(REG_PATH);
-  if (!reg[senderID]) {
-    return api.sendMessage("❌ ما عندك حساب.\nاكتب /تسجيل [اسمك] أولاً.", threadID, messageID);
-  }
+  if (!reg[senderID])
+    return api.sendMessage("ما عندك حساب. اكتب /تسجيل [اسمك] أولاً.", threadID, messageID);
 
   const cool    = loadJson(COOL_PATH);
   const now     = Date.now();
@@ -83,10 +79,7 @@ module.exports.run = async function ({ api, event, Currencies }) {
   const elapsed = now - lastJob;
 
   if (elapsed < COOLDOWN_MS) {
-    return api.sendMessage(
-      `⏳ شيل راحة، باقي: ${formatTime(COOLDOWN_MS - elapsed)}`,
-      threadID, messageID
-    );
+    return api.sendMessage(`شيل راحة، باقي: ${formatTime(COOLDOWN_MS - elapsed)}`, threadID, messageID);
   }
 
   const job      = JOBS[Math.floor(Math.random() * JOBS.length)];
@@ -100,10 +93,10 @@ module.exports.run = async function ({ api, event, Currencies }) {
     const balance  = currData.money || 0;
     if (amount > balance) amount = balance;
     if (amount > 0) await Currencies.decreaseMoney(senderID, amount);
-    resultLine = `${scenario.msg}: -${num(amount)} جنيه`;
+    resultLine = `${scenario.msg}: -${amount.toLocaleString()} جنيه`;
   } else {
     await Currencies.increaseMoney(senderID, amount);
-    resultLine = `${scenario.msg}: +${num(amount)} جنيه`;
+    resultLine = `${scenario.msg}: +${amount.toLocaleString()} جنيه`;
   }
 
   cool[senderID] = cool[senderID] || {};
@@ -112,7 +105,11 @@ module.exports.run = async function ({ api, event, Currencies }) {
 
   const updatedData = await Currencies.getData(senderID);
   return api.sendMessage(
-    `▫ اشتغلت ك${job.name}\n${LINE}\n${resultLine}\n${LINE}\nرصيدك الكلي: ${num(updatedData.money)} جنيه`,
+`اشتغلت كـ${job.name}
+
+${resultLine}
+
+رصيدك: ${updatedData.money.toLocaleString()} جنيه`,
     threadID, messageID
   );
 };

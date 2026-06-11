@@ -241,14 +241,11 @@ module.exports.run = async function ({ api, event, Currencies }) {
     // ── إرسال ملخص البيانات دائماً بعد الصورة ──
     const genderIcon = gender === 'ذكر' ? '👦' : gender === 'أنثى' ? '👧' : '❓';
     return api.sendMessage(
-`━━━━━━━━━━━━━━━━━━━━━━
-👤 الاسم   : ${userName}
-🎂 العمر   : ${age ? age + ' سنة' : 'غير مسجل'}
-${genderIcon} الجنس  : ${gender || 'غير مسجل'}
-📅 تاريخ التسجيل : ${regDate || 'غير معروف'}
-━━━━━━━━━━━━━━━━━━━━━━
-💰 الرصيد  : ${balance.toLocaleString()} جنيه
-💎 الجواهر : ${diamonds.toLocaleString()}
-━━━━━━━━━━━━━━━━━━━━━━`,
+`👤 الاسم: ${userName}
+🎂 العمر: ${age ? age + ' سنة' : 'غير مسجل'}
+${genderIcon} الجنس: ${gender || 'غير مسجل'}
+📅 تاريخ التسجيل: ${regDate || 'غير معروف'}
+💰 الرصيد: ${balance.toLocaleString()} جنيه
+💎 الجواهر: ${diamonds.toLocaleString()}`,
         threadID, messageID);
 };

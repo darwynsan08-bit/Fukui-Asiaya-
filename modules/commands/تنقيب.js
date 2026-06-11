@@ -17,7 +17,6 @@ module.exports.config = {
 };
 
 const DIG_MINUTES = 15;
-const LINE = "────────";
 
 function loadJson(p) {
   try {
@@ -31,16 +30,13 @@ function saveJson(p, d) {
     fs.writeFileSync(p, JSON.stringify(d, null, 2));
   } catch {}
 }
-function num(n) { return Number(n).toLocaleString(); }
 
 module.exports.run = async function ({ api, event, Currencies }) {
   const { threadID, messageID, senderID } = event;
 
-  // ── التحقق من التسجيل ──
   const reg = loadJson(REG_PATH);
-  if (!reg[senderID]) {
-    return api.sendMessage("❌ ما عندك حساب.\nاكتب /تسجيل [اسمك] أولاً.", threadID, messageID);
-  }
+  if (!reg[senderID])
+    return api.sendMessage("ما عندك حساب. اكتب /تسجيل [اسمك] أولاً.", threadID, messageID);
 
   const cool  = loadJson(COOL_PATH);
   const items = loadJson(ITEM_PATH);
@@ -51,7 +47,6 @@ module.exports.run = async function ({ api, event, Currencies }) {
   const isActive = dig.active && until > now;
   const isReady  = dig.active && until <= now && until !== 0;
 
-  // ── تنقيب جاهز للحصاد ──
   if (isReady) {
     const money   = dig.money   || 0;
     const diamond = dig.diamond || 0;
@@ -66,20 +61,24 @@ module.exports.run = async function ({ api, event, Currencies }) {
 
     const currData = await Currencies.getData(senderID);
     return api.sendMessage(
-      `✅ اكتمل التنقيب!\n${LINE}\n+${num(money)} جنيه\n+${num(diamond)} جوهرة\n${LINE}\nرصيدك الكلي: ${num(currData.money)} جنيه\nجواهرك: ${num(items[senderID].diamond)}`,
+`⛏️ اكتمل التنقيب!
+
++${money.toLocaleString()} جنيه
++${diamond.toLocaleString()} جوهرة
+
+رصيدك: ${currData.money.toLocaleString()} جنيه
+جواهرك: ${items[senderID].diamond.toLocaleString()}`,
       threadID, messageID
     );
   }
 
-  // ── لسا بيتنقب ──
   if (isActive) {
     const rem    = until - now;
     const remMin = Math.floor(rem / 60000);
     const remSec = Math.floor((rem % 60000) / 1000);
-    return api.sendMessage(`⛏️ لسا بتتنقب...\n${LINE}\nباقي: ${remMin}د ${remSec}ث`, threadID, messageID);
+    return api.sendMessage(`⛏️ لسا بتتنقب...\nباقي: ${remMin} دقيقة ${remSec} ثانية`, threadID, messageID);
   }
 
-  // ── بدء تنقيب جديد ──
   const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
   cool[senderID] = cool[senderID] || {};
   cool[senderID].digging = {
@@ -91,7 +90,10 @@ module.exports.run = async function ({ api, event, Currencies }) {
   saveJson(COOL_PATH, cool);
 
   return api.sendMessage(
-    `⛏️ بدأ التنقيب!\n${LINE}\nالمدة: ${DIG_MINUTES} دقيقة\naكتب /تنقيب مرة ثانية لما ينتهي لتحصد الجوائز.`,
+`⛏️ بدأ التنقيب!
+
+المدة: ${DIG_MINUTES} دقيقة
+اكتب /تنقيب مرة ثانية لما ينتهي لتحصد الجوائز.`,
     threadID, messageID
   );
 };

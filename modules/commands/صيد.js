@@ -10,7 +10,7 @@ module.exports.config = {
   hasPermssion: 0,
   credits: "داروين",
   description: "لعبة صيد الزومبي - اصطد واربح!",
-  commandCategory: "الألعاب",
+  commandCategory: "الالعاب",
   usages: "صيد",
   cooldowns: 10,
   hidden: false
@@ -33,29 +33,29 @@ const zombies = [
 
 const zombieQuotes = [
   "لم آكل بشراً منذ خمس دقائق.. أنا جائع!",
-  "أوف! كنت أتمشى بسلام وجاء يصيدني 😤",
-  "حياتي انتهت بسبب شبكة صيد 😭",
-  "كنت أبحث عن دماغ للأكل.. بس ما لقيت! 🧠",
-  "خسرت رهاني مع الزومبي الثاني 😢",
-  "الصياد هذا لا يرحم! ظلمني والله 😠",
+  "أوف! كنت أتمشى بسلام وجاء يصيدني",
+  "حياتي انتهت بسبب شبكة صيد",
+  "كنت أبحث عن دماغ للأكل.. بس ما لقيت!",
+  "خسرت رهاني مع الزومبي الثاني",
+  "الصياد هذا لا يرحم!",
   "كنت أخطط أهاجم القرية الليلة.. خططي راحت!",
-  "حتى الزومبي له حقوق! هذا ظلم 😤",
-  "أخوي الزومبي الكبير راح يثأر لي 👊",
-  "يا ساتر! من زمان ما حد صادني 😱",
-  "أنا مو ذنبي، الضباب كان كثيف الليلة 🌫️",
-  "استسلمت بدون مقاومة، أنا زومبي سلمي ☮️",
+  "حتى الزومبي له حقوق! هذا ظلم",
+  "أخوي الزومبي الكبير راح يثأر لي",
+  "من زمان ما حد صادني",
+  "أنا مو ذنبي، الضباب كان كثيف الليلة",
+  "استسلمت بدون مقاومة، أنا زومبي سلمي",
   "ما توقعت الصياد يكون سريع جداً!",
-  "دماغي فارغ أصلاً، ليش تصيدني؟ 😅",
-  "آخر أمنيتي.. دماغ طازجة 🧠💔",
+  "دماغي فارغ أصلاً، ليش تصيدني؟",
+  "آخر أمنيتي.. دماغ طازجة",
 ];
 
 const failMessages = [
-  { title: "[ 🌊 السمكة هربت ]",   msg: "رميت الشبكة بس ما اصطدت شي!\nالزومبي كانوا أذكى منك اليوم 😅" },
-  { title: "[ 💨 الشبكة طارت ]",   msg: "الريح اخذت الشبكة وطارت!\nحاول مرة ثانية 🌬️" },
-  { title: "[ 😴 نمت في الصيد ]",  msg: "نمت وانت صايد والزومبي هربوا كلهم!\nصحّ النوم 😂" },
-  { title: "[ 🏃 الزومبي أسرع ]",  msg: "الزومبي شافك من بعيد وهرب!\nسرعته فاقت توقعاتك 😤" },
-  { title: "[ 🌫️ ما شفت شي ]",    msg: "الضباب كان كثيف جداً!\nما قدرت تشوف أي زومبي 🌫️" },
-  { title: "[ 💔 الشبكة اتقطعت ]", msg: "الشبكة اتقطعت قبل ما تصيد!\nاشتري شبكة جديدة 😭" },
+  "رميت الشبكة بس ما اصطدت شي! الزومبي كانوا أذكى منك 😅",
+  "الريح اخذت الشبكة وطارت! حاول مرة ثانية 🌬️",
+  "نمت وانت صايد والزومبي هربوا كلهم! 😂",
+  "الزومبي شافك من بعيد وهرب! 😤",
+  "الضباب كان كثيف جداً! ما قدرت تشوف أي زومبي 🌫️",
+  "الشبكة اتقطعت قبل ما تصيد! 😭",
 ];
 
 function loadJson(p) {
@@ -72,7 +72,7 @@ function saveJson(p, d) {
 }
 function formatTime(ms) {
   const s = Math.floor(ms / 1000);
-  return `${Math.floor(s / 60)}د ${s % 60}ث`;
+  return `${Math.floor(s / 60)} دقيقة ${s % 60} ثانية`;
 }
 function rand(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -81,48 +81,28 @@ function rand(min, max) {
 module.exports.run = async function ({ api, event, Currencies }) {
   const { threadID, messageID, senderID } = event;
 
-  // ── التحقق من التسجيل ──
   const reg = loadJson(REG_PATH);
-  if (!reg[senderID]) {
-    return api.sendMessage("❌ ما عندك حساب.\nاكتب /تسجيل [اسمك] أولاً.", threadID, messageID);
-  }
+  if (!reg[senderID])
+    return api.sendMessage("ما عندك حساب. اكتب /تسجيل [اسمك] أولاً.", threadID, messageID);
 
-  // ── الكولداون ──
   const cool     = loadJson(COOL_PATH);
   const now      = Date.now();
   const lastHunt = cool[senderID]?.hunt || 0;
   const elapsed  = now - lastHunt;
 
   if (elapsed < COOLDOWN_MS) {
-    return api.sendMessage(
-      `⏳ استنى شوية، باقي: ${formatTime(COOLDOWN_MS - elapsed)}`,
-      threadID, messageID
-    );
+    return api.sendMessage(`⏳ استنى شوية، باقي: ${formatTime(COOLDOWN_MS - elapsed)}`, threadID, messageID);
   }
 
-  // ── تحديث الكولداون ──
   cool[senderID] = cool[senderID] || {};
   cool[senderID].hunt = now;
   saveJson(COOL_PATH, cool);
 
-  // ── فشل؟ ──
   if (Math.random() < 0.25) {
     const fail = failMessages[Math.floor(Math.random() * failMessages.length)];
-    return api.sendMessage(
-`╔══════════════════════╗
-║    🎣  صيد الزومبي   ║
-╚══════════════════════╝
-
-${fail.title}
-
-${fail.msg}
-
-━━━━━━━━━━━━━━━━━━━━━━`,
-      threadID, messageID
-    );
+    return api.sendMessage(`🎣 صيد الزومبي\n\n${fail}`, threadID, messageID);
   }
 
-  // ── نجاح ──
   const zombie = zombies[Math.floor(Math.random() * zombies.length)];
   const count  = rand(zombie.minCount, zombie.maxCount);
   const cash   = rand(zombie.minCash, zombie.maxCash) * count;
@@ -132,19 +112,13 @@ ${fail.msg}
   const currData = await Currencies.getData(senderID);
 
   return api.sendMessage(
-`╔══════════════════════╗
-║    🎣  صيد الزومبي   ║
-╚══════════════════════╝
+`🎣 صيد الزومبي
 
-${zombie.emoji} تم الصيد!
+${zombie.emoji} اصطدت ${count} من ${zombie.name}
+"${quote}"
 
-اصطدت ${count} من ${zombie.name}
-💬 "${quote}"
-
-💰 الربح: ${cash.toLocaleString()} جنيه
-👛 رصيدك: ${currData.money.toLocaleString()} جنيه
-
-━━━━━━━━━━━━━━━━━━━━━━`,
+الربح: +${cash.toLocaleString()} جنيه
+رصيدك: ${currData.money.toLocaleString()} جنيه`,
     threadID, messageID
   );
 };

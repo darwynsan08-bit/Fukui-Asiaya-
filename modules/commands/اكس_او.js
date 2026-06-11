@@ -3,9 +3,9 @@ module.exports.config = {
   version: "1.0.0",
   hasPermssion: 0,
   credits: "lwsyw",
-  description: "لعبة اكس او - العب ضد شخص آخر أو ضد البوت",
-  commandCategory: "الألعاب",
-  usages: "اكس [@شخص أو بوت]",
+  description: "لعبة اكس او - العب ضد شخص اخر او ضد البوت",
+  commandCategory: "الالعاب",
+  usages: "اكس_او [@شخص او بوت]",
   cooldowns: 5
 };
 
@@ -51,23 +51,12 @@ function botMove(cells) {
 }
 
 function buildMsg(game, extra = "") {
-  const board = buildBoard(game.cells);
+  const board    = buildBoard(game.cells);
   const turnName = game.turn === X
     ? game.p1Name
     : (game.vsBot ? "البوت 🤖" : game.p2Name);
 
-  return (
-`╔══════════════════════╗
-║    ❌  اكس  او  ⭕    ║
-╚══════════════════════╝
-
-${board}
-
-━━━━━━━━━━━━━━━━━━━━━━
-${extra || `🎮 دور: ${turnName} (${game.turn})`}
-━━━━━━━━━━━━━━━━━━━━━━
-✏️ ارسل رقم من 1 إلى 9`
-  );
+  return `اكس او\n\n${board}\n\n${extra || `دور: ${turnName} (${game.turn})`}\nارسل رقم من 1 إلى 9`;
 }
 
 module.exports.run = async function ({ api, event, args }) {
@@ -75,7 +64,7 @@ module.exports.run = async function ({ api, event, args }) {
 
   if (activeGames.has(threadID)) {
     return api.sendMessage(
-      "⚠️ في لعبة شغّالة بالفعل!\nاكتب إلغاء للإلغاء، أو ارسل رقمك.",
+      "في لعبة شغالة بالفعل!\nاكتب إلغاء للالغاء.",
       threadID, messageID
     );
   }
@@ -96,7 +85,7 @@ module.exports.run = async function ({ api, event, args }) {
     activeGames.set(threadID, game);
 
     return api.sendMessage(
-      buildMsg(game, `🎮 ${p1Name} (❌) ضد البوت 🤖 (⭕)\nدورك! ارسل رقم.`),
+      buildMsg(game, `${p1Name} (❌) ضد البوت 🤖 (⭕)\nدورك! ارسل رقم.`),
       threadID,
       (err, info) => {
         if (!err) global.client.handleReply.push({
@@ -112,13 +101,12 @@ module.exports.run = async function ({ api, event, args }) {
   const p2 = Object.keys(event.mentions || {})[0];
   if (!p2) {
     return api.sendMessage(
-      "📌 الاستخدام:\n• /اكس_او (ضد البوت)\n• /اكس_او @شخص (ضد لاعب)",
+      "الاستخدام:\n/اكس_او (ضد البوت)\n/اكس_او @شخص (ضد لاعب)",
       threadID, messageID
     );
   }
-  if (p2 === senderID) {
-    return api.sendMessage("❌ ما تقدر تلعب ضد نفسك!", threadID, messageID);
-  }
+  if (p2 === senderID)
+    return api.sendMessage("ما تقدر تلعب ضد نفسك!", threadID, messageID);
 
   const p2Info = await api.getUserInfo(p2);
   const p2Name = p2Info[p2]?.name || "اللاعب 2";
@@ -135,7 +123,7 @@ module.exports.run = async function ({ api, event, args }) {
   activeGames.set(threadID, game);
 
   return api.sendMessage(
-    buildMsg(game, `🎮 ${p1Name} (❌) ضد ${p2Name} (⭕)\nدور ${p1Name}! ارسل رقم.`),
+    buildMsg(game, `${p1Name} (❌) ضد ${p2Name} (⭕)\nدور ${p1Name}! ارسل رقم.`),
     threadID,
     (err, info) => {
       if (!err) global.client.handleReply.push({
@@ -156,33 +144,30 @@ module.exports.handleReply = async function ({ api, event, handleReply }) {
 
   if (body.trim() === "إلغاء" || body.trim() === "الغاء") {
     activeGames.delete(threadID);
-    return api.sendMessage("🚫 تم إلغاء اللعبة.", threadID, messageID);
+    return api.sendMessage("تم الغاء اللعبة.", threadID, messageID);
   }
 
   const isP1 = String(senderID) === String(game.p1);
   const isP2 = !game.vsBot && String(senderID) === String(game.p2);
 
-  if (!isP1 && !isP2) {
-    return api.sendMessage("⛔ هذه اللعبة مش ليك!", threadID, messageID);
-  }
+  if (!isP1 && !isP2)
+    return api.sendMessage("هذه اللعبة مش ليك!", threadID, messageID);
 
   const expectedSymbol = isP1 ? X : O;
   if (game.turn !== expectedSymbol) {
     return api.sendMessage(
-      `⏳ مش دورك! دور ${game.turn === X ? game.p1Name : (game.vsBot ? "البوت" : game.p2Name)}`,
+      `مش دورك! دور ${game.turn === X ? game.p1Name : (game.vsBot ? "البوت" : game.p2Name)}`,
       threadID, messageID
     );
   }
 
   const num = parseInt(body.trim());
-  if (isNaN(num) || num < 1 || num > 9) {
-    return api.sendMessage("⚠️ ارسل رقم من 1 إلى 9", threadID, messageID);
-  }
+  if (isNaN(num) || num < 1 || num > 9)
+    return api.sendMessage("ارسل رقم من 1 إلى 9", threadID, messageID);
 
   const idx = num - 1;
-  if (game.cells[idx]) {
-    return api.sendMessage("❌ هذه الخانة مأخوذة! اختر خانة ثانية.", threadID, messageID);
-  }
+  if (game.cells[idx])
+    return api.sendMessage("هذه الخانة مأخوذة! اختر خانة ثانية.", threadID, messageID);
 
   game.cells[idx] = game.turn;
   const winner = checkWinner(game.cells);
@@ -192,15 +177,7 @@ module.exports.handleReply = async function ({ api, event, handleReply }) {
     activeGames.delete(threadID);
     const winnerName = winner === X ? game.p1Name : (game.vsBot ? "البوت 🤖" : game.p2Name);
     return api.sendMessage(
-`╔══════════════════════╗
-║    ❌  اكس  او  ⭕    ║
-╚══════════════════════╝
-
-${buildBoard(game.cells)}
-
-━━━━━━━━━━━━━━━━━━━━━━
-🏆 فاز ${winnerName} (${winner}) !
-━━━━━━━━━━━━━━━━━━━━━━`,
+      `اكس او\n\n${buildBoard(game.cells)}\n\n🏆 فاز ${winnerName} (${winner})!`,
       threadID, messageID
     );
   }
@@ -208,15 +185,7 @@ ${buildBoard(game.cells)}
   if (full) {
     activeGames.delete(threadID);
     return api.sendMessage(
-`╔══════════════════════╗
-║    ❌  اكس  او  ⭕    ║
-╚══════════════════════╝
-
-${buildBoard(game.cells)}
-
-━━━━━━━━━━━━━━━━━━━━━━
-🤝 تعادل! ما فاز أحد.
-━━━━━━━━━━━━━━━━━━━━━━`,
+      `اكس او\n\n${buildBoard(game.cells)}\n\n🤝 تعادل! ما فاز احد.`,
       threadID, messageID
     );
   }
@@ -231,19 +200,9 @@ ${buildBoard(game.cells)}
 
     if (winnerAfterBot || fullAfterBot) {
       activeGames.delete(threadID);
-      const msg = winnerAfterBot
-        ? `🤖 فاز البوت! (${O})`
-        : "🤝 تعادل! ما فاز أحد.";
+      const msg = winnerAfterBot ? `🤖 فاز البوت! (${O})` : "🤝 تعادل! ما فاز احد.";
       return api.sendMessage(
-`╔══════════════════════╗
-║    ❌  اكس  او  ⭕    ║
-╚══════════════════════╝
-
-${buildBoard(game.cells)}
-
-━━━━━━━━━━━━━━━━━━━━━━
-${msg}
-━━━━━━━━━━━━━━━━━━━━━━`,
+        `اكس او\n\n${buildBoard(game.cells)}\n\n${msg}`,
         threadID, messageID
       );
     }
@@ -267,7 +226,7 @@ ${msg}
   const nextName = game.turn === X ? game.p1Name : game.p2Name;
 
   return api.sendMessage(
-    buildMsg(game, `🎮 دور ${nextName} (${game.turn})`),
+    buildMsg(game, `دور ${nextName} (${game.turn})`),
     threadID,
     (err, info) => {
       if (!err) global.client.handleReply.push({

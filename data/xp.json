@@ -1,8 +1,8 @@
 {
   "61563738496733": {
-    "xp": 6,
+    "xp": 81,
     "level": 2,
-    "messages": 28,
+    "messages": 46,
     "leveledUp": false
   },
   "100081948980908": {
@@ -15,6 +15,30 @@
     "xp": 15,
     "level": 1,
     "messages": 3,
+    "leveledUp": false
+  },
+  "61584165383125": {
+    "xp": 18,
+    "level": 1,
+    "messages": 5,
+    "leveledUp": false
+  },
+  "61550350869279": {
+    "xp": 5,
+    "level": 1,
+    "messages": 1,
+    "leveledUp": false
+  },
+  "100090081489341": {
+    "xp": 3,
+    "level": 1,
+    "messages": 1,
+    "leveledUp": false
+  },
+  "61588209997460": {
+    "xp": 10,
+    "level": 1,
+    "messages": 2,
     "leveledUp": false
   }
 }

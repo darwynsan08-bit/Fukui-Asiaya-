@@ -57,43 +57,67 @@ module.exports.run = async function({ api, event, args, getText }) {
   } catch (e) {}
 
   const msg =
-`قائمة الاوامر
-اهلا ${userName}
+`╮─◦─◦─◦─◦─◦─◦─◦─◦─◦──◦◦─◦─╭
+  🛠️         قائمة----الاوامر 🛠️
+╯─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─╰
+──────────────────────
+أهلاً بك يا ${userName} 👋
+──────────────────────
 
-👤 الحساب والشخصية
-${prefix}تسجيل  ${prefix}هويتي  ${prefix}ملفي
-${prefix}عمري  ${prefix}جنسي  ${prefix}كنيات  ${prefix}من_انا
+👤 ❰ الحساب والشخصية ❱
+  ${prefix}تسجيل  ${prefix}هويتي  ${prefix}ايدي  ${prefix}ملفي
+  ${prefix}عمري  ${prefix}جنسي  ${prefix}اسم  ${prefix}كنيتي
 
-💰 الاقتصاد
-${prefix}محفظة  ${prefix}تحويل  ${prefix}متجر  ${prefix}تنقيب  ${prefix}عمل
+🎨 ❰ تخصيص البطاقة ❱
+  ${prefix}هويتي لون [#كود]
+  ${prefix}هويتي ثيم [ليلي|نار|غابة|ذهبي|أزرق|ورديّ|فيروزي|أرجواني|رمادي|صحراوي]
 
-🏦 البنك
-${prefix}بنك تسجيل  ${prefix}بنك ايداع  ${prefix}بنك سحب
-${prefix}بنك عرض  ${prefix}بنك منح
+💰 ❰ الاقتصاد والمال ❱
+  ${prefix}رصيدي  ${prefix}تحويل  ${prefix}هديتي
+  ${prefix}عمل  ${prefix}متجر  ${prefix}شراء  ${prefix}حقيبتي
 
-📈 المتصدرين
-${prefix}متصدرين
+🏦 ❰ البنك والقروض ❱
+  ${prefix}بنك  ${prefix}ايداع  ${prefix}سحب  ${prefix}قرض  ${prefix}قروض
+  ${prefix}مسح_قرض  ${prefix}فوائد  ${prefix}فائدة
 
-🎮 الالعاب
-${prefix}نرد  ${prefix}رهان  ${prefix}انفجار  ${prefix}صيد
-${prefix}اكيناتور  ${prefix}بانكاي  ${prefix}اكس_او  ${prefix}قنبلة
-حفرة حفر | حفرة دمج | حفرة مصنع  (بدون بادئة)
+📈 ❰ الاستثمار والزراعة ❱
+  ${prefix}اسهم  ${prefix}مزرعة  ${prefix}منجم
 
-🎭 الترفيه
-${prefix}كهف  ${prefix}عكس  ${prefix}لوغو  ${prefix}ريوزاكي
+🎮 ❰ الألعاب والرهانات ❱
+  ${prefix}نرد  ${prefix}لعبة  ${prefix}رهان  ${prefix}خمن  ${prefix}روليت
+  ${prefix}سؤال  ${prefix}كرة  ${prefix}صورة  ${prefix}قنبلة
 
-🔧 ادوات
-${prefix}تجميع  ${prefix}تفكيك  ${prefix}autopilot
+🗺️ ❰ المغامرة والـ RPG ❱
+  ${prefix}مغامرة  ${prefix}سجن  ${prefix}دنجون  ${prefix}غزو
+  ${prefix}مبارزة  ${prefix}عجلة_الحظ
 
-⚙️ النظام
-${prefix}ابتايم  ${prefix}بيانات  ${prefix}xp  ${prefix}اشعار  ${prefix}تحديث
+🏰 ❰ الفريق والنقابة ❱
+  ${prefix}فريق  ${prefix}متصدرون  ${prefix}لائحة
 
-👑 الادارة
-${prefix}مشرف  ${prefix}المطور  ${prefix}مالك
+💍 ❰ الزواج والمجتمع ❱
+  ${prefix}زواج  ${prefix}نصيبي  ${prefix}شكر
 
-${prefix}اوامر [اسم امر] لعرض تفاصيله
+⚔️ ❰ التفاعل ❱
+  ${prefix}صفع  ${prefix}لكمة  ${prefix}ركلة  ${prefix}نطحة  ${prefix}ميم
 
-ᎪᏆᎾ ᏴᎾᎢ`;
+🎭 ❰ الترفيه ❱
+  ${prefix}نكتة  ${prefix}مثل  ${prefix}قل  ${prefix}انطق
+  ${prefix}طقس  ${prefix}صلاة  ${prefix}رياضيات
+
+🛡️ ❰ إدارة المجموعة ❱
+  ${prefix}طرد  ${prefix}حذف_عضو  ${prefix}رفع_مشرف
+  ${prefix}تحذير  ${prefix}تصفير  ${prefix}حذف  ${prefix}حظر
+  ${prefix}إيقاف_هنا  ${prefix}تشغيل_هنا
+
+⚙️ ❰ إعدادات البوت ❱
+  ${prefix}كولداون  ${prefix}وضع_البوت  ${prefix}مساعدة
+
+👑 ❰ المطوّر فقط ❱
+  ${prefix}المالك  ${prefix}شحن  ${prefix}خصم  ${prefix}تعويض_الخبرة
+  ${prefix}تعطيل  ${prefix}تفعيل  ${prefix}معدل_الفائدة  ${prefix}مكافأة
+
+──────────────────────
+💡 ${prefix}اوامر [أمر] ← تفاصيل أي أمر`;
 
   return api.sendMessage(msg, threadID, messageID);
 };

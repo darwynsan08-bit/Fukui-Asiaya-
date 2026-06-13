@@ -35,7 +35,9 @@ if (!matchedPrefix) return;
   
 // التعديل: التحقق إذا تم إرسال البادئة فقط
 if (body.trim() === matchedPrefix.trim()) {
-  return api.setMessageReaction("😼", messageID, (err) => {}, true);
+  const emojis = ["😂","😍","🔥","💯","👍","❤️","😎","🥳","🤩","😱","🎉","💪","😜","🤣","👑","✨","💥","🌟","😏","🥰","🤯","😈","👏","🎯","💫","🚀","🤑","😤","🥶","🤠","👀","😇","🥹","💀","🫡","🤙","🫶","⚡","🎮","💎","🌈","🦋","🐉","🏆","🎭","🌊","🦁","🔮","🍀","🎪"];
+  const pick = emojis[Math.floor(Math.random() * emojis.length)];
+  return api.setMessageReaction(pick, messageID, (err) => {}, true);
 }
 
 const args = body.slice(matchedPrefix.length).trim().split(/ +/);  

@@ -57,10 +57,14 @@ module.exports.handleReply = async function ({ api, event, handleReply }) {
 ᎪᏆᎾ ᏴᎾᎢ`;
 
       sessions.delete(senderID);
-      return api.sendMessage({
-        body: winMsg,
-        attachment: await global.utils.getStreamFromURL(result.absolute_picture_path)
-      }, threadID);
+
+      try {
+        const axios = require('axios');
+        const imgRes = await axios.get(result.absolute_picture_path, { responseType: 'stream', timeout: 8000 });
+        return api.sendMessage({ body: winMsg, attachment: imgRes.data }, threadID);
+      } catch {
+        return api.sendMessage(winMsg, threadID);
+      }
     }
 
     sendQuestion(api, event, aki);

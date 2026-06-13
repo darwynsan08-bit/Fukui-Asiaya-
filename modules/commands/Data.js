@@ -29,24 +29,21 @@ module.exports.run = async ({ api, event }) => {
 
   const timeStart = Date.now();
 
-  // ===== ستايل 𝙑 =====
   const msg =
-`╭───〔 𝙑 𝘽𝙤𝙩 𝘿𝙖𝙩𝙖 〕───
-│
-│ 𝙑 Uptime: ${hours}h : ${minutes}m : ${seconds}s
-│
-│ 𝙑 Users: ${global.data.allUserID.length}
-│ 𝙑 Groups: ${global.data.allThreadID.length}
-│
-│ 𝙑 CPU: ${pidusage.cpu.toFixed(1)}%
-│ 𝙑 RAM: ${byte2mb(pidusage.memory)}
-│
-│ 𝙑 Ping: ${Date.now() - timeStart}ms
-│
-╰───────────────────────`;
+`بيانات البوت
 
-  return api.sendMessage("", event.threadID, () =>
-    api.sendMessage(msg, event.threadID, event.messageID)
-  );
+وقت التشغيل: ${hours}h : ${minutes}m : ${seconds}s
+
+المستخدمين: ${global.data.allUserID.length}
+المجموعات: ${global.data.allThreadID.length}
+
+CPU: ${pidusage.cpu.toFixed(1)}%
+RAM: ${byte2mb(pidusage.memory)}
+Ping: ${Date.now() - timeStart}ms
+Node.js: ${process.version}
+
+ᎪᏆᎾ ᏴᎾᎢ`;
+
+  return api.sendMessage(msg, event.threadID, event.messageID);
 
 };

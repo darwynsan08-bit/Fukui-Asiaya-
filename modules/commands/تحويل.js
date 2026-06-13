@@ -174,7 +174,7 @@ async function buildCard({ senderName, receiverName, senderID, receiverID, amoun
     ctx.fillStyle = '#718096';
     ctx.font = '13px Arial';
     ctx.textAlign = 'center';
-    ctx.fillText(`🕐 ${time}  •  OSCAR Bot`, W / 2, H - 20);
+    ctx.fillText(`🕐 ${time}  •  ᎪᏆᎾ ᏴᎾᎢ`, W / 2, H - 20);
 
     return canvas.toBuffer('image/png');
 }

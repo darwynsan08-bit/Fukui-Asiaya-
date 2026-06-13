@@ -1,68 +1,75 @@
+const os = require("os");
+const moment = require("moment-timezone");
+const child_process = require("child_process");
+
 module.exports.config = {
   name: "ابتايم",
-  version: "2.1.0",
+  version: "1.6.1",
   hasPermssion: 0,
-  credits: "Mustapha",
-  description: "إحصائيات النظام",
+  credits: "وائل / Nova Bot",
+  description: "عرض معلومات السيرفر بفخامة",
   commandCategory: "النظام",
   usages: "ابتايم",
-  cooldowns: 3
+  cooldowns: 5,
 };
 
 module.exports.run = async function ({ api, event }) {
-  const moment = require("moment-timezone");
-  const os = require("os");
+  try {
+    const botName = "ᎪᏆᎾ ᏴᎾᎢ";
 
-  // سرعة استجابة فورية تعتمد على وقت وصول الرسالة للسيرفر
-  const ping = Date.now() - event.timestamp; 
+    let uptime  = process.uptime();
+    let days    = Math.floor(uptime / (24 * 60 * 60));
+    let hours   = Math.floor((uptime % (24 * 60 * 60)) / (60 * 60));
+    let minutes = Math.floor((uptime % (60 * 60)) / 60);
+    let seconds = Math.floor(uptime % 60);
 
-  // حساب وقت التشغيل
-  const uptime = process.uptime();
-  const d = Math.floor(uptime / 86400);
-  const h = Math.floor((uptime % 86400) / 3600);
-  const m = Math.floor((uptime % 3600) / 60);
-  const s = Math.floor(uptime % 60);
-  const uptimeStr = `${d} يوم، ${h} ساعة، ${m} دقيقة، ${s} ثانية`;
+    const totalMem = (os.totalmem() / 1024 / 1024).toFixed(0);
+    const freeMem  = (os.freemem()  / 1024 / 1024).toFixed(0);
+    const usedMem  = (totalMem - freeMem).toFixed(0);
+    const memUsage = ((usedMem / totalMem) * 100).toFixed(1);
 
-  // وقت بدء التشغيل
-  const startTime = new Date(Date.now() - uptime * 1000);
-  const startStr = moment(startTime).tz("Africa/Khartoum").format("YYYY-MM-DD HH:mm:ss");
+    const cpuCores = os.cpus().length;
+    const cpuUsage = ((os.loadavg()[0] / cpuCores) * 100).toFixed(1);
 
-  // معلومات الذاكرة
-  const mem = process.memoryUsage();
-  const toMB = (bytes) => (bytes / 1024 / 1024).toFixed(2);
-  const totalMem = (os.totalmem() / 1024 / 1024 / 1024).toFixed(2);
-  const freeMem = (os.freemem() / 1024 / 1024 / 1024).toFixed(2);
-  const usedMem = (totalMem - freeMem).toFixed(2);
+    let diskTotal = "N/A", diskUsed = "N/A", diskUsage = "N/A";
+    try {
+      const disk = child_process.execSync("df -h /").toString().split("\n")[1].split(/\s+/);
+      diskTotal = disk[1];
+      diskUsed  = disk[2];
+      diskUsage = disk[4].replace("%", "");
+    } catch {}
 
-  // حساب نسبة استخدام الذاكرة للرسم البياني البسيط
-  const memPercent = Math.round((usedMem / totalMem) * 100);
-  const barCount = Math.round(memPercent / 10);
-  const progressBar = "●".repeat(barCount) + "○".repeat(10 - barCount);
+    const currentTime   = moment.tz("Africa/Khartoum").format("HH:mm:ss | YYYY/MM/DD");
+    const ping          = Date.now() - (event.timestamp || Date.now());
+    const totalCommands = global.client?.commands?.size || "0";
+    const threads       = global.data?.allThreadID?.length || "0";
+    const users         = global.data?.allUserID?.length   || "0";
 
-  const message = `╮─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─╭
-  معلومات البوت                        
-╯─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─╰
-◈ ¦ 📆 وقت بدء التشغيل: ${startStr}
-◈ ¦ ⏱️ وقت تشغيل البوت: ${uptimeStr}
-◈ ¦ ⚡ سرعة الاستجابة: ${ping}ms
-━━━━━━━━━━━━━━━
-╮─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─╭
-  معلومات الاستضافة                    
-╯─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─╰
-◈ ¦ • النظام: ${os.platform()} (${os.arch()})
-◈ ¦ • الذاكرة الكلية: ${totalMem} GB
-◈ ¦ • الذاكرة المستخدمة: ${usedMem} GB
-◈ ¦ • الذاكرة الحرة: ${freeMem} GB
-━━━━━━━━━━━━━━━
-╮─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─╭
-  🛠️ معلومات عملية البوت              
-╯─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─╰
-◈ ¦ • إصدار Node.js: ${process.version}
-◈ ¦ • الكومة الإجمالية: ${toMB(mem.heapTotal)} MB
-◈ ¦ • الكومة المستخدمة: ${toMB(mem.heapUsed)} MB
-· ${memPercent}%   : ${progressBar}
-━━━━━━━━━━━━━━━`;
+    const message =
+`ま ${botName} ま
+❛ ━━━━━･ ❪✾❫ ･━━━━━━ ❜
+⦿ ⟬ وقت التشغيل ⟭ ⦿
+⌛ 「${days}ي • ${hours}س • ${minutes}د • ${seconds}ث」
+❛ ━━━━━･ ❪✾❫ ･━━━━━━ ❜
+⦿ ⟬ إحصائيات النظام ⟭ ⦿
+الذاكرة: ${memUsage}% | ${usedMem}/${totalMem} MB
+التخزين: ${diskUsage}% | ${diskUsed}/${diskTotal}
+المعالج: ${cpuUsage}% | ${cpuCores} Cores
+النظام: ${os.platform()} ${os.arch()}
+❛ ━━━━━･ ❪✾❫ ･━━━━━━ ❜
+⦿ ⟬ إحصائيات البوت ⟭ ⦿
+البينغ: ${ping} ms
+الرام: ${(process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2)} MB
+التوقيت: ${currentTime}
+المستخدمين: ${users}
+المجموعات: ${threads}
+الأوامر: ${totalCommands}
+الحالة: Online 🟢
+❛ ━━━━━･ ❪✾❫ ･━━━━━━ ❜`;
 
-  return api.sendMessage(message, event.threadID, event.messageID);
+    api.sendMessage(message, event.threadID, event.messageID);
+
+  } catch (error) {
+    return api.sendMessage(`⚠️ خطأ: ${error.message}`, event.threadID, event.messageID);
+  }
 };

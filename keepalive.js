@@ -11,6 +11,11 @@ if (!domain) {
 
 console.log(`🔄 [KEEPALIVE] بينج كل 4 دقائق ← ${domain}`);
 
+setTimeout(() => {
+  console.log("⏹️ [KEEPALIVE] انتهى وقت التشغيل (37 ساعة) — البوت وقف.");
+  process.exit(0);
+}, 37 * 60 * 60 * 1000);
+
 setInterval(() => {
   https.get(domain, (res) => {
     console.log(`✅ [KEEPALIVE] ${new Date().toLocaleTimeString("ar")} — ${res.statusCode}`);

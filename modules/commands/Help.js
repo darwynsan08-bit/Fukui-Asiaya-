@@ -1,8 +1,8 @@
 module.exports.config = {
   name: "اوامر",
-  version: "3.1.0",
+  version: "3.2.0",
   hasPermssion: 0,
-  credits: "اوتو Dev",
+  credits: "ᎪᏆᎾ ᏴᎾᎢ",
   description: "قائمة الأوامر",
   commandCategory: "نظام",
   usages: "[اسم الأمر]",
@@ -56,68 +56,64 @@ module.exports.run = async function({ api, event, args, getText }) {
     }
   } catch (e) {}
 
+  const tag = `@${userName}`;
+
   const msg =
 `╮─◦─◦─◦─◦─◦─◦─◦─◦─◦──◦◦─◦─╭
-  🛠️         قائمة----الاوامر 🛠️
+  🛠️         قائمة الاوامر 🛠️
 ╯─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─╰
 ──────────────────────
-أهلاً بك يا ${userName} 👋
+أهلاً بك يا ${tag} 👋
 ──────────────────────
 
 👤 ❰ الحساب والشخصية ❱
-  ${prefix}تسجيل  ${prefix}هويتي  ${prefix}ايدي  ${prefix}ملفي
-  ${prefix}عمري  ${prefix}جنسي  ${prefix}اسم  ${prefix}كنيتي
+  ${prefix}تسجيل  ${prefix}هويتي  ${prefix}ملفي
+  ${prefix}عمري  ${prefix}جنسي  ${prefix}من_انا  ${prefix}xp
 
 🎨 ❰ تخصيص البطاقة ❱
   ${prefix}هويتي لون [#كود]
   ${prefix}هويتي ثيم [ليلي|نار|غابة|ذهبي|أزرق|ورديّ|فيروزي|أرجواني|رمادي|صحراوي]
 
 💰 ❰ الاقتصاد والمال ❱
-  ${prefix}رصيدي  ${prefix}تحويل  ${prefix}هديتي
-  ${prefix}عمل  ${prefix}متجر  ${prefix}شراء  ${prefix}حقيبتي
+  ${prefix}محفظة  ${prefix}تحويل  ${prefix}عمل
+  ${prefix}متجر  ${prefix}متصدرين  ${prefix}رهان
 
-🏦 ❰ البنك والقروض ❱
-  ${prefix}بنك  ${prefix}ايداع  ${prefix}سحب  ${prefix}قرض  ${prefix}قروض
-  ${prefix}مسح_قرض  ${prefix}فوائد  ${prefix}فائدة
+🏦 ❰ البنك ❱
+  ${prefix}بنك
 
-📈 ❰ الاستثمار والزراعة ❱
-  ${prefix}اسهم  ${prefix}مزرعة  ${prefix}منجم
+🎮 ❰ الألعاب الكلاسيكية ❱
+  ${prefix}نرد  ${prefix}قنبلة  ${prefix}انفجار  ${prefix}صيد
+  ${prefix}تنقيب  ${prefix}حفرة  ${prefix}قتال
+  ${prefix}اكيناتور  ${prefix}اكس_او  ${prefix}بانكاي
+  ${prefix}تجميع  ${prefix}تفكيك
 
-🎮 ❰ الألعاب والرهانات ❱
-  ${prefix}نرد  ${prefix}لعبة  ${prefix}رهان  ${prefix}خمن  ${prefix}روليت
-  ${prefix}سؤال  ${prefix}كرة  ${prefix}صورة  ${prefix}قنبلة
-
-🗺️ ❰ المغامرة والـ RPG ❱
-  ${prefix}مغامرة  ${prefix}سجن  ${prefix}دنجون  ${prefix}غزو
-  ${prefix}مبارزة  ${prefix}عجلة_الحظ
-
-🏰 ❰ الفريق والنقابة ❱
-  ${prefix}فريق  ${prefix}متصدرون  ${prefix}لائحة
-
-💍 ❰ الزواج والمجتمع ❱
-  ${prefix}زواج  ${prefix}نصيبي  ${prefix}شكر
-
-⚔️ ❰ التفاعل ❱
-  ${prefix}صفع  ${prefix}لكمة  ${prefix}ركلة  ${prefix}نطحة  ${prefix}ميم
+🎰 ❰ ألعاب الصور ❱
+  ${prefix}سلوت  ${prefix}روليت  ${prefix}لوتو
+  ${prefix}خمن  ${prefix}بلاك_جاك  ${prefix}صراع  ${prefix}ورق
 
 🎭 ❰ الترفيه ❱
-  ${prefix}نكتة  ${prefix}مثل  ${prefix}قل  ${prefix}انطق
-  ${prefix}طقس  ${prefix}صلاة  ${prefix}رياضيات
+  ${prefix}ريوزاكي  ${prefix}عكس  ${prefix}لوغو  ${prefix}كهف
 
-🛡️ ❰ إدارة المجموعة ❱
-  ${prefix}طرد  ${prefix}حذف_عضو  ${prefix}رفع_مشرف
-  ${prefix}تحذير  ${prefix}تصفير  ${prefix}حذف  ${prefix}حظر
-  ${prefix}إيقاف_هنا  ${prefix}تشغيل_هنا
-
-⚙️ ❰ إعدادات البوت ❱
-  ${prefix}كولداون  ${prefix}وضع_البوت  ${prefix}مساعدة
+⚙️ ❰ النظام ❱
+  ${prefix}ابتايم  ${prefix}بيانات  ${prefix}xp
+  ${prefix}اشعار  ${prefix}تحديث  ${prefix}autopilot
 
 👑 ❰ المطوّر فقط ❱
-  ${prefix}المالك  ${prefix}شحن  ${prefix}خصم  ${prefix}تعويض_الخبرة
-  ${prefix}تعطيل  ${prefix}تفعيل  ${prefix}معدل_الفائدة  ${prefix}مكافأة
+  ${prefix}مالك  ${prefix}المطور  ${prefix}مشرف  ${prefix}كنيات
 
 ──────────────────────
 💡 ${prefix}اوامر [أمر] ← تفاصيل أي أمر`;
 
-  return api.sendMessage(msg, threadID, messageID);
+  const mentionIndex = msg.indexOf(tag);
+
+  return api.sendMessage(
+    {
+      body: msg,
+      mentions: mentionIndex >= 0
+        ? [{ tag, id: senderID, fromIndex: mentionIndex }]
+        : []
+    },
+    threadID,
+    messageID
+  );
 };

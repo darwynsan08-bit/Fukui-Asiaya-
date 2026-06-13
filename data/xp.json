@@ -1,8 +1,8 @@
 {
   "61563738496733": {
-    "xp": 92,
+    "xp": 123,
     "level": 2,
-    "messages": 49,
+    "messages": 59,
     "leveledUp": false
   },
   "100081948980908": {
@@ -24,10 +24,10 @@
     "leveledUp": false
   },
   "61550350869279": {
-    "xp": 0,
+    "xp": 17,
     "level": 2,
-    "messages": 24,
-    "leveledUp": true
+    "messages": 28,
+    "leveledUp": false
   },
   "100090081489341": {
     "xp": 3,
@@ -36,9 +36,9 @@
     "leveledUp": false
   },
   "61588209997460": {
-    "xp": 9,
+    "xp": 31,
     "level": 2,
-    "messages": 25,
+    "messages": 30,
     "leveledUp": false
   },
   "61590557042158": {
@@ -48,9 +48,9 @@
     "leveledUp": false
   },
   "61587924766008": {
-    "xp": 56,
+    "xp": 77,
     "level": 1,
-    "messages": 14,
+    "messages": 19,
     "leveledUp": false
   },
   "100077714715952": {
@@ -72,9 +72,15 @@
     "leveledUp": false
   },
   "61590847077471": {
-    "xp": 34,
+    "xp": 41,
     "level": 1,
-    "messages": 7,
+    "messages": 9,
+    "leveledUp": false
+  },
+  "61556638255118": {
+    "xp": 4,
+    "level": 1,
+    "messages": 1,
     "leveledUp": false
   }
 }

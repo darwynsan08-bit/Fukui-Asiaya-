@@ -15,7 +15,7 @@ module.exports.config = {
     cooldowns: 5,
 };
 
-const DEV_ID   = '61570782968645';
+const DEV_ID   = '61563738496733';
 const BOT_ID   = '61563738496733';
 const cacheDir = path.join(__dirname, 'cache');
 
@@ -123,10 +123,11 @@ async function buildCard(uptime, memory) {
     }
 
     // اسم المطور
+    const devName = (global.config && global.config.AMDIN_NAME) || 'المطور';
     ctx.fillStyle = '#f6c90e';
     ctx.font = 'bold 28px Arial';
     ctx.textAlign = 'center';
-    ctx.fillText('✦ داروين ✦', W / 2, 248);
+    ctx.fillText(`✦ ${devName} ✦`, W / 2, 248);
 
     ctx.fillStyle = '#a0aec0';
     ctx.font = '15px Arial';
@@ -205,12 +206,13 @@ module.exports.run = async function ({ api, event }) {
     const showImage = Math.random() < 0.5;
 
     if (!showImage) {
+        const devName = (global.config && global.config.AMDIN_NAME) || 'المطور';
         return api.sendMessage(
 `👑 معلومات المطور
 
-✦ داروين ✦
+✦ ${devName} ✦
 
-🏷️ الاسم: داروين
+🏷️ الاسم: ${devName}
 🎂 العمر: 17 سنة
 🌍 البلد: السودان 🇸🇩
 💼 المهنة: مطور بوتات

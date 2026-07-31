@@ -1,0 +1,13 @@
+{
+  "61563738496733": {
+    "trades": 2,
+    "wins": 0,
+    "losses": 2,
+    "totalInvested": 8500,
+    "totalProfit": -374,
+    "sectors": {
+      "عقارات": -75,
+      "عملات": -299
+    }
+  }
+}

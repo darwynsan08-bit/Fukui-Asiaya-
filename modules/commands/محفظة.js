@@ -31,6 +31,7 @@ function loadJson(filePath) {
 }
 
 function getRank(money) {
+  if (money === Infinity) return "مطور 👑";
   if (money >= 100000) return "أسطوري";
   if (money >= 50000)  return "ذهبي";
   if (money >= 20000)  return "فضي";
@@ -109,12 +110,14 @@ async function buildCard({ targetID, targetName, wallet, bank, xp, level, debt }
   // المحفظة
   ctx.fillStyle = '#f6c90e';
   ctx.font = 'bold 22px Arial';
-  ctx.fillText(`$ المحفظة: ${wallet.toLocaleString()}`, rx, 115);
+  const walletDisplay = wallet === Infinity ? '∞ غير محدود' : wallet.toLocaleString();
+  ctx.fillText(`$ المحفظة: ${walletDisplay}`, rx, 115);
 
   // البنك
   ctx.fillStyle = '#60a5fa';
   ctx.font = 'bold 20px Arial';
-  ctx.fillText(`$ البنك: ${bank.toLocaleString()}`, rx, 150);
+  const bankDisplay = bank === Infinity ? '∞ غير محدود' : bank.toLocaleString();
+  ctx.fillText(`$ البنك: ${bankDisplay}`, rx, 150);
 
   // الديون
   ctx.fillStyle = '#a0aec0';
@@ -136,7 +139,6 @@ async function buildCard({ targetID, targetName, wallet, bank, xp, level, debt }
   ctx.font = 'bold 20px Arial';
   ctx.textAlign = 'center';
 
-  // تقسيم الـ ID لمجموعات
   const idStr = String(targetID);
   const idGroups = idStr.match(/.{1,4}/g)?.join('  ') || idStr;
   ctx.fillText(`${idGroups}     ${targetName.toUpperCase()}`, W / 2 + 40, H - 20);
@@ -158,7 +160,6 @@ module.exports.run = async function ({ api, event, args, Currencies, Users }) {
   // ── المحفظة ──
   let wallet = 0;
   try {
-    // المطور قروشه غير محدودة
     if (targetID === DEV_ID) {
       wallet = Infinity;
     } else {
@@ -170,9 +171,13 @@ module.exports.run = async function ({ api, event, args, Currencies, Users }) {
   // ── البنك ──
   let bank = 0;
   try {
-    const bankData = JSON.parse(fs.readFileSync(bankPath, 'utf-8'));
-    const bankUser = bankData.find(u => u.senderID === targetID);
-    bank = bankUser?.money || 0;
+    if (targetID === DEV_ID) {
+      bank = Infinity;
+    } else {
+      const bankData = JSON.parse(fs.readFileSync(bankPath, 'utf-8'));
+      const bankUser = bankData.find(u => u.senderID === targetID);
+      bank = bankUser?.money || 0;
+    }
   } catch {}
 
   // ── XP والمستوى ──
@@ -187,7 +192,7 @@ module.exports.run = async function ({ api, event, args, Currencies, Users }) {
     const imgBuffer = await buildCard({
       targetID,
       targetName,
-      wallet: wallet === Infinity ? 999999999 : wallet,
+      wallet,
       bank,
       xp,
       level,

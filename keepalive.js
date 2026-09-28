@@ -11,10 +11,12 @@ if (!domain) {
 
 console.log(`🔄 [KEEPALIVE] بينج كل 4 دقائق ← ${domain}`);
 
+const RUN_TIME_HOURS = 72;
+
 setTimeout(() => {
-  console.log("⏹️ [KEEPALIVE] انتهى وقت التشغيل (37 ساعة) — البوت وقف.");
+  console.log(`⏹️ [KEEPALIVE] انتهى وقت التشغيل (${RUN_TIME_HOURS} ساعة) — البوت وقف.`);
   process.exit(0);
-}, 37 * 60 * 60 * 1000);
+}, RUN_TIME_HOURS * 60 * 60 * 1000);
 
 setInterval(() => {
   https.get(domain, (res) => {

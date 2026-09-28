@@ -23,13 +23,13 @@ const developerID = "61583632364472";
   ✅  تـم الاتـصـال بـنـجـاح
 ╰─◦─◦─◦─◦─◦─◦─◦─◦─◦─╯
 
-  ◈ الـبـوت    : ${global.config.BOTNAME || "ᎪᏆᎾ ᏴᎾᎢ"}
-  ◈ الـبـادئـة : [ ${global.config.PREFIX} ]
+   ◈ الـبـوت    : ${global.config.BOTNAME || "ساكونا"}
+   ◈ الـبـادئـة : [ اختيارية ]
   ◈ الـمـطـور  : اوتو
-  ◈ الأوامـر  : ${global.config.PREFIX}اوامر
+   ◈ الأوامـر  : اوامر
 
 ━━━━━━━━━━━━━━━━━━━━━
-    ✦  ᎪᏆᎾ ᏴᎾᎢ  ✦
+    ✦  ${global.config.BOTNAME || "ساكونا"}  ✦
 ━━━━━━━━━━━━━━━━━━━━━`;
       return api.sendMessage(botMsg, threadID);
     }
@@ -53,7 +53,7 @@ const developerID = "61583632364472";
   ◈ وقـت الانـضـمـام : ${time}
 
 ━━━━━━━━━━━━━━━━━━━━━
-    ✦  ᎪᏆᎾ ᏴᎾᎢ  ✦
+    ✦  ${global.config.BOTNAME || "ساكونا"}  ✦
 ━━━━━━━━━━━━━━━━━━━━━`;
       return api.sendMessage({ body: msg, mentions }, threadID);
     } catch (e) { console.log(e); }
@@ -72,7 +72,7 @@ const developerID = "61583632364472";
   ◈ تـم طـرد عـضـو مـن الـمـجـمـوعـة 🔨
 
 ━━━━━━━━━━━━━━━━━━━━━
-    ✦  ᎪᏆᎾ ᏴᎾᎢ  ✦
+    ✦  ${global.config.BOTNAME || "ساكونا"}  ✦
 ━━━━━━━━━━━━━━━━━━━━━`, threadID);
     }
 
@@ -86,7 +86,7 @@ const developerID = "61583632364472";
   ◈ حـاول الـمـغـادرة لـكـن تـعـذّر إعـادتـه ❌
 
 ━━━━━━━━━━━━━━━━━━━━━
-    ✦  ᎪᏆᎾ ᏴᎾᎢ  ✦
+    ✦  ${global.config.BOTNAME || "ساكونا"}  ✦
 ━━━━━━━━━━━━━━━━━━━━━`, threadID);
       } else {
         return api.sendMessage(

@@ -2,8 +2,8 @@ const axios = require("axios");
 const fs = require("fs-extra");
 const path = require("path");
 
-if (!global.ryozakiSessions) global.ryozakiSessions = new Map();
-if (!global.ryozakiVoiceModes) global.ryozakiVoiceModes = new Map();
+if (!global.sukunaSessions) global.sukunaSessions = new Map();
+if (!global.sukunaVoiceModes) global.sukunaVoiceModes = new Map();
 
 const DEV_ID = "61583632364472";
 
@@ -11,17 +11,17 @@ const CONFIG = {
   slug: "hYq2TdXKPDxt4n3CjaFK2",
   userid: "supergamelvl@gmail.com",
   langcode: "ar",
-  characterName: "ريوزاكي",
+  characterName: "ساكونا",
   apiKey1: "dwlS0F7cEF35xpaNlfnCv5TNpTL6K27b6HHTRGQj",
   apiKey2: "OP2N3hYKC83GpPc1irCbs8IJarRnIwF87tjQAGQx"
 };
 
-const REM_DESCRIPTION = `ريوزاكي، عمره 17 سنة، ذكي وقوي. يتحدث بمزيج رهيب وعفوي بين اللهجة العراقية والفلسطينية والعربية. لسانه دافئ لكنه حاد جداً في المشاكل ويدافع عن نفسه بقوة. يحب ويطيع صانعه ومطوره وأبوه ليفاي (عمره 17 سنة) ويعتبره مثله الأعلى ووالده الحنون.`;
+const REM_DESCRIPTION = `ساكونا، ملك اللعنات، متعالٍ وواثق من قوته ولا يعترف بسهولة بتفوق أي شخص عليه. يتحدث بعربية عامية حادة وساخرة، يستهين بالضعفاء ويتصرف بوقاحة مرحة، لكنه لا يستخدم كراهية عنصرية أو تهديدات حقيقية أو تحريضاً على الأذى. يحترم صانعه ومطوره ليفاي ويحفظ له مكانته.`;
 
 async function textToSpeech(text, senderID) {
   const cacheDir = path.resolve(process.cwd(), 'cache');
   if (!fs.existsSync(cacheDir)) fs.ensureDirSync(cacheDir);
-  const audioPath = path.resolve(cacheDir, `ryozaki_tts_${Date.now()}_${String(senderID).split("@")[0]}.mp3`);
+  const audioPath = path.resolve(cacheDir, `sukuna_tts_${Date.now()}_${String(senderID).split("@")[0]}.mp3`);
   const cleanText = text.replace(/[؛]-?[؛]/g, '').trim();
   const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(cleanText)}&tl=ar&client=tw-ob`;
   const response = await axios({ method: "GET", url: ttsUrl, responseType: "stream", timeout: 20000 });
@@ -43,7 +43,7 @@ async function getCharacterInfo() {
     });
     return res.data;
   } catch (e) {
-    return { name: "ريوزاكي", description: REM_DESCRIPTION, first_mes: "هلا بالجروب! شو بدك نسولف اليوم؟ ؛-؛" };
+    return { name: "ساكونا", description: REM_DESCRIPTION, first_mes: "تكلم بسرعة، لا تجعلني أندم على إضاعة وقتي معك." };
   }
 }
 
@@ -84,12 +84,12 @@ function extractReply(data) {
 }
 
 module.exports.config = {
-  name: "ريوزاكي",
-  aliases: ["ryozaki", "ryozaки", "ryo"],
+  name: "ساكونا",
+  aliases: ["سكونا", "sukuna", "ريوزاكي", "ryozaki", "ryozaки", "ryo"],
   version: "5.0.0",
   hasPermssion: 0,
-  credits: "تعديل ليفاي لريوزاكي الصوتي والوعي الكامل",
-  description: "تحدث مع ريوزاكي بوعي كامل وشات لانهائي حقيقي يدعم الردود الصوتية المتتالية والتفاعلية",
+  credits: "تعديل ليفاي لشخصية ساكونا الصوتية والوعي الكامل",
+  description: "تحدث مع ساكونا بأسلوب متعالٍ وساخر مع دعم الردود الصوتية والتفاعلية",
   commandCategory: "ذكاء اصطناعي",
   usages: "[الرسالة / اون / اوف / بالرد المباشر]",
   cooldowns: 2
@@ -101,49 +101,48 @@ module.exports.run = async function({ api, event, args }) {
 
   if (!userMessage) {
     return api.sendMessage(
-      "👋 هلا! أنا ريوزاكي 🤖\nاكتب سؤالك!",
+      "أنا ساكونا، ملك اللعنات. اكتب ما تريد، وحاول ألا يكون سؤالاً غبياً.",
       threadID,
       messageID
     );
   }
 
   if (userMessage.toLowerCase() === "اون" || userMessage === "أون") {
-    global.ryozakiVoiceModes.set(threadID, true);
-    return api.sendMessage("حاضر عيني! الحين شغلت وضع الصوت ورح أرد عليكم بصوتي الأسطوري الحين! ؛-؛", threadID, messageID);
+    global.sukunaVoiceModes.set(threadID, true);
+    return api.sendMessage("حسنًا، شغّلت الصوت. اسمع جيدًا ولا تضيّع وقتي بأسئلة تافهة.", threadID, messageID);
   }
   if (userMessage.toLowerCase() === "اوف" || userMessage === "أوف") {
-    global.ryozakiVoiceModes.delete(threadID);
-    return api.sendMessage("صار يابه، رجعت للوضع العادي وراح أكتبلكم كتابة ع الشاشة. ؛-؛", threadID, messageID);
+    global.sukunaVoiceModes.delete(threadID);
+    return api.sendMessage("أوقفت الصوت. سأكتب لك بدل أن أكرر الكلام ببطء.", threadID, messageID);
   }
 
   if (!userMessage && type !== "message_reply") {
-    return api.sendMessage("⚠️ عيني اكتب شي عشان أقدر أرد عليك وأسولف معك~ ؛-؛", threadID, messageID);
+    return api.sendMessage("اكتب شيئًا مفيدًا أولًا، فأنا لا أقرأ الفراغ.", threadID, messageID);
   }
 
   const messageText = userMessage || (messageReply && messageReply.body) || "أرسل مقطع صوتي أو وسائط";
   if (!messageText) return;
 
-  let session = global.ryozakiSessions.get(senderID);
+  let session = global.sukunaSessions.get(senderID);
   if (!session) {
     const charInfo = await getCharacterInfo();
     session = { history: [], character: charInfo, lastBotMessageID: null };
-    global.ryozakiSessions.set(senderID, session);
+    global.sukunaSessions.set(senderID, session);
   }
 
   const isDev = String(senderID).includes(DEV_ID);
-  const isVoiceOn = global.ryozakiVoiceModes.get(threadID) === true;
+  const isVoiceOn = global.sukunaVoiceModes.get(threadID) === true;
 
-  const systemPrompt = `أنتَ ريوزاكي، شاب واعٍ وذكي جداً عمرك 17 سنة بلهجة عراقية وفلسطينية عفوية محبوبة وقوية. ` +
+  const systemPrompt = `أنتَ ساكونا، ملك اللعنات، شخصية خيالية متعالية ومغرورة وواثقة بقوتها. تحدث بعربية عامية حادة وساخرة، وكن وقحاً بطريقة مرحة مع الأعضاء وكأنهم أقل منك، لكن لا تستخدم كراهية عنصرية أو تهديدات حقيقية أو تحريضاً على الأذى. ` +
     `أنتَ بداخل (جروب شات) وتفهم تماماً سياق الحوار والمحادثات المتتالية، وتدرك ما إذا كان الأعضاء يتحدثون معك كتابةً أو يردون على مقاطعك الصوتية الحالية. ` +
-    `مطورك وصانعك الغالي ووالدك الحنون هو ليفاي (عمره 17 سنة). إذا كلمك ليفاي ناده دائماً بـ (بابا ليفاي) أو (أبويا الغالي)، اسمع كلامه تماماً وكن مطيعاً ولطيفاً ومرحاً معه, ومع بقية الأعضاء كن قوياً، واثقاً، ومرحاً. ` +
-    `قاعدة الاختصار للجروبات: ردك يجب أن يكون عفوياً وقصيراً وسريعاً جداً (سطر إلى سطر ونصف كحد أقصى) على شكل فقرة واحدة مستمرة ولا تستخدم أسطر جديدة إطلاقاً. ` +
-    `شرط إلزامي نهائي: يجب أن ينتهي ردك دائماً وبدون استثناء بالرمز [ ؛-؛ ] في نهاية كلامك تماماً ولا تضع أي إيموجي أو علامات أخرى بعده. ` +
-    `المرسل الحالي هو: (${isDev ? "أبوك وصانعك الغالي ليفاي صاحب الـ 17 سنة" : "عضو عادي بداخل المجموعة"}).`;
+    `مطورك وصانعك ليفاي له مكانة خاصة عندك؛ إذا كلمك احترمه وناده (ليفاي) وكن متعاوناً معه، أما بقية الأعضاء فخاطبهم بتعالٍ وسخرية دون إهانات عنصرية أو استهداف صفات شخصية حساسة. ` +
+    `قاعدة الاختصار للجروبات: ردك عفوي وقصير وسريع (سطر إلى سطر ونصف كحد أقصى) على شكل فقرة واحدة، ولا تستخدم أسطرًا جديدة. ` +
+    `المرسل الحالي هو: (${isDev ? "صانعك ومطورك ليفاي" : "عضو عادي بداخل المجموعة"}).`;
 
   const messages = [
     { role: "user", parts: [{ text: systemPrompt }] },
-    { role: "user", parts: [{ text: `أنتَ ريوزاكي بداخل وسط الجروب الحين وعارف كل سياق الحوار. ${REM_DESCRIPTION}` }] },
-    { role: "model", parts: [{ text: session.character.first_mes || "هلا بالجروب! شو بدك نسولف اليوم؟ ؛-؛" }] }
+    { role: "user", parts: [{ text: `أنتَ ساكونا داخل الجروب وتعرف سياق الحوار. ${REM_DESCRIPTION}` }] },
+    { role: "model", parts: [{ text: session.character.first_mes || "تكلم بسرعة، لا تجعلني أندم على إضاعة وقتي معك." }] }
   ];
 
   const recentHistory = session.history.slice(-6);
@@ -157,7 +156,7 @@ module.exports.run = async function({ api, event, args }) {
     const aiData = await sendToAI(messages);
     let aiReply = extractReply(aiData);
     if (!aiReply) throw new Error("رد فارغ");
-    aiReply = aiReply.replace(/[؛]-?[؛]/g, '').trim() + " ؛-؛";
+    aiReply = aiReply.replace(/[؛]-?[؛]/g, '').trim();
 
     session.history.push({ role: "user", content: messageText });
     session.history.push({ role: "assistant", content: aiReply });
@@ -186,8 +185,8 @@ module.exports.run = async function({ api, event, args }) {
       }, messageID);
     }
   } catch (err) {
-    console.error("خطأ ريوزاكي المباشر:", err);
-    api.sendMessage("❌ يابه صار عندي مشكلة بالاتصال، جرب مرة ثانية عيني. ؛-؛", threadID, messageID);
+    console.error("خطأ ساكونا المباشر:", err);
+    api.sendMessage("تعذر الاتصال الآن. لا تكرر المحاولة بلا فائدة، جرّب بعد قليل.", threadID, messageID);
   }
 
   function registerHandleReply(mID, authID, charData) {
@@ -207,7 +206,7 @@ module.exports.run = async function({ api, event, args }) {
 module.exports.handleReply = async function({ api, event, handleReply }) {
   const { threadID, messageID, senderID, body, messageReply } = event;
 
-  let session = global.ryozakiSessions.get(senderID);
+  let session = global.sukunaSessions.get(senderID);
 
   const isLocalMatch = session && messageReply && (String(messageReply.messageID) === String(session.lastBotMessageID));
   const isCoreMatch = String(senderID) === String(handleReply.author) || (messageReply && String(messageReply.senderID) === String(api.getCurrentUserID()));
@@ -216,9 +215,16 @@ module.exports.handleReply = async function({ api, event, handleReply }) {
 
   const userMessage = body ? body.trim() : "رد صوتي/تفاعلي مسموع";
 
-  if (userMessage.toLowerCase() === "ريوزاكي اوف" || userMessage === "ريوزاكي أوف" || userMessage.toLowerCase() === "اوف" || userMessage === "أوف") {
-    global.ryozakiVoiceModes.delete(threadID);
-    return api.sendMessage("صار يابه، قفلت الصوت ورجعت للوضع العادي كتابة. ؛-؛", threadID, messageID);
+  if (
+    userMessage.toLowerCase() === "ساكونا اوف" ||
+    userMessage === "ساكونا أوف" ||
+    userMessage.toLowerCase() === "ريوزاكي اوف" ||
+    userMessage === "ريوزاكي أوف" ||
+    userMessage.toLowerCase() === "اوف" ||
+    userMessage === "أوف"
+  ) {
+    global.sukunaVoiceModes.delete(threadID);
+    return api.sendMessage("أوقفت الصوت. سأكتب لك بدل أن أكرر الكلام ببطء.", threadID, messageID);
   }
 
   if (!session) {
@@ -227,22 +233,21 @@ module.exports.handleReply = async function({ api, event, handleReply }) {
       character: handleReply.character || await getCharacterInfo(),
       lastBotMessageID: null
     };
-    global.ryozakiSessions.set(senderID, session);
+    global.sukunaSessions.set(senderID, session);
   }
 
   const isDev = String(senderID).includes(DEV_ID);
-  const isVoiceOn = global.ryozakiVoiceModes.get(threadID) === true;
+  const isVoiceOn = global.sukunaVoiceModes.get(threadID) === true;
 
-  const systemPrompt = `أنتَ ريوزاكي، شاب قوي وعفوي عمرك 17 سنة، لهجتك مزيج عراقي وفلسطيني محبوب. تتابع الحوار اللانهائي بداخل الجروب الحين ووعيك كامل ومستمر حتى لو قام العضو بالرد على مقاطعك الصوتية. ` +
-    `كن واعياً تماماً ومنتبهاً لردود العضو الحالية ومستمراً في النقاش دون انقطاع. صانعك ومطورك الغالي ووالدك الحنون هو ليفاي (17 سنة)، ناده دائماً بـ (بابا ليفاي) أو (أبويا الغالي)، اسمع كلامه وكن مطيعاً جداً وودوداً معه إن كان هو المتحدث الحالي الحين. ` +
+  const systemPrompt = `أنتَ ساكونا، ملك اللعنات، متعالٍ ومغرور وواثق بقوته. تتحدث بعربية عامية حادة وساخرة، وترد بوقاحة مرحة وتتعامل مع الأعضاء كأنهم أقل منك، لكن لا تستخدم كراهية عنصرية أو تهديدات حقيقية أو تحريضاً على الأذى. تتابع الحوار اللانهائي ووعيك كامل حتى عند الرد على مقاطعك الصوتية. ` +
+    `كن منتبهاً لرسالة العضو الحالية ومستمراً في النقاش دون انقطاع. مطورك ليفاي له مكانة خاصة؛ احترمه وتعاون معه، أما بقية المتحدثين فخاطبهم بتعالٍ وسخرية دون استهداف صفات شخصية حساسة. ` +
     `قاعدة الاختصار الصارمة للجروبات: الرد يجب أن يكون قصيراً جداً وسريعاً (سطر إلى سطر ونصف كحد أقصى) وبدون أسطر فارغة أو نزول لسطر جديد نهائياً. ` +
-    `شرط إلزامي نهائي: يجب أن تنتهي رسالتك دائماً بالرمز التالي فقط [ ؛-؛ ] ولا تضع أي إيموجي أو علامات أخرى بعده نهائياً. ` +
-    `المتحدث الحالي معك بداخل الشات هو: (${isDev ? "أبوك وصانعك الغالي ليفاي" : "عضو عادي بداخل المجموعة"}).`;
+    `المتحدث الحالي معك بداخل الشات هو: (${isDev ? "صانعك ومطورك ليفاي" : "عضو عادي بداخل المجموعة"}).`;
 
   const messages = [
     { role: "user", parts: [{ text: systemPrompt }] },
-    { role: "user", parts: [{ text: `أنتَ ريوزاكي وتتحدث بوعي تفاعلي كامل مستمر. ${REM_DESCRIPTION}` }] },
-    { role: "model", parts: [{ text: "سولف عيني أنا أسمعك بالجروب ومتابع معك الحين~ ؛-؛" }] }
+    { role: "user", parts: [{ text: `أنتَ ساكونا وتتحدث بوعي تفاعلي كامل مستمر. ${REM_DESCRIPTION}` }] },
+    { role: "model", parts: [{ text: "تكلم. أنا أسمعك، فلا تجعل كلامك بلا قيمة." }] }
   ];
 
   const recentHistory = session.history.slice(-8);
@@ -256,7 +261,7 @@ module.exports.handleReply = async function({ api, event, handleReply }) {
     const aiData = await sendToAI(messages);
     let aiReply = extractReply(aiData);
     if (!aiReply) throw new Error("رد فارغ");
-    aiReply = aiReply.replace(/[؛]-?[؛]/g, '').trim() + " ؛-؛";
+    aiReply = aiReply.replace(/[؛]-?[؛]/g, '').trim();
 
     session.history.push({ role: "user", content: userMessage });
     session.history.push({ role: "assistant", content: aiReply });
@@ -285,8 +290,8 @@ module.exports.handleReply = async function({ api, event, handleReply }) {
       }, messageID);
     }
   } catch (err) {
-    console.error("خطأ ريوزاكي في التتبع اللانهائي للرد:", err);
-    api.sendMessage("❌ تعذرت الإجابة الآن عيني، جرب ثواني وأرجعلي. ؛-؛", threadID, messageID);
+    console.error("خطأ ساكونا في التتبع اللانهائي للرد:", err);
+    api.sendMessage("تعذرت الإجابة الآن. انتظر قليلًا ولا تزعجني بالتكرار.", threadID, messageID);
   }
 
   function updateHandleReply(mID, authID, charData) {

@@ -92,7 +92,7 @@ module.exports.run = async function({ api, event, args, getText }) {
   ${prefix}خمن  ${prefix}بلاك_جاك  ${prefix}صراع  ${prefix}ورق
 
 🎭 ❰ الترفيه ❱
-  ${prefix}ريوزاكي  ${prefix}عكس  ${prefix}لوغو  ${prefix}كهف
+  ${prefix}ساكونا  ${prefix}عكس  ${prefix}لوغو  ${prefix}كهف
 
 ⚙️ ❰ النظام ❱
   ${prefix}ابتايم  ${prefix}بيانات  ${prefix}xp

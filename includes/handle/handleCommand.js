@@ -26,12 +26,20 @@ if (global.config.maintenanceMode === true && senderID !== adminID) {
 
 const threadSetting = threadData.get(threadID) || {};
 
-const prefix = threadSetting.hasOwnProperty("PREFIX") ? threadSetting.PREFIX : (global.config.PREFIX || '-');
-const prefixRegex = new RegExp(`^(<@!?${senderID}>|${escapeRegex(prefix)})\\s*`);
+const configuredPrefix = threadSetting.hasOwnProperty("PREFIX")
+  ? threadSetting.PREFIX
+  : global.config.PREFIX;
+const prefix = typeof configuredPrefix === "string" ? configuredPrefix : "";
+const acceptedPrefixes = [prefix, "-"].filter((value, index, values) =>
+  value && values.indexOf(value) === index
+);
+const prefixPattern = acceptedPrefixes.length
+  ? `|${acceptedPrefixes.map(escapeRegex).join("|")}`
+  : "";
+const prefixRegex = new RegExp(`^(<@!?${senderID}>${prefixPattern})\\s*`);
 
 if (!body) return;
-const [matchedPrefix] = body.match(prefixRegex) || [null];
-if (!matchedPrefix) return;
+const [matchedPrefix] = body.match(prefixRegex) || [""];
 
 /* ================= تفاعل عشوائي بـ 50 إيموجي ================= */
 if (body.trim() === matchedPrefix.trim()) {
@@ -49,6 +57,7 @@ if (YASSIN === "true" && !ADMINBOT.includes(senderID)) return;
 
 /* التعديل: إرسال رسالة نصية عند عدم وجود الأمر */
 if (!command) {
+  if (!matchedPrefix) return;
   var allCommandName = [];
   const commandValues = commands.keys();
   for (const cmd of commandValues) allCommandName.push(cmd);

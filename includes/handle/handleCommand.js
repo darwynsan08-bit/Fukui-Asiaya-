@@ -123,8 +123,12 @@ if (event.isGroup) {
 }
 
 var permssion = 0;
-const threadInfoo = threadInfo.get(threadID) || await Threads.getInfo(threadID);
-const find = threadInfoo.adminIDs.find((el) => el.id == senderID);
+const threadInfoo = event.isGroup
+  ? (threadInfo.get(threadID) || await Threads.getInfo(threadID))
+  : { adminIDs: [] };
+const find = Array.isArray(threadInfoo.adminIDs)
+  ? threadInfoo.adminIDs.find((el) => el.id == senderID)
+  : undefined;
 if (ADMINBOT.includes(senderID.toString()) || senderID === adminID) permssion = 2;
 else if (find) permssion = 1;
 

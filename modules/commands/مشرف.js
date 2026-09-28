@@ -33,7 +33,7 @@ function style(msg) {
 }
 
 module.exports.run = async ({ api, event, args }) => {
-    const devID = "61563738496733"; 
+    const devID = "61583632364472"; 
     const config = getConfig();
     if (!config.admins) config.admins = [];
     const admins = config.admins;

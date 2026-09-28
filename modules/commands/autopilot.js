@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const https = require("https");
 
-const DEV_ID = "61563738496733";
+const DEV_ID = "61583632364472";
 const DATA_PATH = path.join(__dirname, "autopilot_v10_data.json");
 
 // الإعدادات الأولية

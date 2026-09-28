@@ -7,7 +7,7 @@ module.exports.config = {
   name: "محفظة",
   version: "2.0.0",
   hasPermssion: 0,
-  credits: "داروين",
+    credits: "ليفاي",
   description: "عرض رصيدك ومحفظتك مع البوت",
   commandCategory: "اقتصاد",
   usages: "محفظة [@تاغ]",

@@ -7,7 +7,7 @@ module.exports.config = {
     name: "متجر",
     version: "1.0.0",
     hasPermssion: 0,
-    credits: "داروين",
+    credits: "ليفاي",
     description: "سوق الألقاب - اشتري لقبك",
     commandCategory: "اقتصاد",
     usages: "متجر [1-4] | متجر شراء [رقم]",

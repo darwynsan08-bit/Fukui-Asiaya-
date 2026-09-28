@@ -7,7 +7,7 @@ module.exports.config = {
     name: "تحويل",
     version: "1.0.0",
     hasPermssion: 0,
-    credits: "داروين",
+    credits: "ليفاي",
     description: "تحويل رصيد لشخص آخر",
     commandCategory: "اقتصاد",
     usages: "تحويل [مبلغ] - رد على رسالة الشخص",

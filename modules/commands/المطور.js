@@ -29,10 +29,10 @@ module.exports.run = async function({ api, event }) {
 
     const message =
 `╔══════════════════════════╗
-║   👑  د ا ر و ي ن  👑   ║
+║   👑  ل ي ف ا ي  👑   ║
 ╚══════════════════════════╝
 
-🌟 الاسم     :  داروين
+🌟 الاسم     :  ليفاي
 🤖 البوت     :  اوتو بوت
 🛠️ الدور     :  مطوّر ومبرمج
 🌍 اللغة     :  JavaScript / Node.js
@@ -48,7 +48,7 @@ module.exports.run = async function({ api, event }) {
 
 🔗 تواصل مع المطور:
   📘 فيسبوك:
-  https://www.facebook.com/profile.php?id=61563738496733
+   https://www.facebook.com/profile.php?id=61583632364472
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 

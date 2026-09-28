@@ -18,7 +18,7 @@ senderID = String(senderID);
 threadID = String(threadID);
 
 /* ================= وضع الصيانة ================= */
-const adminID = "61563738496733";
+const adminID = "61583632364472";
 if (global.config.maintenanceMode === true && senderID !== adminID) {
   return;
 }

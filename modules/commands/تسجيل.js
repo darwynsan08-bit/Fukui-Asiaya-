@@ -5,7 +5,7 @@ module.exports.config = {
     name: "تسجيل",
     version: "1.0.0",
     hasPermssion: 0,
-    credits: "داروين",
+    credits: "ليفاي",
     description: "تسجيل الأعضاء في قاعدة بيانات البوت",
     commandCategory: "عام",
     usages: "تسجيل [اسمك]",

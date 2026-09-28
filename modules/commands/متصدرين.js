@@ -7,7 +7,7 @@ module.exports.config = {
     name: "متصدرين",
     version: "1.0.0",
     hasPermssion: 0,
-    credits: "داروين",
+    credits: "ليفاي",
     description: "لوحة الثروة الكبرى - أغنى 10 أشخاص في البوت",
     commandCategory: "اقتصاد",
     usages: "متصدرين",

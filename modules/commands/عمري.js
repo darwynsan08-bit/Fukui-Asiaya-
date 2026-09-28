@@ -5,7 +5,7 @@ module.exports.config = {
     name: "عمري",
     version: "1.0.0",
     hasPermssion: 0,
-    credits: "داروين",
+    credits: "ليفاي",
     description: "تسجيل عمر العضو وحفظه مع اسمه",
     commandCategory: "عام",
     usages: "عمري [العمر]",

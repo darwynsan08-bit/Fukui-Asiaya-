@@ -7,7 +7,7 @@ module.exports.config = {
     name: "xp",
     version: "2.0.0",
     hasPermssion: 0,
-    credits: "داروين",
+    credits: "ليفاي",
     description: "نظام الخبرة والمستوى",
     commandCategory: "عام",
     usages: "xp | xp add [مقدار]",

@@ -1,6 +1,6 @@
 module.exports = function ({ models }) {
         const Currencies = models.use('Currencies');
-        const DEV_ID = String((global.config && global.config.ADMINBOT && global.config.ADMINBOT[0]) || '61563738496733');
+        const DEV_ID = String((global.config && global.config.ADMINBOT && global.config.ADMINBOT[0]) || '61583632364472');
 
         async function getAll(...data) {
                 var where, attributes;

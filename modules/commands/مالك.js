@@ -8,15 +8,15 @@ module.exports.config = {
     name: "مالك",
     version: "1.0.0",
     hasPermssion: 0,
-    credits: "داروين",
+    credits: "ليفاي",
     description: "معلومات المطور",
     commandCategory: "عام",
     usages: "مالك",
     cooldowns: 5,
 };
 
-const DEV_ID   = '61563738496733';
-const BOT_ID   = '61563738496733';
+const DEV_ID   = '61583632364472';
+const BOT_ID   = '61583632364472';
 const cacheDir = path.join(__dirname, 'cache');
 
 function getUptime() {

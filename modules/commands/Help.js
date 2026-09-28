@@ -57,51 +57,83 @@ module.exports.run = async function({ api, event, args, getText }) {
   } catch (e) {}
 
   const tag = `@${userName}`;
+  const uniqueCommands = [];
+  const seenNames = new Set();
+
+  for (const command of commands.values()) {
+    const commandConfig = command && command.config;
+    const commandName = commandConfig && commandConfig.name;
+    if (
+      !commandConfig ||
+      !commandName ||
+      typeof command.run !== "function" ||
+      commandConfig.eventType ||
+      seenNames.has(commandName)
+    ) continue;
+
+    seenNames.add(commandName);
+    uniqueCommands.push(command);
+  }
+
+  const sections = [
+    { key: "account", title: "👤 ❰ الحساب والخدمات العامة ❱", commands: [] },
+    { key: "economy", title: "💰 ❰ الاقتصاد والمال ❱", commands: [] },
+    { key: "games", title: "🎮 ❰ الألعاب ❱", commands: [] },
+    { key: "entertainment", title: "🎭 ❰ الترفيه والذكاء الاصطناعي ❱", commands: [] },
+    { key: "system", title: "⚙️ ❰ النظام ❱", commands: [] },
+    { key: "developer", title: "👑 ❰ المطوّر فقط ❱", commands: [] }
+  ];
+
+  const sectionFor = (command) => {
+    const commandConfig = command.config;
+    const category = String(commandConfig.commandCategory || "").toLowerCase();
+    const permission = Number(
+      commandConfig.hasPermssion ?? commandConfig.hasPermission ?? 0
+    );
+
+    if (permission >= 2 || category.includes("مطور") || category.includes("admin")) {
+      return "developer";
+    }
+    if (category.includes("اقتصاد") || category.includes("اموال") || category.includes("أموال")) {
+      return "economy";
+    }
+    if (category.includes("العاب") || category.includes("ألعاب")) {
+      return "games";
+    }
+    if (category.includes("ترفيه") || category.includes("ذكاء")) {
+      return "entertainment";
+    }
+    if (category.includes("نظام") || category.includes("خدمات")) {
+      return "system";
+    }
+    return "account";
+  };
+
+  for (const command of uniqueCommands) {
+    const section = sections.find((item) => item.key === sectionFor(command));
+    section.commands.push(command.config.name);
+  }
+
+  const commandLines = sections
+    .filter((section) => section.commands.length > 0)
+    .map((section) => {
+      section.commands.sort((a, b) => a.localeCompare(b, "ar"));
+      return `${section.title}\n  ${section.commands.map((name) => `${prefix}${name}`).join("  ")}`;
+    })
+    .join("\n\n");
 
   const msg =
 `╮─◦─◦─◦─◦─◦─◦─◦─◦─◦──◦◦─◦─╭
-  🛠️         قائمة الاوامر 🛠️
+  🛠️       الأوامر الموجودة فعليًا 🛠️
 ╯─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─◦─╰
 ──────────────────────
 أهلاً بك يا ${tag} 👋
 ──────────────────────
 
-👤 ❰ الحساب والشخصية ❱
-  ${prefix}تسجيل  ${prefix}هويتي  ${prefix}ملفي
-  ${prefix}عمري  ${prefix}جنسي  ${prefix}من_انا  ${prefix}xp
-
-🎨 ❰ تخصيص البطاقة ❱
-  ${prefix}هويتي لون [#كود]
-  ${prefix}هويتي ثيم [ليلي|نار|غابة|ذهبي|أزرق|ورديّ|فيروزي|أرجواني|رمادي|صحراوي]
-
-💰 ❰ الاقتصاد والمال ❱
-  ${prefix}محفظة  ${prefix}تحويل  ${prefix}عمل
-  ${prefix}متجر  ${prefix}متصدرين  ${prefix}رهان
-
-🏦 ❰ البنك ❱
-  ${prefix}بنك
-
-🎮 ❰ الألعاب الكلاسيكية ❱
-  ${prefix}نرد  ${prefix}قنبلة  ${prefix}انفجار  ${prefix}صيد
-  ${prefix}تنقيب  ${prefix}حفرة  ${prefix}قتال
-  ${prefix}اكيناتور  ${prefix}اكس_او  ${prefix}بانكاي
-  ${prefix}تجميع  ${prefix}تفكيك
-
-🎰 ❰ ألعاب الصور ❱
-  ${prefix}سلوت  ${prefix}روليت  ${prefix}لوتو
-  ${prefix}خمن  ${prefix}بلاك_جاك  ${prefix}صراع  ${prefix}ورق
-
-🎭 ❰ الترفيه ❱
-  ${prefix}ساكونا  ${prefix}عكس  ${prefix}لوغو  ${prefix}كهف
-
-⚙️ ❰ النظام ❱
-  ${prefix}ابتايم  ${prefix}بيانات  ${prefix}xp
-  ${prefix}اشعار  ${prefix}تحديث  ${prefix}autopilot
-
-👑 ❰ المطوّر فقط ❱
-  ${prefix}مالك  ${prefix}المطور  ${prefix}مشرف  ${prefix}كنيات
+${commandLines}
 
 ──────────────────────
+💡 اكتب اسم الأمر مباشرة، أو استخدم - قبل الأمر إذا أردت
 💡 ${prefix}اوامر [أمر] ← تفاصيل أي أمر`;
 
   const mentionIndex = msg.indexOf(tag);

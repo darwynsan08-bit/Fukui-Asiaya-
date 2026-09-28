@@ -76,7 +76,7 @@ function startPing() {
     return;
   }
 
-  const INTERVAL = 4 * 60 * 1000;
+  const INTERVAL = 3 * 60 * 1000;
 
   setInterval(() => {
     https.get(domain, (res) => {
@@ -86,5 +86,5 @@ function startPing() {
     });
   }, INTERVAL);
 
-  console.log(`🔄 [PING] كل 4 دقائق → ${domain}`);
+  console.log(`🔄 [PING] كل 3 دقائق → ${domain}`);
 }

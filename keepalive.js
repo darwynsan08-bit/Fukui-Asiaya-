@@ -9,7 +9,9 @@ if (!domain) {
   process.exit(0);
 }
 
-console.log(`🔄 [KEEPALIVE] بينج كل 4 دقائق ← ${domain}`);
+const PING_INTERVAL_MS = 3 * 60 * 1000;
+
+console.log(`🔄 [KEEPALIVE] بينج كل 3 دقائق ← ${domain}`);
 
 const RUN_TIME_HOURS = 72;
 
@@ -24,4 +26,4 @@ setInterval(() => {
   }).on("error", (e) => {
     console.log(`⚠️ [KEEPALIVE] فشل: ${e.message}`);
   });
-}, 4 * 60 * 1000);
+}, PING_INTERVAL_MS);

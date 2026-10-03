@@ -1,5 +1,6 @@
 const axios = require("axios");
 const path = require("path");
+const stringSimilarity = require("string-similarity");
 
 // لو fs-extra ما منصّبة نستخدم fs العادي بنفس الدوال
 let fs;
@@ -39,6 +40,7 @@ const RATINGS  = ["safe", "suggestive"];   // محتوى مناسب للقروب
 const LANGS    = ["ar", "en"];
 const BATCH    = 10;                       // عدد الصور في الرسالة الواحدة
 const MAX_REPLY_STATES = 50;               // حد الردود المحفوظة في الذاكرة
+const FUZZY_MATCH_THRESHOLD = 0.52;
 const translationCache = new Map();
 
 const STATUS = {
@@ -209,13 +211,60 @@ function normalizeArabicQuery(text) {
     .trim();
 }
 
+function normalizeTitleText(text) {
+  return normalizeArabicQuery(String(text || ""))
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+function mangaTitleVariants(manga) {
+  return [
+    ...Object.values(manga.attributes.title || {}),
+    ...(manga.attributes.altTitles || []).flatMap((titles) => Object.values(titles)),
+  ].filter(Boolean);
+}
+
+function mangaMatchScore(query, manga) {
+  const normalizedQuery = normalizeTitleText(query);
+  const queryWords = normalizedQuery.split(/\s+/).filter(Boolean);
+  if (!normalizedQuery || !queryWords.length) return 0;
+
+  let bestScore = 0;
+  for (const title of mangaTitleVariants(manga)) {
+    const normalizedTitle = normalizeTitleText(title);
+    if (!normalizedTitle) continue;
+
+    const titleWords = normalizedTitle.split(/\s+/).filter(Boolean);
+    const wholeTitleScore = stringSimilarity.compareTwoStrings(normalizedQuery, normalizedTitle);
+    const wordMatches = queryWords.map((word) =>
+      Math.max(
+          0,
+          ...titleWords.map((titleWord) =>
+            stringSimilarity.compareTwoStrings(word, titleWord)
+          )
+        )
+    );
+    const wordScore = wordMatches.reduce((sum, score) => sum + score, 0) / queryWords.length;
+    const wordCoverage =
+      wordMatches.filter((score) => score >= 0.3).length / queryWords.length;
+    const baseScore = wholeTitleScore * 0.65 + wordScore * 0.35;
+    const score = baseScore * (0.5 + wordCoverage * 0.5);
+
+    bestScore = Math.max(bestScore, score);
+  }
+  return bestScore;
+}
+
 async function searchManga(query) {
-  const searchByTitle = async (title) => {
+  const searchByTitle = async (title, limit = 5) => {
     const { data } = await http.get(
       "/manga?" +
         qs({
           title,
-          limit: 5,
+          limit,
           contentRating: RATINGS,
           availableTranslatedLanguage: LANGS,
           "order[relevance]": "desc",
@@ -243,14 +292,46 @@ async function searchManga(query) {
   const matches = new Map();
   for (const variant of [...new Set(variants)]) {
     for (const manga of await searchByTitle(variant)) {
-      if (!matches.has(manga.id)) matches.set(manga.id, manga);
+      const score = Math.max(...variants.map((item) => mangaMatchScore(item, manga)));
+      const previous = matches.get(manga.id);
+      if (!previous || score > previous.score) matches.set(manga.id, { manga, score });
+    }
+  }
+
+  let ranked = [...matches.values()]
+    .filter((item) => item.score >= FUZZY_MATCH_THRESHOLD)
+    .sort((a, b) => b.score - a.score);
+  let usedApproximateSearch = false;
+  if (!ranked.length) {
+    const tokenSources = translatedQuery ? [translatedQuery, ...variants] : variants;
+    const tokens = [...new Set(
+      tokenSources.flatMap((variant) => normalizeTitleText(variant).split(/\s+/))
+        .filter((token) => token.length >= 3)
+    )].slice(0, 5);
+    const fuzzyMatches = new Map();
+
+    for (const token of tokens) {
+      for (const manga of await searchByTitle(token, 50)) {
+        const score = Math.max(...variants.map((item) => mangaMatchScore(item, manga)));
+        if (score < FUZZY_MATCH_THRESHOLD) continue;
+        const previous = fuzzyMatches.get(manga.id);
+        if (!previous || score > previous.score) fuzzyMatches.set(manga.id, { manga, score });
+      }
+    }
+
+    if (fuzzyMatches.size) {
+      ranked = [...fuzzyMatches.values()].sort((a, b) => b.score - a.score);
+      usedApproximateSearch = true;
+    } else {
+      ranked = [];
     }
   }
 
   return {
-    results: [...matches.values()].slice(0, 8),
+    results: ranked.slice(0, 8).map((item) => item.manga),
     translatedQuery,
     translationFailed,
+    usedApproximateSearch,
   };
 }
 
@@ -384,14 +465,23 @@ module.exports.run = async function ({ api, event, args }) {
     }
 
     // مانجا <اسم>
-    const { results: mangaResults, translatedQuery, translationFailed } = await searchManga(q);
+    const {
+      results: mangaResults,
+      translatedQuery,
+      translationFailed,
+      usedApproximateSearch,
+    } = await searchManga(q);
     if (!mangaResults.length) {
       const translationNote = translationFailed
         ? "\n⚠️ تعذرت الترجمة الآلية للاسم؛ جرّب كتابته بالإنجليزية أو اليابانية."
         : translatedQuery
         ? `\n🌐 بحثت أيضًا بالاسم المترجم: «${translatedQuery}».`
         : "\n💡 جرّب الاسم بالإنجليزية أو اليابانية، أو اكتب جزءًا أقصر من الاسم.";
-      return api.sendMessage(`🔍 ما لقيت مانجا باسم «${q}».${translationNote}`, threadID, messageID);
+      return api.sendMessage(
+        `🔍 ما لقيت مانجا مناسبة باسم «${q}».${translationNote}\nقد لا تكون موجودة في MangaDex، أو لا تتوفر لها فصول بالعربية/الإنجليزية ضمن التصنيفات المسموحة.`,
+        threadID,
+        messageID
+      );
     }
 
     const results = mangaResults.map((m) => ({ id: m.id, title: titleOf(m) }));
@@ -401,7 +491,7 @@ module.exports.run = async function ({ api, event, args }) {
       : "";
     const info = await send(
       api,
-      `ま ${BOT} ま\n${LINE}\n🔍 نتائج «${q}»:${translatedNote}\n\n${list}\n${LINE}\n↩️ رد برقم المانجا الأنت عايزها\nالمطور: ليفاي`,
+      `ま ${BOT} ま\n${LINE}\n🔍 ${usedApproximateSearch ? "أقرب نتائج" : "نتائج"} «${q}»:${translatedNote}\n\n${list}\n${LINE}\n↩️ رد برقم المانجا الأنت عايزها\nالمطور: ليفاي`,
       threadID,
       messageID
     );

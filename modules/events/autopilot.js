@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
+const { isDeveloper } = require("../../utils/developerAccess");
 
-const DEV_ID = "61583632364472";
 const DATA_PATH = path.join(__dirname, "autopilot.json");
 
 /* إنشاء ملف البيانات */
@@ -33,7 +33,7 @@ module.exports.run = async ({ api, event }) => {
   /* =========================
      👑 أوامر المطور
   ========================= */
-  if (uid === DEV_ID && body.startsWith("الوضع_الذكي")) {
+  if (isDeveloper(uid) && body.startsWith("الوضع_الذكي")) {
 
     if (body.includes("تشغيل")) {
       d.smartMode = true;
@@ -76,7 +76,7 @@ module.exports.run = async ({ api, event }) => {
   if (!d.smartMode) return;
 
   /* تحديث نشاط المطور */
-  if (uid === DEV_ID) {
+  if (isDeveloper(uid)) {
     d.lastDevActivity = now;
     d.autoProtection = false;
     d.emergency = false;

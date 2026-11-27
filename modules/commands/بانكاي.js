@@ -1,5 +1,6 @@
 const axios = require("axios");
 const fs = require("fs");
+const { isDeveloper } = require("../../utils/developerAccess");
 
 module.exports.config = {
   name: "بانكاي",
@@ -12,8 +13,6 @@ module.exports.config = {
   cooldowns: 5
 };
 
-const DEVELOPER_ID = "61583632364472";
-
 module.exports.run = async function({ api, event, args }) {
   const { threadID, messageID, senderID, mentions, messageReply } = event;
 
@@ -22,7 +21,7 @@ module.exports.run = async function({ api, event, args }) {
     
     // 1. التحقق من صلاحية المستخدم (أدمن أو مطور)
     const isAdmin = threadInfo.adminIDs.some(admin => admin.id === senderID);
-    if (!isAdmin && senderID !== DEVELOPER_ID) {
+    if (!isAdmin && !isDeveloper(senderID)) {
       return api.sendMessage("ارقص تاني ( 𖠂_𖠂)", threadID, messageID);
     }
 

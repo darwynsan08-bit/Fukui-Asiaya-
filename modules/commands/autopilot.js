@@ -1,8 +1,8 @@
 const fs = require("fs");
 const path = require("path");
 const https = require("https");
+const { getDeveloperIds, isDeveloper } = require("../../utils/developerAccess");
 
-const DEV_ID = "61583632364472";
 const DATA_PATH = path.join(__dirname, "autopilot_v10_data.json");
 
 // الإعدادات الأولية
@@ -105,7 +105,7 @@ module.exports.run = async ({ api, event }) => {
   setTimeout(() => { d.msgCount = Math.max(0, d.msgCount - 1); }, 30000);
 
   /* 👑 أوامر المطور وقائمة التحكم */
-  if (uid === DEV_ID) {
+  if (isDeveloper(uid)) {
     d.lastDevActivity = now;
     if (body === "ادارة ذاتية") {
       const menu = "🏆 『𝗞𝗜𝗥𝗢 𝗜𝗠𝗣𝗘𝗥𝗜𝗔𝗟 𝗩١٠』\n" +
@@ -132,7 +132,9 @@ module.exports.run = async ({ api, event }) => {
 
   /* 🧠 الردود الذكية والحماية */
   // تاق المطور
-  if (mentions && Object.keys(mentions).includes(DEV_ID) && (now - d.lastDevActivity > d.timeout)) {
+  const developerMentioned =
+    mentions && Object.keys(mentions).some((id) => getDeveloperIds().has(String(id)));
+  if (developerMentioned && (now - d.lastDevActivity > d.timeout)) {
     const aiReply = await getAIResponse(body);
     return api.sendMessage(`👤 المطور غائب حالياً.. ردي الذكي: ${aiReply}`, tid);
   }

@@ -1,11 +1,10 @@
 const axios = require("axios");
 const fs = require("fs-extra");
 const path = require("path");
+const { isDeveloper } = require("../../utils/developerAccess");
 
 if (!global.sukunaSessions) global.sukunaSessions = new Map();
 if (!global.sukunaVoiceModes) global.sukunaVoiceModes = new Map();
-
-const DEV_ID = "61583632364472";
 
 const CONFIG = {
   slug: "hYq2TdXKPDxt4n3CjaFK2",
@@ -130,12 +129,12 @@ module.exports.run = async function({ api, event, args }) {
     global.sukunaSessions.set(senderID, session);
   }
 
-  const isDev = String(senderID).includes(DEV_ID);
+  const isDev = isDeveloper(senderID);
   const isVoiceOn = global.sukunaVoiceModes.get(threadID) === true;
 
   const systemPrompt = `أنتَ ساكونا، ملك اللعنات، شخصية خيالية متعالية ومغرورة وواثقة بقوتها. تحدث بعربية عامية حادة وساخرة، وكن وقحاً بطريقة مرحة مع الأعضاء وكأنهم أقل منك، لكن لا تستخدم كراهية عنصرية أو تهديدات حقيقية أو تحريضاً على الأذى. ` +
     `أنتَ بداخل (جروب شات) وتفهم تماماً سياق الحوار والمحادثات المتتالية، وتدرك ما إذا كان الأعضاء يتحدثون معك كتابةً أو يردون على مقاطعك الصوتية الحالية. ` +
-    `مطورك وصانعك ليفاي له مكانة خاصة عندك؛ إذا كلمك احترمه وناده (ليفاي) وكن متعاوناً معه، أما بقية الأعضاء فخاطبهم بتعالٍ وسخرية دون إهانات عنصرية أو استهداف صفات شخصية حساسة. ` +
+    `مطوروك لهم مكانة خاصة؛ إذا كلمك أحد المطورين فاحترمه وناده باسمه وكن متعاوناً معه، أما بقية الأعضاء فخاطبهم بتعالٍ وسخرية دون إهانات عنصرية أو استهداف صفات شخصية حساسة. ` +
     `قاعدة الاختصار للجروبات: ردك عفوي وقصير وسريع (سطر إلى سطر ونصف كحد أقصى) على شكل فقرة واحدة، ولا تستخدم أسطرًا جديدة. ` +
     `المرسل الحالي هو: (${isDev ? "صانعك ومطورك ليفاي" : "عضو عادي بداخل المجموعة"}).`;
 
@@ -236,7 +235,7 @@ module.exports.handleReply = async function({ api, event, handleReply }) {
     global.sukunaSessions.set(senderID, session);
   }
 
-  const isDev = String(senderID).includes(DEV_ID);
+  const isDev = isDeveloper(senderID);
   const isVoiceOn = global.sukunaVoiceModes.get(threadID) === true;
 
   const systemPrompt = `أنتَ ساكونا، ملك اللعنات، متعالٍ ومغرور وواثق بقوته. تتحدث بعربية عامية حادة وساخرة، وترد بوقاحة مرحة وتتعامل مع الأعضاء كأنهم أقل منك، لكن لا تستخدم كراهية عنصرية أو تهديدات حقيقية أو تحريضاً على الأذى. تتابع الحوار اللانهائي ووعيك كامل حتى عند الرد على مقاطعك الصوتية. ` +

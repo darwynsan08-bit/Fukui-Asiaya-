@@ -1,8 +1,11 @@
 module.exports = function ({api ,models, Users, Threads, Currencies }) {
     const logger = require("../../utils/log.js");
+    const { createStyledEventApi } = require("../../utils/eventMessageStyle.js");
+const { isThreadRestricted } = require("../../utils/threadRestriction");
+    const styledApi = createStyledEventApi(api);
    	const moment = require("moment");
     eventDisme();
-    return function ({ event }) {
+    return async function ({ event }) {
         const timeStart = Date.now()
         const time = moment.tz("Asia/Ho_Chi_minh").format("HH:MM:ss L");
         const { userBanned, threadBanned } = global.data;
@@ -12,12 +15,13 @@ module.exports = function ({api ,models, Users, Threads, Currencies }) {
         senderID = String(senderID);
         threadID = String(threadID);
         if (userBanned.has(senderID)|| threadBanned.has(threadID) || allowInbox == ![] && senderID == threadID) return;
+        if (event.isGroup && await isThreadRestricted(Threads, threadID)) return;
         for (const [key, value] of events.entries()) {
             if (value.config.eventType.indexOf(event.logMessageType) !== -1) {
                 const eventRun = events.get(key);
                 try {
                     const Obj = {};
-                    Obj.api = api
+                    Obj.api = styledApi
                     Obj.event = event
                     Obj.models= models 
                     Obj.Users= Users 

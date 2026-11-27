@@ -1,8 +1,10 @@
 module.exports = function ({ api, models, Users, Threads, Currencies }) {
-    return function ({ event }) {
+    const { isThreadRestricted } = require("../../utils/threadRestriction");
+    return async function ({ event }) {
         if (!event.messageReply) return;
         const { handleReply, commands } = global.client
         const { messageID, threadID, messageReply } = event;
+        if (event.isGroup && await isThreadRestricted(Threads, threadID)) return;
         if (handleReply.length !== 0) {
             const indexOfHandle = handleReply.findIndex(e => e.messageID == messageReply.messageID);
             if (indexOfHandle < 0) return;

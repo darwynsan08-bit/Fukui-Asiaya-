@@ -3,6 +3,8 @@ const stringSimilarity = require("string-similarity"),
 escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
 logger = require("../../utils/log.js");
 const moment = require("moment-timezone");
+const { isDeveloper } = require("../../utils/developerAccess");
+const { getThreadRestriction } = require("../../utils/threadRestriction");
 
 return async function ({ event }) {
 const dateNow = Date.now();
@@ -40,6 +42,39 @@ const prefixRegex = new RegExp(`^(<@!?${senderID}>${prefixPattern})\\s*`);
 
 if (!body) return;
 const [matchedPrefix] = body.match(prefixRegex) || [""];
+
+if (event.isGroup) {
+  let restriction;
+  try {
+    restriction = await getThreadRestriction(Threads, threadID);
+  } catch (error) {
+    console.error("Failed to read the thread restriction state:", error);
+    return;
+  }
+
+  if (restriction?.active) {
+    const [restrictedCommandName, restrictedAction] = body
+      .slice(matchedPrefix.length)
+      .trim()
+      .split(/\s+/);
+    const normalizedName = String(restrictedCommandName || "").toLowerCase();
+    const normalizedAction = String(restrictedAction || "").toLowerCase();
+    const commandModule = commands.get(normalizedName);
+    const isRestrictionCommand =
+      commandModule?.config?.name === "تقييد" ||
+      normalizedName === "تقييد" ||
+      normalizedName === "restrict";
+    const allowedActions = new Set(["فك", "الغاء", "إلغاء", "unrestrict", "حالة", "status"]);
+
+    if (
+      !isDeveloper(senderID) ||
+      !isRestrictionCommand ||
+      !allowedActions.has(normalizedAction)
+    ) {
+      return;
+    }
+  }
+}
 
 /* ================= تفاعل عشوائي بـ 50 إيموجي ================= */
 if (body.trim() === matchedPrefix.trim()) {

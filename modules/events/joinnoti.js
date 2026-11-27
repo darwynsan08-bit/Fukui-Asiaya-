@@ -1,3 +1,6 @@
+const { frameMessage } = require("../../utils/eventMessageStyle");
+const { isDeveloper } = require("../../utils/developerAccess");
+
 module.exports.config = {
   name: "joinNoti",
   eventType: ["log:subscribe", "log:unsubscribe"],
@@ -10,28 +13,77 @@ module.exports.config = {
   }
 };
 
+const wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
+
+function progressText(percent) {
+  const filled = Math.floor(percent / 20);
+  const bar = "▰".repeat(filled) + "▱".repeat(5 - filled);
+  return `جاري التشغيل... ⏳\n ${bar}  ${percent}%`;
+}
+
+function sendAndWait(api, message, threadID) {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const finish = (error, info) => {
+      if (settled) return;
+      settled = true;
+      if (error) reject(error);
+      else resolve(info);
+    };
+
+    try {
+      const result = api.sendMessage(message, threadID, finish);
+      if (result && typeof result.then === "function") {
+        result.then((info) => finish(null, info), finish);
+      }
+    } catch (error) {
+      finish(error);
+    }
+  });
+}
+
+async function showStartupProgress(api, threadID) {
+  const finalMessage = "تم الإتصال بنجاح~[✅]";
+  let sent;
+
+  try {
+    sent = await sendAndWait(api, frameMessage(progressText(0)), threadID);
+  } catch (error) {
+    console.error("[joinNoti] تعذر إرسال رسالة بدء التشغيل:", error.message || error);
+    return;
+  }
+
+  if (!sent?.messageID || typeof api.editMessage !== "function") {
+    return api.sendMessage(frameMessage(finalMessage), threadID);
+  }
+
+  for (const percent of [20, 40, 60, 80, 100]) {
+    await wait(350);
+    try {
+      await api.editMessage(frameMessage(progressText(percent)), sent.messageID);
+    } catch (error) {
+      console.error("[joinNoti] تعذر تحديث شريط التشغيل:", error.message || error);
+      break;
+    }
+  }
+
+  await wait(350);
+  try {
+    await api.editMessage(frameMessage(finalMessage), sent.messageID);
+  } catch (error) {
+    console.error("[joinNoti] تعذر تعديل رسالة نجاح التشغيل:", error.message || error);
+    return api.sendMessage(frameMessage(finalMessage), threadID);
+  }
+}
+
 module.exports.run = async function({ api, event, Users }) {
   const { threadID, author, logMessageType, logMessageData } = event;
-const developerID = "61583632364472";
 
   if (logMessageType === "log:subscribe") {
     if (logMessageData.addedParticipants.some(i => i.userFbId == api.getCurrentUserID())) {
-      if (author !== developerID) return;
+      if (!isDeveloper(author)) return;
       api.changeNickname(`✦ ${global.config.BOTNAME || "ᎪᏆᎾ ᏴᎾᎢ"}`, threadID, api.getCurrentUserID());
-      const botMsg =
-`╭─◦─◦─◦─◦─◦─◦─◦─◦─◦─╮
-  ✅  تـم الاتـصـال بـنـجـاح
-╰─◦─◦─◦─◦─◦─◦─◦─◦─◦─╯
-
-   ◈ الـبـوت    : ${global.config.BOTNAME || "ساكونا"}
-   ◈ الـبـادئـة : [ اختيارية ]
-  ◈ الـمـطـور  : اوتو
-   ◈ الأوامـر  : اوامر
-
-━━━━━━━━━━━━━━━━━━━━━
-    ✦  ${global.config.BOTNAME || "ساكونا"}  ✦
-━━━━━━━━━━━━━━━━━━━━━`;
-      return api.sendMessage(botMsg, threadID);
+      return showStartupProgress(api, threadID);
     }
 
     try {

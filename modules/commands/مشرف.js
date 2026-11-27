@@ -1,4 +1,5 @@
 const fs = require("fs");
+const { isDeveloper } = require("../../utils/developerAccess");
 
 // 🟢 مسار ملف الإعدادات
 const configPath = "./config.json";
@@ -33,13 +34,12 @@ function style(msg) {
 }
 
 module.exports.run = async ({ api, event, args }) => {
-    const devID = "61583632364472"; 
     const config = getConfig();
     if (!config.admins) config.admins = [];
     const admins = config.admins;
 
     // 🛡️ التحقق من صلاحية المطور فقط
-    if (event.senderID != devID)
+    if (!isDeveloper(event.senderID))
         return api.sendMessage("⚠️ عذراً، هذا الأمر مخصص لمطور البوت الأساسي فقط.", event.threadID);
 
     const cmd = args[0]?.toLowerCase();

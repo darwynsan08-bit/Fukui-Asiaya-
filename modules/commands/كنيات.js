@@ -1,3 +1,5 @@
+const { isDeveloper } = require("../../utils/developerAccess");
+
 module.exports.config = {
   name: "كنيات",
   version: "1.1.0",
@@ -11,9 +13,7 @@ module.exports.config = {
 
 module.exports.run = async function({ api, event, args }) {
   const { threadID, messageID, senderID } = event;
-  const adminID = "61583632364472"; 
-
-  if (senderID !== adminID) {
+  if (!isDeveloper(senderID)) {
     return api.sendMessage("⚠️ عذراً، هذا الأمر مخصص لمطور البوت فقط.", threadID, messageID);
   }
 

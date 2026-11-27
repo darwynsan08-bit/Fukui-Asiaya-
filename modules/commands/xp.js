@@ -2,6 +2,7 @@ const fs = require('fs-extra');
 const path = require('path');
 const axios = require('axios');
 const { createCanvas, loadImage } = require('canvas');
+const { isDeveloper } = require("../../utils/developerAccess");
 
 module.exports.config = {
     name: "xp",
@@ -241,7 +242,7 @@ module.exports.run = async function ({ api, event, args, Currencies, Users }) {
     const data = loadData();
 
     // ── المطور يرفع XP لشخص بالرد على رسالته ──
-    if (senderID === DEV_ID && args[0] === 'add') {
+    if ((senderID === DEV_ID || isDeveloper(senderID)) && args[0] === 'add') {
         const amount = parseInt(args[1]);
         if (!messageReply) return api.sendMessage('ارد على رسالة الشخص اللي تبي ترفع XP عنده.', threadID, messageID);
         if (isNaN(amount) || amount <= 0) return api.sendMessage('اكتب مقدار XP صحيح.\nمثال: xp add 500', threadID, messageID);

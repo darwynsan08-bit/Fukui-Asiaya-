@@ -1,5 +1,6 @@
 { pkgs }: {
   deps = [
+    pkgs.psmisc
     pkgs.pkg-config
     pkgs.pixman
     pkgs.librsvg

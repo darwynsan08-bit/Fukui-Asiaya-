@@ -4,7 +4,7 @@ module.exports.config = {
     name: "قتال",
     version: "3.1.0",
     hasPermssion: 0,
-    credits: "Yamada KJ",
+    credits: "Fukui-Asiayaۦ٭ۦ٭",
     description: "قاتل صديقك - رد على رسالته وابدأ المعركة",
     commandCategory: "العاب",
     usages: "قتال [@منشن أو رد على رسالة]",

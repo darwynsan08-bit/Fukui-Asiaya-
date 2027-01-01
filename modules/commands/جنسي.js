@@ -5,7 +5,7 @@ module.exports.config = {
     name: "جنسي",
     version: "1.0.0",
     hasPermssion: 0,
-    credits: "ليفاي",
+    credits: "Fukui-Asiayaۦ٭ۦ٭",
     description: "تسجيل جنس العضو وحفظه مع اسمه",
     commandCategory: "عام",
     usages: "جنسي [ذكر / أنثى]",

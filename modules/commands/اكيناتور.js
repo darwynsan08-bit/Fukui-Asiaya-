@@ -5,7 +5,7 @@ module.exports.config = {
   name: "اكيناتور",
   version: "2.5.0",
   hasPermssion: 0,
-  credits: "Abdou - Rio System",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "لعبة قارئ الأفكار - خمن الشخصية",
   usages: "اكيناتور",
   commandCategory: "العاب",

@@ -7,7 +7,7 @@ module.exports.config = {
     name: "ملفي",
     version: "1.0.0",
     hasPermssion: 0,
-    credits: "ليفاي",
+    credits: "Fukui-Asiayaۦ٭ۦ٭",
     description: "عرض ملف العضو كصورة",
     commandCategory: "عام",
     usages: "ملفي",

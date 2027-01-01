@@ -2,7 +2,7 @@ module.exports.config = {
   name: "xo",
   version: "1.0.1",
   hasPermssion: 0,
-  credits: "عمر",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "العب اكس او مع البوت",
   commandCategory: "العاب",
   cooldowns: 5,

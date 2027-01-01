@@ -11,7 +11,7 @@ module.exports.config = {
   name: "تقييد",
   aliases: ["restrict"],
   version: "1.0.0",
-  credits: "ليفاي",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "تقييد البوت أو فك التقييد في المجموعة الحالية",
   commandCategory: "المطور",
   usages: "تقييد [السبب] | تقييد فك | تقييد حالة",

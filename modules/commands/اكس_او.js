@@ -2,7 +2,7 @@ module.exports.config = {
   name: "اكس_او",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "lwsyw",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "لعبة اكس او - العب ضد شخص اخر او ضد البوت",
   commandCategory: "الالعاب",
   usages: "اكس_او [@شخص او بوت]",

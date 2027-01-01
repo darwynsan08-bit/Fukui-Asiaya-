@@ -8,7 +8,7 @@ module.exports.config = {
   name: "صيد",
   version: "2.0.0",
   hasPermssion: 0,
-  credits: "ليفاي",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "لعبة صيد الزومبي - اصطد واربح!",
   commandCategory: "الالعاب",
   usages: "صيد",

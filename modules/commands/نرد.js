@@ -3,7 +3,7 @@ module.exports.config = {
   aliases: ["dice", "رمي"],
   version: "1.0.5",
   hasPermssion: 0,
-  credits: "Abdou",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "لعبة النرد - اختر رقم وراهن",
   commandCategory: "العاب",
   usages: "[رقم من 1 إلى 6] [مبلغ الرهان]",

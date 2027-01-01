@@ -2,7 +2,7 @@ module.exports.config = {
   name: "تفكيك",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "عبدالرحمن",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "لعبة تفكيك الكلمه ",
   usages: ["لعبة"],
   commandCategory: "العاب",

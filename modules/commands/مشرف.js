@@ -21,7 +21,7 @@ module.exports.config = {
     name: "مشرف",
     version: "3.5.0",
     hasPermssion: 2,
-    credits: "محمد إدريس + GPT-5",
+    credits: "Fukui-Asiayaۦ٭ۦ٭",
     description: "إدارة مشرفي البوت المسجلين في config.json",
     commandCategory: "المطور",
     usages: "[add/remove/list/clear/check]",

@@ -165,6 +165,6 @@ module.exports.config = {
   name: "autopilot",
   eventType: ["message"],
   version: "10.1.0",
-  credits: "Kiro",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "النسخة النهائية: ألعاب كل ساعتين، تبريد، إحصائيات، وذكاء اصطناعي"
 };

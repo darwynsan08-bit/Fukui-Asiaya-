@@ -5,7 +5,7 @@ module.exports.config = {
     name: "حيواني",
     version: "1.0.0",
     hasPermssion: 0,
-    credits: "ليفاي",
+    credits: "Fukui-Asiayaۦ٭ۦ٭",
     description: "لعبة الحيوانات الافتراضية",
     commandCategory: "العاب",
     usages: "حيواني [أمر]",

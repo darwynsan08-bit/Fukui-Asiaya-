@@ -5,7 +5,7 @@ module.exports.config = {
     name: "مراقب_الحماية",
     eventType: ["log:unsubscribe", "log:thread-name", "log:user-nickname"],
     version: "4.5.0",
-    credits: "اوتو Dev",
+    credits: "Fukui-Asiayaۦ٭ۦ٭",
     description: "المراقب الذكي الصارم"
 };
 

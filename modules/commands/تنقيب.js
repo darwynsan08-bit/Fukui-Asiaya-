@@ -9,7 +9,7 @@ module.exports.config = {
   name: "تنقيب",
   version: "3.0.0",
   hasPermssion: 0,
-  credits: "ليفاي",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "ابدأ التنقيب واجمع الجواهر والفلوس",
   commandCategory: "العاب",
   usages: "تنقيب",

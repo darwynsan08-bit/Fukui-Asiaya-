@@ -7,7 +7,7 @@ module.exports.config = {
     name: "هويتي",
     version: "1.0.0",
     hasPermssion: 0,
-    credits: "ليفاي",
+    credits: "Fukui-Asiayaۦ٭ۦ٭",
     description: "عرض هوية العضو كصورة مع بياناته المسجلة",
     commandCategory: "عام",
     usages: "هويتي",

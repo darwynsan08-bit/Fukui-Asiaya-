@@ -22,7 +22,7 @@ module.exports.config = {
   name: "مانجا",
   version: "1.0.1",
   hasPermssion: 0,
-  credits: "ليفاي / Nova Bot",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "قراءة المانجا فصل كامل مع التالي والسابق والحفظ",
   commandCategory: "ترفيه",
   usages: "مانجا | مانجا <اسم> | مانجا مكتبتي | مانجا كمل",

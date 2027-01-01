@@ -2,7 +2,7 @@ module.exports.config = {
   name: "رهان",
   version: "2.1.0",
   hasPermssion: 0,
-  credits: "اوتو Dev",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "راهن بمبلغ واعرف اذا ربحت او خسرت",
   commandCategory: "اقتصاد",
   usages: "رهان [المبلغ]",

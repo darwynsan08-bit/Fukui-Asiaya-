@@ -7,7 +7,7 @@ module.exports.config = {
   name: "يومي",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "ليفاي",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "احصل على مكافأتك اليومية",
   commandCategory: "اقتصاد",
   usages: "يومي",

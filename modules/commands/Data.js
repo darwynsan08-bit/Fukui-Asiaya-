@@ -2,7 +2,7 @@ module.exports.config = {
   name: "بيانات",
   version: "1.0.1",
   hasPermssion: 0,
-  credits: "عمر + تنسيق محمد إدريس",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "عرض جميع معلومات البوت",
   commandCategory: "خدمات",
   cooldowns: 5,

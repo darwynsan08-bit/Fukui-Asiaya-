@@ -6,7 +6,7 @@ module.exports.config = {
   name: "بانكاي",
   version: "1.5",
   hasPermission: 1,
-  credits: "Rako San",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "طرد عضو عبر التاغ أو الرد بكلمة بانكاي",
   commandCategory: "مطور",
   usages: "بانكاي @تاغ | أو رد بكلمة بانكاي",

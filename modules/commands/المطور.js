@@ -2,7 +2,7 @@ module.exports.config = {
     name: "المطور",
     version: "1.0.0",
     hasPermssion: 0,
-    credits: "اوتو Dev",
+    credits: "Fukui-Asiayaۦ٭ۦ٭",
     description: "عرض معلومات المطور والبوت",
     commandCategory: "النظام",
     usages: "",
@@ -48,7 +48,7 @@ module.exports.run = async function({ api, event }) {
 
 🔗 تواصل مع المطور:
   📘 فيسبوك:
-   https://www.facebook.com/profile.php?id=61583632364472
+   https://www.facebook.com/profile.php?id=61582197102454
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 

@@ -8,7 +8,7 @@ module.exports.config = {
     name: "مالك",
     version: "1.0.0",
     hasPermssion: 0,
-    credits: "ليفاي",
+    credits: "Fukui-Asiayaۦ٭ۦ٭",
     description: "معلومات المطور",
     commandCategory: "عام",
     usages: "مالك",

@@ -2,7 +2,7 @@ module.exports.config = {
   name: "حفرة",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "AI",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "لعبة الحفر، الدمج والبيع في المصنع",
   commandCategory: "العاب",
   usages: "[حفر / دمج / مصنع]",

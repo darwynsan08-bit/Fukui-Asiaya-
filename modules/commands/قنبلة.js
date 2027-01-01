@@ -4,7 +4,7 @@ module.exports.config = {
   name: "قنبلة",
   version: "2.5.0",
   hasPermssion: 0,
-  credits: "Gemini",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "لعبة تفكيك القنبلة بالاسلاك",
   commandCategory: "الالعاب",
   usages: "قنبلة",

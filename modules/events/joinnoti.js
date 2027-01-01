@@ -5,7 +5,7 @@ module.exports.config = {
   name: "joinNoti",
   eventType: ["log:subscribe", "log:unsubscribe"],
   version: "1.0.6",
-  credits: "Mirai Team | تعديل: اوتو",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "إشعار انضمام ومغادرة - حماية المطور والرد على الطرد والهروب",
   dependencies: {
     "fs-extra": "",

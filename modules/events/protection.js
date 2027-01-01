@@ -8,7 +8,7 @@ module.exports.config = {
   name: "protection",
   eventType: ["log:thread-name", "log:thread-icon", "log:thread-image", "log:user-nickname", "log:unsubscribe"],
   version: "1.5.0",
-  credits: "اوتو Dev",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "إعادة البيانات الأصلية عند التغيير"
 };
 

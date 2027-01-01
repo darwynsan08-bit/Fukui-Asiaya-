@@ -170,6 +170,6 @@ module.exports.config = {
   name: "autopilot",
   eventType: ["message"],
   version: "4.1.0",
-  credits: "Kiro Smart Auto System",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "الوضع الذكي + إدارة ذاتية + ذكاء سلوكي"
 };

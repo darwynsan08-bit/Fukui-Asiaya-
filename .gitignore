@@ -1,1 +1,6 @@
 /modules/commands/cache/protect/
+appstate.json
+data.sqlite
+config.json.bak
+modules.bak/
+*.zip

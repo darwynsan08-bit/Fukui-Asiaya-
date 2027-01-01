@@ -7,7 +7,7 @@ module.exports.config = {
   name: "استثمار",
   version: "3.0.0",
   hasPermssion: 0,
-  credits: "ليفاي",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "استثمر أموالك في أسواق متعددة واربح أو اخسر بناءً على السوق",
   commandCategory: "اقتصاد",
   usages: "استثمار [مبلغ] [قطاع] | استثمار سوق | استثمار محفظتي",

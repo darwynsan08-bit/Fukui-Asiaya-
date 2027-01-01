@@ -2,7 +2,7 @@ module.exports.config = {
   name: "kickAdmin",
   eventType: ["log:unsubscribe"],
   version: "1.0.0",
-  credits: "اوتو Dev",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
 };
 
 module.exports.run = async function({ api, event }) {

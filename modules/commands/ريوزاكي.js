@@ -87,7 +87,7 @@ module.exports.config = {
   aliases: ["سكونا", "sukuna", "ريوزاكي", "ryozaki", "ryozaки", "ryo"],
   version: "5.0.0",
   hasPermssion: 0,
-  credits: "تعديل ليفاي لشخصية ساكونا الصوتية والوعي الكامل",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "تحدث مع ساكونا بأسلوب متعالٍ وساخر مع دعم الردود الصوتية والتفاعلية",
   commandCategory: "ذكاء اصطناعي",
   usages: "[الرسالة / اون / اوف / بالرد المباشر]",

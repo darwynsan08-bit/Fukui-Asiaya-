@@ -4,7 +4,7 @@ module.exports.config = {
   name: "كنيات",
   version: "1.1.0",
   hasPermssion: 2,
-  credits: "Gemini",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "تعيين كنية موحدة لـ 250 عضو مع استبدال كلمة اسم بالاسم الأول",
   commandCategory: "المطور",
   usages: "[الكنية تحتوي على كلمة اسم]",

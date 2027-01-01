@@ -7,7 +7,7 @@ module.exports.config = {
     name: "كهف",
     version: "1.0.1",
     hasPermssion: 0,
-    credits: "عمر",
+    credits: "Fukui-Asiayaۦ٭ۦ٭",
     description: "تشتغل بكهف بأحدى الدول وتحصل فلوس",
     commandCategory: "الاموال",
     cooldowns: 2000000000,

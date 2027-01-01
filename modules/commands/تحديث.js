@@ -4,7 +4,7 @@ module.exports.config = {
   name: "تحديث",
   version: "1.0.0",
   hasPermssion: 2,
-  credits: "𝒍𝒊𝒏𝒖𝒙",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "تحديث appstate.json",
   commandCategory: "⭐️𝗔𝗗𝗠𝗜𝗡⭐️",
   usages: "appstate",

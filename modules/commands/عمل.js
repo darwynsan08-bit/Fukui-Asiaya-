@@ -8,7 +8,7 @@ module.exports.config = {
   name: "عمل",
   version: "3.0.0",
   hasPermssion: 0,
-  credits: "ليفاي",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "اشتغل واكسب فلوس كل 20 دقيقة",
   commandCategory: "العاب",
   usages: "عمل",

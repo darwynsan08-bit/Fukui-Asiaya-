@@ -2,7 +2,7 @@ module.exports.config = {
   name: "exp",
   eventType: ["message"],
   version: "1.0.0",
-  credits: "محمد إدريس",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "زيادة نقاط التفاعل لكل رسالة"
 };
 

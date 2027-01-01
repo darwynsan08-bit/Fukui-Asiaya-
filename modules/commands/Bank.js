@@ -2,7 +2,7 @@ module.exports.config = {
   name: "بنك",
   version: "0.0.1",
   hasPermssion: 0,
-  credits: "عمر",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "",
   commandCategory: "الاموال",
   usages: "سحب/ايداع/عرض/تسجيل/منح",

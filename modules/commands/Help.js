@@ -2,7 +2,7 @@ module.exports.config = {
   name: "اوامر",
   version: "3.2.0",
   hasPermssion: 0,
-  credits: "ᎪᏆᎾ ᏴᎾᎢ",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "قائمة الأوامر",
   commandCategory: "نظام",
   usages: "[اسم الأمر]",

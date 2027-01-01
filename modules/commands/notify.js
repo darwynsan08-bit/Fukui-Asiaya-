@@ -2,7 +2,7 @@ module.exports.config = {
   name: "اشعار",
   version: "1.4.0",
   hasPermssion: 2, // للمطور فقط
-  credits: "61583632364472",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "إرسال إشعار لجميع القروبات مع ستايل خفيف وتاج للمطور",
   commandCategory: "مطور",
   usages: "اشعار [الرسالة]",

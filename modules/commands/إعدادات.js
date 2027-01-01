@@ -8,7 +8,7 @@ module.exports.config = {
   name: "إعدادات",
   aliases: ["settings"],
   version: "1.0.0",
-  credits: "محمد إدريس",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "إدارة إعدادات الحماية في المجموعة",
   commandCategory: "إعدادات المجموعة",
   usages: "إعدادات",

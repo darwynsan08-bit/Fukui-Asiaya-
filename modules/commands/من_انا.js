@@ -2,7 +2,7 @@ module.exports.config = {
   name: "من_انا",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "ᎠᎯᎢᎬ ᏚᎮᎯᏒᎠᎯ",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "لعبة تخمين الشخصيات",
   commandCategory: "ترفيه",
   usages: "",

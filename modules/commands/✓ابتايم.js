@@ -18,7 +18,7 @@ module.exports.config = {
   name: "ابتايم",
   version: "1.6.1",
   hasPermssion: 0,
-  credits: "وائل / Nova Bot",
+  credits: "Fukui-Asiayaۦ٭ۦ٭",
   description: "عرض معلومات السيرفر بفخامة",
   commandCategory: "النظام",
   usages: "ابتايم",
